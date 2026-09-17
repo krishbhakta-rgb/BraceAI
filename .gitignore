@@ -1,0 +1,24 @@
+node_modules/
+dist/
+dist-single/
+*.tsbuildinfo
+.vite/
+.cache/
+*.log
+.DS_Store
+Thumbs.db
+
+# generated at build time (npm run db:build / db:embed)
+Source Code/Web App/public/db/records.json
+Source Code/Web App/public/db/classes.json
+Source Code/Web App/public/db/classes.i8.bin
+
+# model weights and the ONNX runtime are fetched by `npm run model:fetch`, never committed
+Source Code/Web App/public/models/
+
+# local test images
+Source Code/Web App/public/test/
+
+# Cal AI marketing images are design references only; not redistributed
+BraceAI Referance Photos-- CalAI/
+BraceAI Meaning + Functions/Referance Photos.md

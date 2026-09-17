@@ -1,0 +1,17 @@
+﻿{
+    "version":  "0.0.1",
+    "configurations":  [
+                           {
+                               "port":  5173,
+                               "runtimeExecutable":  "C:\\Users\\NGALoaner1\\AppData\\Local\\Programs\\nodejs\\node.exe",
+                               "name":  "web",
+                               "runtimeArgs":  [
+                                                   "node_modules/vite/bin/vite.js",
+                                                   "Source Code/Web App",
+                                                   "--port",
+                                                   "5173",
+                                                   "--strictPort"
+                                               ]
+                           }
+                       ]
+}

@@ -1,0 +1,24 @@
+﻿{
+    "name":  "@braceai/foodgen",
+    "version":  "0.1.0",
+    "private":  true,
+    "description":  "Hand-authored BraceAI Food Database source (texture archetypes, modifiers, brand/product taxonomy, generic foods) plus the deterministic generator, validator, build and embedding scripts.",
+    "type":  "module",
+    "main":  "./src/index.ts",
+    "exports":  {
+                    ".":  "./src/index.ts"
+                },
+    "scripts":  {
+                    "build":  "tsx src/build.ts",
+                    "validate":  "tsx src/validate-cli.ts",
+                    "embed":  "tsx src/embed.ts",
+                    "identify":  "tsx src/identify-cli.ts",
+                    "fetch-model":  "tsx src/fetch-model.ts",
+                    "debug-clip":  "tsx src/debug-clip.ts"
+                },
+    "dependencies":  {
+                         "@braceai/core":  "*",
+                         "@huggingface/transformers":  "^3.7.3",
+                         "zod":  "^3.25.76"
+                     }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "braceai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BraceAI — scan food, see whether it is safe to eat with braces.",
+  "workspaces": [
+    "Source Code/*"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p \"Source Code/Rating Engine\" && tsc -p \"Source Code/Food Database\" && tsc -p \"Source Code/Web App\"",
+    "db:build": "npm run build --workspace @braceai/foodgen",
+    "db:embed": "npm run embed --workspace @braceai/foodgen",
+    "model:fetch": "npm run fetch-model --workspace @braceai/foodgen",
+    "identify": "npm run identify --workspace @braceai/foodgen --",
+    "dev": "npm run dev --workspace @braceai/web",
+    "dev:https": "npm run dev:https --workspace @braceai/web",
+    "build": "npm run build --workspace @braceai/web",
+    "build:single": "npm run build:single --workspace @braceai/web",
+    "preview": "npm run preview --workspace @braceai/web",
+    "format": "prettier --write \"**/*.{ts,tsx,css,json,md}\""
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "prettier": "^3.6.2",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "onnxruntime-node@1.21.0": true,
+    "protobufjs@7.6.6": true,
+    "sharp@0.34.5": true
+  }
+}
