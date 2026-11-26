@@ -52,7 +52,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
 #caption .pill{font-family:var(--ui);font-weight:600;font-size:30px;letter-spacing:-0.01em;color:var(--ink);
   background:rgba(244,237,225,.94);border:1px solid rgba(23,23,27,.08);padding:12px 26px;border-radius:999px;
   box-shadow:0 10px 30px -10px rgba(2,6,22,.6);white-space:nowrap}
-#caption .w{opacity:.28}
+#caption .w{opacity:.45}
 #caption .w.on{opacity:1}
 #flash{position:absolute;inset:0;background:var(--bgDeep);opacity:0;pointer-events:none}
 </style>
@@ -68,6 +68,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
         <div class="abs disp extrude" id="bigNum" style="font-size:470px;left:150px;top:170px;white-space:nowrap">10,000</div>
         <div class="abs serif" id="bigLbl" style="font-size:150px;left:1120px;top:640px;color:var(--fg);white-space:nowrap">followers</div>
       </div>
+      <div class="abs disp" id="twoLikes" style="font-size:260px;left:1060px;top:600px;color:var(--fg);white-space:nowrap">2 <span class="serif" style="font-weight:400;font-size:150px;letter-spacing:-0.01em">likes</span></div>
       <!-- the post card -->
       <div class="abs" id="postWrap" style="left:960px;top:540px;width:0;height:0">
         <div class="shadow" id="postShadow" style="width:900px;height:160px;left:-450px;top:250px"></div>
@@ -120,7 +121,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
     <div class="layer" id="s4cam">
       <div class="abs" id="digitWall" style="left:0;top:0"></div>
       <div class="abs" id="conn" style="left:960px;top:470px">
-        <div class="abs serif" style="font-size:96px;color:var(--fg2);white-space:nowrap;left:-610px;top:-170px" id="itsnot">It's not</div>
+        <div class="abs serif" style="font-size:120px;color:var(--fg2);white-space:nowrap;left:-610px;top:-190px" id="itsnot">It's not</div>
         <div class="abs serif" id="connWord" style="font-size:300px;color:var(--fg);white-space:nowrap;left:-610px;top:-110px">connection.</div>
         <svg class="abs" width="1300" height="120" viewBox="0 0 1300 120" style="left:-640px;top:40px;overflow:visible">
           <path id="strike" d="M10 70 C 300 40, 800 90, 1280 46" fill="none" stroke="#FF6A1A" stroke-width="16" stroke-linecap="round"/>
@@ -128,7 +129,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
       </div>
       <div class="abs" id="nfn" style="left:0;top:0">
         <div class="abs disp extrude" id="n1" style="font-size:300px;left:110px;top:150px;white-space:nowrap">number</div>
-        <div class="abs serif" id="nfor" style="font-size:170px;left:1080px;top:420px;color:var(--fg);white-space:nowrap">for</div>
+        <div class="abs serif" id="nfor" style="font-size:200px;left:1080px;top:420px;color:var(--fg);white-space:nowrap">for</div>
         <div class="abs disp extrude" id="n2" style="font-size:300px;left:690px;top:600px;white-space:nowrap">number.</div>
       </div>
     </div>
@@ -137,7 +138,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
   <!-- ============ SCENE 5 : THE PROOF ============ -->
   <div class="scene" id="s5">
     <div class="layer" id="s5cam">
-      <div class="abs mono" id="proofLbl" style="left:120px;top:96px;font-size:26px;letter-spacing:.32em;color:var(--fg2)">THE PROOF</div>
+      <div class="abs mono" id="proofLbl" style="left:120px;top:96px;font-size:30px;letter-spacing:.32em;color:var(--fg2)">THE PROOF</div>
       <div class="abs disp" id="proofTitle" style="left:112px;top:132px;font-size:96px;color:var(--fg)">Same app. <span class="serif" style="font-weight:400;letter-spacing:-0.01em">Different game.</span></div>
       <div class="abs" id="colA" style="left:120px;top:300px"></div>
       <div class="abs" id="colB" style="left:1000px;top:300px"></div>
@@ -147,12 +148,12 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
   <!-- ============ SCENE 6 : THE FOLLOWER WALL ============ -->
   <div class="scene" id="s6">
     <div class="layer" id="s6cam">
-      <div class="abs" id="floor" style="left:1400px;top:880px"></div>
+      <div class="abs" id="floor" style="left:1380px;top:880px"></div>
       <div class="abs" id="scrim" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg, rgba(19,32,74,.97) 0%, rgba(19,32,74,.9) 38%, rgba(19,32,74,0) 62%)"></div>
       <div class="abs" id="s6text" style="left:0;top:0;width:1920px;height:1080px">
         <div class="abs disp" id="t6a" style="left:120px;top:300px;font-size:120px;color:var(--fg);white-space:nowrap">Those <span style="color:var(--red)">10,000?</span></div>
         <div class="abs serif" id="t6b" style="left:126px;top:430px;font-size:84px;color:var(--fg2);white-space:nowrap">all doing the same thing.</div>
-        <div class="abs disp" id="t6c" style="left:120px;top:300px;font-size:132px;color:var(--red);white-space:nowrap">Collecting numbers.</div>
+        <div class="abs disp" id="t6c" style="left:120px;top:300px;font-size:116px;color:var(--red);white-space:nowrap">Collecting numbers.</div>
         <div class="abs serif" id="t6d" style="left:126px;top:450px;font-size:110px;color:var(--fg);white-space:nowrap">Not reading posts.</div>
       </div>
     </div>
@@ -164,9 +165,9 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
       <div class="abs disp extrude" id="unwind" style="font-size:330px;left:960px;top:330px;white-space:nowrap"></div>
       <div class="abs disp" id="stop" style="font-size:120px;left:960px;top:690px;color:var(--fg);white-space:nowrap">Stop chasing the count.</div>
       <div class="abs disp" id="notgoal" style="font-size:132px;left:960px;top:330px;color:var(--fg);white-space:nowrap">Followers aren't the goal.</div>
-      <div class="abs serif" id="people" style="font-size:330px;left:960px;top:560px;color:var(--sage);white-space:nowrap">People are.</div>
-      <div class="abs" id="crowd" style="left:960px;top:880px"></div>
-      <div class="abs mono" id="sign" style="left:960px;top:1000px;font-size:24px;letter-spacing:.3em;color:var(--fg2);white-space:nowrap">DON'T JUST CONNECT · CONTRIBUTE</div>
+      <div class="abs serif" id="people" style="font-size:330px;left:960px;top:440px;color:var(--sage);white-space:nowrap">People are.</div>
+      <div class="abs" id="crowd" style="left:960px;top:960px"></div>
+      <div class="abs mono" id="sign" style="left:960px;top:1012px;font-size:34px;letter-spacing:.22em;color:var(--fg);white-space:nowrap">DON'T JUST CONNECT · CONTRIBUTE</div>
     </div>
   </div>
 
@@ -249,11 +250,11 @@ function profileCard(name,handle,label,bg,id){
   <div class="card" style="width:560px;left:-280px;top:-230px;padding:40px 44px">
     <div class="row" style="gap:22px">${avatarHTML(96,label,bg)}
       <div><div class="ui" style="font-weight:700;font-size:34px;color:var(--ink)">${name}</div>
-      <div class="ui" style="font-size:26px;color:var(--mute)">${handle}</div></div></div>
-    <div class="ui" style="font-size:26px;color:var(--ink2);margin-top:22px">Let's connect <span class="emo">🤝</span> | Follow back 100%</div>
+      <div class="ui" style="font-size:30px;color:var(--mute)">${handle}</div></div></div>
+    <div class="ui" style="font-size:32px;color:var(--ink);margin-top:22px">Let's connect <span class="emo">🤝</span> | Follow back 100%</div>
     <div class="row" style="justify-content:space-between;margin-top:30px">
       <div><div class="mono" id="${id}Cnt" style="font-size:52px;font-weight:700;color:var(--ink);letter-spacing:-0.02em">9,998</div>
-      <div class="ui" style="font-size:22px;color:var(--mute);margin-top:2px">followers</div></div>
+      <div class="ui" style="font-size:28px;color:var(--mute);margin-top:2px">followers</div></div>
       <div class="ui" id="${id}Btn" style="font-weight:700;font-size:28px;padding:16px 34px;border-radius:999px;background:var(--ink);color:#FBF8F2;border:2px solid var(--ink)">Follow</div>
     </div></div>`;
 }
@@ -266,7 +267,7 @@ function build(){
      <div style="height:16px;width:60%;background:#E6DED1;border-radius:8px"></div>
      <div style="height:14px;width:90%;background:#EEE7DC;border-radius:7px;margin-top:16px"></div>
      <div style="height:14px;width:75%;background:#EEE7DC;border-radius:7px;margin-top:10px"></div>
-     <div class="mono s3seen" style="font-size:20px;color:var(--red);margin-top:22px;font-weight:700;letter-spacing:.06em;opacity:0">SEEN BY 0</div></div>`;
+     <div class="mono s3seen" style="font-size:32px;color:var(--red);margin-top:22px;font-weight:700;letter-spacing:.06em;opacity:0">SEEN BY 0</div></div>`;
   $('s3posts').innerHTML=h;
   // +1 tokens
   let tk=''; for(let i=0;i<46;i++) tk+=`<div class="abs mono tok" style="font-size:54px;font-weight:700;color:var(--red);opacity:0;white-space:nowrap">+1</div>`;
@@ -279,19 +280,19 @@ function build(){
   // proof columns
   const col=(id,tag,name,handle,label,bg,bio,fol,folMax,likeColor,barColor)=>`
    <div class="card" style="width:800px;height:640px;left:0;top:0;padding:44px 50px">
-     <div class="mono" style="font-size:22px;letter-spacing:.3em;color:var(--mute)">${tag}</div>
+     <div class="mono" style="font-size:28px;letter-spacing:.3em;color:var(--mute)">${tag}</div>
      <div class="row" style="gap:20px;margin-top:20px">${avatarHTML(78,label,bg)}
        <div><div class="ui" style="font-weight:700;font-size:32px;color:var(--ink)">${name}</div>
-       <div class="ui" style="font-size:24px;color:var(--mute)">${handle} · ${bio}</div></div></div>
-     <div class="ui" style="font-size:24px;color:var(--mute);margin-top:40px;font-weight:600;letter-spacing:.04em">FOLLOWERS</div>
+       <div class="ui" style="font-size:28px;color:var(--mute)">${handle} · ${bio}</div></div></div>
+     <div class="ui" style="font-size:28px;color:var(--ink2);margin-top:40px;font-weight:600;letter-spacing:.04em">FOLLOWERS</div>
      <div class="row" style="gap:24px;margin-top:8px">
        <div style="flex:1;height:34px;background:#EEE7DC;border-radius:17px;overflow:hidden"><div id="${id}FBar" style="height:100%;width:0;background:${barColor};border-radius:17px"></div></div>
        <div class="mono" id="${id}F" style="font-size:52px;font-weight:700;color:var(--ink);width:230px;text-align:right">0</div></div>
-     <div class="ui" style="font-size:24px;color:var(--mute);margin-top:34px;font-weight:600;letter-spacing:.04em">AVG LIKES PER POST</div>
+     <div class="ui" style="font-size:28px;color:var(--ink2);margin-top:34px;font-weight:600;letter-spacing:.04em">AVG LIKES PER POST</div>
      <div class="row" style="gap:18px;margin-top:4px;align-items:baseline">
        <div class="disp" id="${id}L" style="font-size:210px;color:${likeColor};letter-spacing:-0.05em">0</div>
        <div class="serif" style="font-size:64px;color:var(--ink2)">♡</div></div>
-     <div class="mono" id="${id}R" style="position:absolute;right:50px;bottom:46px;font-size:26px;color:var(--mute);opacity:0"></div>
+     <div class="mono" id="${id}R" style="position:absolute;right:50px;bottom:46px;font-size:40px;font-weight:700;color:var(--mute);opacity:0;text-align:right;line-height:1.1"></div>
    </div>`;
   $('colA').innerHTML=col('A','EXHIBIT A · “LET\'S CONNECT”','Connect Maxx','@connect.maxx','CM','conic-gradient(from 30deg,#2E3A59,#6B7BA6,#2E3A59)','follow back 100%',0,0,'var(--red)','var(--red)');
   $('colB').innerHTML=col('B','EXHIBIT B · REAL AUDIENCE','Maya Builds','@maya.builds','MB','conic-gradient(from 120deg,#4F7A5C,#9DBB8E,#4F7A5C)','posts what she makes',0,0,'var(--real)','var(--real)');
@@ -300,12 +301,12 @@ function build(){
   const cols=['#E5432A','#2E3A59','#C77B3A','#6B7BA6','#9E2A18','#3B3A40'];
   let fl=''; const r2=rng(11);
   for(let i=0;i<34;i++){ const n=names[i%names.length]+(i>=names.length?Math.floor(r2()*90+10):'');
-    fl+=`<div class="card frow" style="width:900px;height:112px;left:-450px;top:0;padding:0 34px;border-radius:22px;display:flex;align-items:center;gap:24px">
+    fl+=`<div class="card frow" style="width:780px;height:112px;left:-390px;top:0;padding:0 34px;border-radius:22px;display:flex;align-items:center;gap:24px">
       ${avatarHTML(70,n.slice(0,2).toUpperCase(),cols[i%cols.length])}
-      <div style="flex:1"><div class="ui" style="font-weight:700;font-size:28px;color:var(--ink)">@${n}</div>
-      <div class="ui" style="font-size:23px;color:var(--mute)">Let's connect <span class="emo">🤝</span> | Follow back 100% | #FollowBack</div></div>
+      <div style="flex:1;min-width:0"><div class="ui" style="font-weight:700;font-size:28px;color:var(--ink)">@${n}</div>
+      <div class="ui" style="font-size:23px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Let's connect <span class="emo">🤝</span> | Follow back 100% | #FollowBack</div></div>
       <div class="ui" style="font-weight:700;font-size:22px;padding:12px 24px;border-radius:999px;border:2px solid var(--ink);color:var(--ink)">Following</div>
-      <div class="mono" style="font-size:22px;color:var(--red);font-weight:700;width:150px;text-align:right">♡ 0 read</div></div>`; }
+      <div class="mono" style="font-size:22px;color:var(--red);font-weight:700;width:130px;text-align:right">♡ 0 read</div></div>`; }
   $('floor').innerHTML=fl;
   // crowd (real people)
   const pc=['#4F7A5C','#C77B3A','#2E3A59','#9DBB8E','#E5432A','#6B7BA6','#B08968','#3B3A40','#7FA37A'];
@@ -317,7 +318,7 @@ function build(){
 function vis(id,o){ $(id).style.opacity=o; }
 // exclusive scene windows with a short crossfade at each boundary
 const BND=i=> i>=TIMING.lines.length? 1e9 : (i===0? -1 : LS(i)-0.12);
-function env(t,i0,i1){ const a=BND(i0), b=BND(i1), w=.16; return clamp((t-(a-w))/(2*w))*(1-clamp((t-(b-w))/(2*w))); }
+function env(t,i0,i1){ const a=BND(i0), b=BND(i1), w=.06; return clamp((t-(a-w))/(2*w))*(1-clamp((t-(b-w))/(2*w))); }
 
 function scene12(t){
   const a=LS(0), two=W(0,'Two'), b=LS(1), how=W(1,'How'), thisW=W(1,'This'), lets=W(1,"Let's"), back=LE(1);
@@ -332,60 +333,64 @@ function scene12(t){
   // move to backdrop for scene 2
   const bd=E.inOutQuint(P(t,b-.35,b+.6));
   const bigS = lerp(1.14,1,pin) * lerp(1,.6,pb) * lerp(1,1.25,bd);
-  const bigX = lerp(0,-300,pb) + lerp(0,260,bd) + drift(t,.7,6);
+  const bigX = lerp(0,-300,pb) + lerp(0,620,bd) + drift(t,.7,6);
   const bigY = lerp(0,-150,pb) + lerp(0,60,bd) + drift(t,.55,5,1);
   const bigZ = lerp(0,-900,bd);
   tf($('big'),{x:bigX,y:bigY,z:bigZ,s:bigS,rx:lerp(0,8,bd),ry:lerp(-2,-10,bd)});
   $('bigNum').style.color = '';
-  $('big').style.opacity = lerp(1,.11,bd);
-  $('big').style.filter = `blur(${lerp(0,5,bd)}px)`;
-  tf($('bigLbl'),{x:lerp(80,0,E.outExpo(P(t,.25,.95))),o:E.outCubic(P(t,.25,.7))*(1-P(t,b-.4,b))});
+  // opacity/filter live on the leaves (opacity on a preserve-3d parent flattens it)
+  const bigO = lerp(1,.1,E.outCubic(P(t,b-.55,b-.15)))*(1-P(t,s3-.5,s3-.15));
+  const bigBlur = `blur(${lerp(0,5,bd)}px)`;
+  $('bigNum').style.opacity = bigO; $('bigNum').style.filter = bigBlur;
+  $('bigLbl').style.filter = bigBlur;
+  tf($('bigLbl'),{x:lerp(80,0,E.outExpo(P(t,.25,.95))),o:bigO*E.outCubic(P(t,.25,.7))*(1-P(t,b-.4,b))});
+  // "2 likes" answers the 10,000 on "Two"
+  const tl=E.outExpo(P(t,two-.05,two+.45));
+  tf($('twoLikes'),{x:lerp(60,0,tl),z:60,s:lerp(.9,1,tl),o:tl*(1-P(t,b-.45,b-.1))});
   // ---- the post card: enters on "Two" from right (only likes row visible first), then full on scene 2
-  const cIn=E.outExpo(P(t,two-.05,two+.7));
+  const cIn=E.outExpo(P(t,b-.4,b+.4));
   const full=E.inOutQuint(P(t,b-.3,b+.7));
   const cx = lerp(1700,1400,cIn)+lerp(0,-100,full) + drift(t,.6,6,2);
   const cy = lerp(980,790,cIn)+lerp(0,-250,full) + drift(t,.5,5,3);
   const cs = lerp(.56,.6,cIn)*lerp(1,1.55,full);
   const ry = lerp(-26,-18,cIn)+lerp(0,4,full)+drift(t,.4,1.2);
   const rx = lerp(14,10,cIn)+lerp(0,-4,full);
-  tf($('postWrap'),{x:cx,y:cy,z:lerp(-200,0,cIn)+lerp(0,80,full),rx,ry,rz:lerp(4,2,cIn),s:cs,o:cIn});
+  tf($('postWrap'),{x:cx,y:cy,z:lerp(-200,0,cIn)+lerp(0,80,full),rx,ry,rz:lerp(4,2,cIn),s:cs,o:cIn*(1-P(t,s3-.5,s3-.15))});
   $('postWrap').style.left='0px';$('postWrap').style.top='0px';
   // body text types with VO
   const full_text="Let's connect! 🤝 Drop a 👋 and I'll follow back!";
   const tp = P(t,lets-.05,back-.1);
   const chars=Array.from(full_text); const n=Math.floor(chars.length*tp);
   const shown=chars.slice(0,n).join('');
-  const blank = t<b-.3 ? "Let's connect! 🤝 Drop a 👋 and I'll follow back!" : shown; // in hook, card text is already there (blurred by being small)
-  $('postText').innerHTML = (t<b-.3?full_text: shown + (tp<1&&tp>0&&Math.floor(t*3)%2===0?'<span style="color:var(--red)">|</span>':'')).replace(/(🤝|👋)/g,'<span class="emo">$1</span>');
-  $('postText').style.opacity = t<b-.3?1:1;
+  $('postText').innerHTML = (shown + (tp<1&&tp>0&&Math.floor(t*3)%2===0?'<span style="color:var(--red)">|</span>':'')).replace(/(🤝|👋)/g,'<span class="emo">$1</span>');
   // likes ring draws after "likes"
-  const rp=E.inOutQuint(P(t,two+.35,two+1.0));
+  const rp=E.inOutQuint(P(t,thisW+.1,thisW+.7));
   const rpath=$('ringPath'); const L=560; rpath.style.strokeDasharray=L; rpath.style.strokeDashoffset=L*(1-rp);
   $('likeChip').style.color = rp>0?'var(--red)':'var(--ink)';
   // ---- scene 2 type
   const hw=E.outExpo(P(t,how-.05,how+.6));
-  tf($('how'),{x:lerp(-60,0,hw),y:0,z:40,o:hw*(1-P(t,s3-.5,s3-.1))});
+  tf($('how'),{x:lerp(-60,0,hw),y:0,z:40,o:hw*(1-P(t,s3-.5,s3-.15))});
   const th=E.spring(P(t,thisW-.05,thisW+.8));
-  tf($('this'),{x:0,y:lerp(60,0,th),z:80,s:lerp(.8,1,th),o:clamp(th*2)*(1-P(t,s3-.5,s3-.1))});
+  tf($('this'),{x:0,y:lerp(60,0,th),z:80,s:lerp(.8,1,th),o:clamp(th*2)*(1-P(t,s3-.5,s3-.15))});
   const ar=E.inOutQuint(P(t,thisW+.15,thisW+.7));
   const ap=$('arrowPath'),ah=$('arrowHead'); ap.style.strokeDasharray=420; ap.style.strokeDashoffset=420*(1-ar);
   ah.style.strokeDasharray=90; ah.style.strokeDashoffset=90*(1-E.outCubic(P(t,thisW+.6,thisW+.85)));
-  $('arrow').style.opacity=1-P(t,s3-.5,s3-.1);
+  $('arrow').style.opacity=1-P(t,s3-.5,s3-.15);
   // whole camera slow push in scene 2
   const camP=P(t,b,s3);
   tf($('s12cam'),{z:lerp(0,120,camP),rx:drift(t,.3,.4)});
   // transition: giant blurred +1 sweeps across foreground
-  const fg=P(t,s3-.55,s3+.25);
+  const fg=P(t,s3-.6,s3-.05);
   tf($('fgPlus'),{x:lerp(2100,-1500,E.inOut(fg)),y:-40,z:600,o:fg>0&&fg<1?1:0});
 }
 
 function scene3(t){
   const a=LS(2), e=LE(2), s4=LS(3);
-  const ev=env(t,2,3); vis('s3',ev); if(ev<=0) return;
+  const exit=E.inCubic(P(t,s4-.55,s4-.08));
+  const ev=env(t,2,3); vis('s3',ev*(1-exit)); if(ev<=0) return;
   const f1=W(2,'follow',0), y2=W(2,'You',1), f2=W(2,'follow',1), we=W(2,'We'), plus=W(2,'plus'), nob=W(2,'nobody'), and=W(2,'And');
   const enter=E.outExpo(P(t,a-.45,a+.5));
-  const exit=E.inCubic(P(t,s4-.45,s4+.2));
-  tf($('s3cam'),{z:lerp(-500,0,enter)+lerp(0,500,exit),rx:lerp(10,0,enter)+drift(t,.3,.5),ry:drift(t,.25,.8,1),o:1-exit*0.9});
+  tf($('s3cam'),{z:lerp(-500,0,enter)+lerp(0,500,exit),rx:lerp(10,0,enter)+drift(t,.3,.5),ry:drift(t,.25,.8,1)});
   // profile cards
   tf($('profL'),{x:lerp(-200,0,enter),ry:22+drift(t,.5,1.2),rx:4,z:0});
   tf($('profR'),{x:lerp(200,0,enter),ry:-22+drift(t,.5,1.2,2),rx:4,z:0});
@@ -414,12 +419,13 @@ function scene3(t){
     el.style.opacity= clamp(p*6)*clamp((1-p)*6);
     el.style.transform=`translate3d(${x-40}px,${y-60}px,${260*Math.sin(Math.PI*q)}px) scale(${scale*(1+.35*Math.sin(Math.PI*q))})`;
   };
-  fly(toks[0],L,R,f1+.05,.75,1.25);
-  fly(toks[1],R,L,f2+.05,.75,1.25);
+  fly(toks[0],L,{x:1240,y:540},f1+.05,.75,1.25);
+  fly(toks[1],R,{x:320,y:540},f2+.05,.75,1.25);
+  const LT={x:500,y:150}, RT={x:1420,y:150};
   const rr=rng(3);
   for(let i=2;i<toks.length;i++){
-    const dir=i%2? [L,R]:[R,L]; const t0=plus+.1+ (i-2)*0.075*(1-.5*rr()); const dur=.55+rr()*.3;
-    fly(toks[i],{x:dir[0].x+rr()*80-40,y:dir[0].y+rr()*120-60},{x:dir[1].x+rr()*80-40,y:dir[1].y+rr()*120-60},t0,dur,.6+rr()*.6,-120-rr()*360);
+    const dir=i%2? [LT,RT]:[RT,LT]; const t0=plus+.1+ (i-2)*0.075*(1-.5*rr()); const dur=.55+rr()*.3;
+    fly(toks[i],{x:dir[0].x+rr()*80-40,y:dir[0].y+rr()*40-20},{x:dir[1].x+rr()*80-40,y:dir[1].y+rr()*40-20},t0,dur,.6+rr()*.6,-80-rr()*160);
   }
   // unread posts between them
   const posts=document.querySelectorAll('.s3p'), seen=document.querySelectorAll('.s3seen');
@@ -438,19 +444,19 @@ function scene4(t){
   const ev=env(t,3,4); vis('s4',ev); if(ev<=0) return;
   const enter=E.outExpo(P(t,a-.4,a+.4));
   // part 1: connection (struck)
-  const cIn=E.outExpo(P(t,a-.25,a+.45));
+  const cIn=E.outExpo(P(t,a-.08,a+.5));
   const sk=E.inOutQuint(P(t,con+.25,con+.65));
   const sp=$('strike'); sp.style.strokeDasharray=1400; sp.style.strokeDashoffset=1400*(1-sk);
   const part2=E.inOutQuint(P(t,num1-.35,num1+.25));
   tf($('conn'),{y:lerp(40,0,cIn)+lerp(0,-260,part2),z:lerp(0,-700,part2),s:1,o:cIn*(1-part2)});
-  tf($('itsnot'),{o:E.outCubic(P(t,a-.2,a+.2))});
+  tf($('itsnot'),{o:E.outCubic(P(t,a-.08,a+.25))});
   // part 2: number for number + digit wall
   const n1=E.spring(P(t,num1-.08,num1+.7)), nf=E.outExpo(P(t,forW-.05,forW+.4)), n2=E.spring(P(t,num2-.08,num2+.7));
-  const exit=E.inOutQuint(P(t,s5-.5,s5+.2));
-  tf($('n1'),{x:lerp(-120,0,n1),z:lerp(-300,0,n1),o:clamp(n1*2)});
-  tf($('nfor'),{y:lerp(30,0,nf),o:nf});
-  tf($('n2'),{x:lerp(140,0,n2),z:lerp(-300,0,n2),o:clamp(n2*2)});
-  tf($('nfn'),{z:lerp(0,400,exit),o:1-exit});
+  const exit=E.inOutQuint(P(t,s5-.55,s5-.08));
+  tf($('n1'),{x:lerp(-120,0,n1),z:lerp(-300,0,n1),o:clamp(n1*2)*(1-exit)});
+  tf($('nfor'),{y:lerp(30,0,nf),o:nf*(1-exit)});
+  tf($('n2'),{x:lerp(140,0,n2),z:lerp(-300,0,n2),o:clamp(n2*2)*(1-exit)});
+  tf($('nfn'),{z:lerp(0,400,exit)});
   // digits drift in depth; camera slowly flies forward
   const fly=(t-a)*160;
   document.querySelectorAll('.dig').forEach(el=>{
@@ -458,24 +464,24 @@ function scene4(t){
     let z=((z0+fly+2200)%2400)-2200;
     const fade=clamp((z+2200)/700)*clamp((300-z)/400);
     el.style.transform=`translate3d(${x}px,${y}px,${z}px)`;
-    el.style.opacity=fade*lerp(.0,.2,E.outCubic(P(t,a-.2,num1)))*(.4+.6*s)*(1-exit);
+    el.style.opacity=fade*lerp(0,.11,E.outCubic(P(t,a-.2,num1)))*(.4+.6*s)*(1-exit);
   });
   tf($('s4cam'),{rx:drift(t,.3,.6),ry:drift(t,.22,.9,1),z:lerp(-150,0,enter)});
 }
 
 function scene5(t){
   const a=LS(4), proof=W(4,'proof'), ten=W(4,'Ten'), three=W(4,'three'), eight=W(4,'Eight'), hund=W(4,'hundred',1), fif=W(4,'fifty'), e=LE(4), s6=LS(5);
-  const ev=env(t,4,5); vis('s5',ev); if(ev<=0) return;
+  const exit=E.inOutQuint(P(t,s6-.6,s6-.1));
+  const ev=env(t,4,5); vis('s5',ev*(1-exit)); if(ev<=0) return;
   const enter=E.outExpo(P(t,a-.45,a+.5));
   tf($('proofLbl'),{x:lerp(-40,0,enter),o:enter});
   tf($('proofTitle'),{x:lerp(-60,0,E.outExpo(P(t,a-.3,a+.6))),o:E.outCubic(P(t,a-.3,a+.4))});
-  const A=E.outExpo(P(t,ten-.35,ten+.45)), B=E.outExpo(P(t,eight-.35,eight+.45));
+  const A=E.outExpo(P(t,a-.05,a+.6)), B=E.outExpo(P(t,a+.15,a+.8));
   // after "fifty": B rises, A recedes
   const verdict=E.inOutQuint(P(t,fif+.2,fif+1.0));
   // exit: push into A's follower number (match to scene 6)
-  const exit=E.inOutQuint(P(t,s6-.55,s6+.35));
   tf($('colA'),{x:lerp(-80,0,A)+lerp(0,0,exit),z:lerp(-300,0,A)+lerp(0,-140,verdict),ry:lerp(18,8,A)+drift(t,.4,.8),rx:4,o:A*lerp(1,.7,verdict)});
-  tf($('colB'),{x:lerp(80,0,B),z:lerp(-300,0,B)+lerp(0,60,verdict),ry:lerp(-18,-8,B)+drift(t,.4,.8,1),rx:4,o:B});
+  tf($('colB'),{x:lerp(80,0,B),z:lerp(-300,0,B)+lerp(0,60,verdict),ry:lerp(-18,-8,B)+drift(t,.4,.8,1),rx:4,o:B*lerp(.35,1,E.outCubic(P(t,eight-.35,eight+.2)))});
   // counters
   const fA=E.outCubic(P(t,ten-.1,ten+.9)), lA=P(t,three-.05,three+.3);
   $('AF').textContent=fmt(10000*fA); $('AFBar').style.width=(100*fA)+'%';
@@ -483,17 +489,17 @@ function scene5(t){
   const fB=E.outCubic(P(t,eight-.1,eight+.9)), lB=E.outCubic(P(t,hund-.1,fif+.4));
   $('BF').textContent=fmt(800*fB); $('BFBar').style.width=(8*fB)+'%';
   $('BL').textContent=fmt(150*lB);
-  $('AR').textContent='engagement 0.03%'; $('BR').textContent='engagement 18.8%';
+  $('AR').innerHTML='<div style="font-size:28px;font-weight:600;letter-spacing:.08em">ENGAGEMENT</div>0.03%'; $('BR').innerHTML='<div style="font-size:28px;font-weight:600;letter-spacing:.08em">ENGAGEMENT</div>18.8%';
   $('AR').style.opacity=E.outCubic(P(t,three+.3,three+.7)); $('BR').style.opacity=E.outCubic(P(t,fif+.1,fif+.5));
   $('BR').style.color='var(--real)'; $('AR').style.color='var(--red)';
-  tf($('s5cam'),{z:lerp(-200,0,enter)+lerp(0,900,exit),x:lerp(0,520,exit),y:lerp(0,120,exit),rx:drift(t,.3,.4),o:1-exit});
+  tf($('s5cam'),{z:lerp(-200,0,enter)+lerp(0,900,exit),x:lerp(0,520,exit),y:lerp(0,120,exit),rx:drift(t,.3,.4)});
 }
 
 function scene6(t){
-  const a=LS(5), they=W(5,"They're"), coll=W(5,'Collecting'), notW=W(5,'Not'), e=LE(5), s7=LS(6);
+  const a=LS(5), those=W(5,'those'), they=W(5,"They're"), coll=W(5,'Collecting'), notW=W(5,'Not'), e=LE(5), s7=LS(6);
   const ev=env(t,5,6); vis('s6',ev); if(ev<=0) return;
   const enter=E.outExpo(P(t,a-.4,a+.6));
-  const exit=E.inOutQuint(P(t,s7-.6,s7+.3));
+  const exit=E.inOutQuint(P(t,s7-.6,s7-.1));
   // floor of follower rows, scrolling toward camera
   const rows=document.querySelectorAll('.frow'); const spacing=150, n=rows.length;
   const speed=lerp(260,900,E.inCubic(P(t,a,e)));
@@ -505,11 +511,11 @@ function scene6(t){
     const z=-depth*0.95+380, y=-depth*0.34;
     const fade=clamp((n*spacing-depth)/1200)*clamp((depth+40)/260);
     el.style.transform=`translate3d(0px,${y}px,${z}px) rotateX(48deg)`;
-    el.style.opacity=fade;
+    el.style.opacity=fade*enter*(1-exit);
   });
-  tf($('floor'),{y:lerp(300,0,enter),z:lerp(-300,0,enter),ry:-18+drift(t,.3,2),rz:-2,s:1.05,o:enter*(1-exit)});
+  tf($('floor'),{y:lerp(300,0,enter),z:lerp(-300,0,enter),ry:-18+drift(t,.3,2),rz:-2,s:1.05});
   // type
-  const p1=E.outExpo(P(t,a-.2,a+.5)), p2=E.outExpo(P(t,they-.05,they+.5)), p3=E.spring(P(t,coll-.08,coll+.7)), p4=E.outExpo(P(t,notW-.05,notW+.5));
+  const p1=E.outExpo(P(t,those-.12,those+.45)), p2=E.outExpo(P(t,they-.05,they+.5)), p3=E.spring(P(t,coll-.08,coll+.7)), p4=E.outExpo(P(t,notW-.05,notW+.5));
   const swap=E.inOutQuint(P(t,coll-.3,coll));
   tf($('t6a'),{y:lerp(30,0,p1)+lerp(0,-60,swap),z:200,o:p1*(1-swap)});
   tf($('t6b'),{y:lerp(24,0,p2)+lerp(0,-60,swap),z:200,o:p2*(1-swap)});
@@ -522,7 +528,7 @@ function scene7(t){
   const a=LS(6), stop=W(6,'Stop'), fol=W(6,'Followers'), goal=W(6,'goal',0,'end'), ppl=W(6,'People'), e=LE(6), end=TIMING.total;
   const ev=env(t,6,99); vis('s7',ev); if(ev<=0) return;
   // unwinding counter 10,000 → 0
-  const u0=E.outExpo(P(t,a-.5,a+.2));
+  const u0=E.outExpo(P(t,a-.08,a+.35));
   const unw=E.inOutQuint(P(t,a+.1,fol-.25));
   const uv=10000*(1-unw);
   $('unwind').textContent=fmt(uv);
@@ -540,7 +546,7 @@ function scene7(t){
   // crowd of real people
   document.querySelectorAll('.crw').forEach((el,i)=>{ const d=Math.abs(i-4); const p=E.outBack(P(t,ppl+.55+d*.09,ppl+1.05+d*.09));
     el.style.transform=`translate3d(0,${lerp(50,0,p)}px,0) scale(${lerp(.4,1,p)})`; el.style.opacity=clamp(p*2); });
-  tf($('crowd'),{y:-60});
+  tf($('crowd'),{y:-40});
   const sg=E.outCubic(P(t,ppl+1.4,ppl+2.0));
   tf($('sign'),{x:-$('sign').offsetWidth/2,y:-20,o:sg});
   // camera: gentle settle, very slow push at the end
@@ -549,14 +555,15 @@ function scene7(t){
 
 function captions(t){
   const pill=$('capPill');
-  let li=-1; for(let i=0;i<TIMING.lines.length;i++){ const L=TIMING.lines[i]; if(t>=L.start-.15&&t<=L.start+L.duration+.25) li=i; }
+  const NL=TIMING.lines.length;
+  let li=-1; for(let i=0;i<NL;i++){ const L=TIMING.lines[i]; const endW = i+1<NL ? TIMING.lines[i+1].start-.15 : L.start+L.duration+.6; if(t>=L.start-.15&&t<endW) li=i; }
   if(li<0){ pill.parentElement.style.opacity=0; return; }
   const L=TIMING.lines[li]; const words=CAPS[li].split(' ');
   const p=P(t,L.start,L.start+L.duration);
   // highlight progressively (by char proportion)
   const tot=CAPS[li].length; let acc=0;
   pill.innerHTML=words.map(w=>{ const on=(acc/tot)<=p+0.02; acc+=w.length+1; return `<span class="w ${on?'on':''}">${w.replace(/(👋)/g,'<span class="emo">$1</span>')}</span>`}).join(' ');
-  const fi=P(t,L.start-.15,L.start+.05)*(1-P(t,L.start+L.duration+.05,L.start+L.duration+.25));
+  const fi=(li===0?P(t,L.start-.15,L.start+.05):1)*(li===NL-1?1-P(t,L.start+L.duration+.35,L.start+L.duration+.6):1);
   pill.parentElement.style.opacity=fi;
 }
 

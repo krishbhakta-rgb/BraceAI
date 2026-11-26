@@ -9,6 +9,9 @@ import numpy as np, soundfile as sf
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = lambda *p: os.path.join(ROOT, 'assets/audio', *p)
 SR = 48000
+DRIVE = 1.0                                   # limiter tanh drive
+DUCK = 0.55                                   # music duck depth under VO (0..1)
+LINE_DB = [0, 0, -1, -2, 0, -3.5, -3.5]        # per-line VO gain (dB) for a dynamic arc
 
 # ---- timeline knobs ----
 FIRST = 0.30                                  # first word at 0.30 s (hook lands immediately)
@@ -73,39 +76,43 @@ def build_audio():
     vo = np.zeros(N); sfx = np.zeros(N)
     # --- VO (line 7 split for the dramatic pause)
     for L in T['lines']:
-        x = read(A(L['file']))
-        if L.get('split'):
-            k = int(L['split'] * SR); place(vo, x[:k], L['start']); place(vo, x[k:], L['start'] + L['split'] + PAUSE_BEFORE[1])
-        else: place(vo, x, L['start'])
+        x = read(A(L['file'])); g = db(LINE_DB[L['id'] - 1])
+        if L.get('split'):   # line gain applies before the pause only; "People are." stays at full level
+            k = int(L['split'] * SR); place(vo, x[:k], L['start'], g); place(vo, x[k:], L['start'] + L['split'] + PAUSE_BEFORE[1])
+        else: place(vo, x, L['start'], g)
     pk = np.abs(vo).max(); vo *= db(-3) / pk if pk > 0 else 1
     # --- SFX cues
     S = {n: read(A('sfx', n + '.wav')) for n in ['impact', 'tick', 'whoosh', 'paper', 'pop', 'riser', 'swell'] if os.path.exists(A('sfx', n + '.wav'))}
     L = T['lines']; LS = lambda i: L[i]['start']
     def cue(n, t, g=0):
         if n in S: place(sfx, S[n], t, db(g))
+    CUT = 0.12                                  # scene cuts land ~0.12 s before each line start
+    WPK = 0.23                                  # whoosh.wav energy peak (RMS max ~0.22 s, abs max ~0.25 s)
     cue('impact', 0.0, -2)
     for k in range(7): cue('tick', 0.03 + k * 0.08, -14 - k)          # counter spin in the hook
-    cue('paper', word_t(L[0], 'Two') - 0.05, -8)                       # card enters
-    cue('pop', word_t(L[0], 'Two') + 0.45, -12)                        # ring draws
-    cue('whoosh', LS(1) - 0.35, -10)                                    # card to center
+    cue('impact', word_t(L[0], 'Two') - 0.03, -12)                     # "2 likes" slam
+    cue('whoosh', LS(1) - CUT - WPK, -10)                                    # card to center
     cue('pop', word_t(L[1], 'This') - 0.02, -9)
-    for k in range(10): cue('tick', word_t(L[1], "Let's") + k * 0.18, -22)  # typing
-    cue('whoosh', LS(2) - 0.45, -6)                                     # giant +1 wipe
+    cue('pop', word_t(L[1], 'This') + .4, -12)                         # ring draws (moved to line 2)
+    for k in range(14): cue('tick', word_t(L[1], "Let's") + k * 0.175, -22)  # typing
+    cue('whoosh', LS(2) - 0.35 - WPK, -6)                               # giant +1 wipe (visual LS(2)-.6..-.05, centred ~-.35)
     cue('pop', word_t(L[2], 'follow', 0), -8); cue('pop', word_t(L[2], 'follow', 1), -8)
     cue('tick', word_t(L[2], 'follow', 0) + .75, -12); cue('tick', word_t(L[2], 'follow', 1) + .75, -12)
     p = word_t(L[2], 'plus')
     for k in range(14): cue('tick', p + .1 + k * .075, -16 - k * .5)  # swarm
-    cue('whoosh', LS(3) - 0.35, -10)
-    cue('paper', word_t(L[3], 'connection', 0, 'end') + .2, -8)          # strike-through
+    cue('whoosh', LS(3) - CUT - WPK, -10)
+    cue('paper', word_t(L[3], 'connection') + .25, -8)          # strike-through
     cue('impact', word_t(L[3], 'number', 0) - .02, -9); cue('impact', word_t(L[3], 'number', 1) - .02, -11)
-    cue('whoosh', LS(4) - 0.4, -10)
+    cue('whoosh', LS(4) - CUT - WPK, -10)
     cue('paper', word_t(L[4], 'Ten') - .3, -9); cue('paper', word_t(L[4], 'Eight') - .3, -9)
     for k in range(8): cue('tick', word_t(L[4], 'Ten') + k * .1, -18)
     for k in range(8): cue('tick', word_t(L[4], 'Eight') + k * .1, -18)
+    cue('pop', word_t(L[4], 'three') + .3, -9)
     cue('pop', word_t(L[4], 'fifty', 0, 'end') + .05, -7)
-    cue('whoosh', LS(5) - 0.45, -8)
+    cue('whoosh', LS(5) - CUT - WPK, -8)
     cue('impact', word_t(L[5], 'Collecting') - .03, -12)
     cue('riser', LS(6) - 1.4, -14)
+    for k in range(12): cue('tick', LS(6) + .1 + k * .11, -16 - k * .6)  # counter unwind
     ppl = word_t(L[6], 'People')
     cue('swell', ppl - .1, -6)
     # --- music bed with VO ducking + drop before "People are."
@@ -113,7 +120,7 @@ def build_audio():
     if len(music) < N: music = np.tile(music, int(np.ceil(N / len(music))))
     music = music[:N]; pk = np.abs(music).max(); music *= (db(-14) / pk) if pk > 0 else 1
     env = np.abs(vo); w = int(.12 * SR); env = np.convolve(env, np.ones(w) / w, 'same')
-    duck = 1 - 0.55 * np.clip(env / (env.max() * .15 + 1e-9), 0, 1)
+    duck = 1 - DUCK * np.clip(env / (env.max() * .15 + 1e-9), 0, 1)
     k = int(.25 * SR); duck = np.convolve(duck, np.ones(k) / k, 'same')
     t = np.arange(N) / SR
     drop = np.interp(t, [0, ppl - .9, ppl - .45, ppl + 1.2, ppl + 2.2, total - 1.2, total], [1, 1, .18, .18, .8, .8, 0])
@@ -122,7 +129,7 @@ def build_audio():
     mix = vo + bed + sfx * 0.9
     mix = mix[:int(total * SR)]
     # gentle limiter
-    pk = np.abs(mix).max(); mix = np.tanh(mix / pk * 1.4) / np.tanh(1.4) * db(-1.2)
+    pk = np.abs(mix).max(); mix = np.tanh(mix / pk * DRIVE) / np.tanh(DRIVE) * db(-1.2)
     st = np.stack([mix, mix], 1)
     sf.write(A('mix_raw.wav'), st, SR, subtype='PCM_24'); print('mix written', total)
 
