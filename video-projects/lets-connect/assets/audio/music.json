@@ -1,0 +1,24 @@
+{
+  "file": "music.wav",
+  "bpm": 100,
+  "time_signature": "4/4",
+  "beat_seconds": 0.6,
+  "bar_seconds": 2.4,
+  "duration": 60.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "loudness_lufs": -24.0,
+  "peak_dbfs": -12.6,
+  "key": "F major / D minor (Fmaj9 - Am9 - Dm9 - Bbmaj7, 2 bars each)",
+  "source": "synthesized in Python/numpy (ForgeGUI music generation was locked behind a paid plan)",
+  "arrangement": [
+    {"bars": "1-2",  "start": 0.0,  "desc": "pad only, 1.5 s fade-in"},
+    {"bars": "3-4",  "start": 4.8,  "desc": "+ sub bass + 8th-note pulse keys"},
+    {"bars": "5-8",  "start": 9.6,  "desc": "+ soft kick (four on the floor, sidechain duck)"},
+    {"bars": "9-12", "start": 19.2, "desc": "+ hats + bell arpeggio (soft)"},
+    {"bars": "13-22","start": 28.8, "desc": "full: + rim on 2 and 4, arp full"},
+    {"bars": "23",   "start": 52.8, "desc": "hats/rim drop out"},
+    {"bars": "24-25","start": 55.2, "desc": "kick and arp out, pad/bass/pulse tail, 4 s fade-out to 60.0"}
+  ],
+  "mix_note": "Delivered at -24 LUFS so it sits about 8 dB under the -16 LUFS VO at unity gain; duck a further 3-6 dB under speech if desired. Every bar starts on a multiple of 2.4 s, so cuts can land on the grid."
+}

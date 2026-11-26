@@ -8,8 +8,9 @@ const ROOT = path.resolve(__dirname, '..');
 const URL = 'file://' + path.join(ROOT, 'src/index.html');
 const TIMING = path.join(ROOT, 'assets/audio/timing_final.json');
 
+const DSF = +(process.env.DSF || 1);
 async function openPage(browser) {
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: DSF });
   page.on('console', m => { if (m.type() === 'warning' || m.type() === 'error') console.error('[page]', m.text()); });
   await page.goto(URL);
   await page.waitForFunction(() => window.__ready === true);
@@ -41,7 +42,7 @@ async function openPage(browser) {
       while (true) {
         const i = next++; if (i >= N) break;
         await page.evaluate(t => window.renderFrame(t), i / fps);
-        await page.screenshot({ path: path.join(out, String(i).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 95 });
+        await page.screenshot({ path: path.join(out, String(i).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: +(process.env.JPGQ || 95) });
         if (++done % 150 === 0) console.log(`${done}/${N} (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
       }
       await page.close();

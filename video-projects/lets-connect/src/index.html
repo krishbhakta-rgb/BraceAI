@@ -6,17 +6,18 @@
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
 :root{
-  --paper:#EFE8DC; --paper2:#E2D8C7; --paper3:#D6CAB5;
+  --paper:#F4EDE1; --paper2:#E2D8C7; --paper3:#D6CAB5;
+  --bg:#13204A; --bgDeep:#0B1433; --bgLift:#1E3170; --fg:#F4EDE1; --fg2:#B9C0DA;
   --ink:#17171B; --ink2:#3B3A40; --mute:#8A8276;
-  --red:#E5432A; --redDeep:#9E2A18; --sage:#4F7A5C; --sageDeep:#2F5139;
+  --red:#FF6A1A; --redDeep:#B33F00; --sage:#FFD23F; --sageDeep:#C99A00; --real:#2E8B57;
   --disp:'Bricolage Grotesque',sans-serif; --serif:'Instrument Serif',serif;
   --mono:'JetBrains Mono',monospace; --ui:'Inter',sans-serif;
   --emoji:'Noto Color Emoji';
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1920px;height:1080px;overflow:hidden;background:var(--paper)}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
 #stage{position:absolute;inset:0;overflow:hidden;background:
-  radial-gradient(120% 90% at 30% 20%, #F5EFE5 0%, var(--paper) 45%, #E4DACA 100%);}
+  radial-gradient(110% 95% at 32% 22%, #22377A 0%, var(--bg) 48%, var(--bgDeep) 100%);}
 .scene{position:absolute;inset:0;perspective:1900px;perspective-origin:50% 45%;opacity:0;pointer-events:none}
 .layer{position:absolute;inset:0;transform-style:preserve-3d}
 .abs{position:absolute;transform-style:preserve-3d;will-change:transform}
@@ -28,32 +29,32 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--paper)}
 
 /* extruded vermilion type */
 .extrude{color:var(--red);
-  text-shadow:1px 1px 0 #D63B23,2px 2px 0 #CB3720,3px 3px 0 #C0331E,4px 4px 0 #B5301C,5px 5px 0 #AA2D1A,
-  6px 6px 0 #A02A19,7px 7px 0 #962818,8px 8px 0 #8C2616,9px 9px 0 #842415,10px 10px 0 #7C2214,
-  18px 26px 30px rgba(60,30,10,.28), 40px 60px 80px rgba(60,30,10,.18);}
+  text-shadow:1px 1px 0 #F25F12,2px 2px 0 #E5570F,3px 3px 0 #D8500D,4px 4px 0 #CB4A0B,5px 5px 0 #BE4409,
+  6px 6px 0 #B23F07,7px 7px 0 #A53A06,8px 8px 0 #993505,9px 9px 0 #8D3104,10px 10px 0 #812D03,
+  18px 28px 34px rgba(3,8,25,.55), 40px 64px 90px rgba(3,8,25,.45);}
 .extrude-ink{color:var(--ink);
   text-shadow:1px 1px 0 #2a2a30,2px 2px 0 #2a2a30,3px 3px 0 #26262b,4px 4px 0 #222227,5px 5px 0 #1f1f23,6px 6px 0 #1c1c20,
   16px 24px 28px rgba(40,25,10,.25);}
 
 /* cards */
 .card{position:absolute;background:#FBF8F2;border-radius:28px;
-  box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 1px rgba(23,23,27,.06), 0 30px 60px -20px rgba(70,45,20,.35), 0 60px 120px -40px rgba(70,45,20,.35)}
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 1px rgba(23,23,27,.06), 0 30px 60px -20px rgba(2,6,22,.6), 0 70px 130px -40px rgba(2,6,22,.65)}
 .avatar{border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#FBF8F2;font-family:var(--disp);font-weight:800;letter-spacing:-0.04em}
 .row{display:flex;align-items:center}
-.shadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side, rgba(70,45,20,.35), rgba(70,45,20,0));filter:blur(8px)}
+.shadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side, rgba(2,6,22,.55), rgba(2,6,22,0));filter:blur(10px)}
 
 /* overlays */
-#grain{position:absolute;inset:-100px;pointer-events:none;opacity:.17;mix-blend-mode:multiply;
+#grain{position:absolute;inset:-100px;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .2  0 0 0 1.1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
 #fibers{position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
-  background:radial-gradient(70% 60% at 50% 45%, rgba(0,0,0,0) 55%, rgba(80,55,25,.22) 100%);}
+  background:radial-gradient(75% 65% at 50% 45%, rgba(0,0,0,0) 55%, rgba(3,8,25,.45) 100%);}
 #caption{position:absolute;left:0;right:0;bottom:46px;display:flex;justify-content:center;pointer-events:none}
 #caption .pill{font-family:var(--ui);font-weight:600;font-size:30px;letter-spacing:-0.01em;color:var(--ink);
-  background:rgba(251,248,242,.82);border:1px solid rgba(23,23,27,.08);padding:12px 26px;border-radius:999px;
-  box-shadow:0 10px 30px -10px rgba(70,45,20,.35);white-space:nowrap}
+  background:rgba(244,237,225,.94);border:1px solid rgba(23,23,27,.08);padding:12px 26px;border-radius:999px;
+  box-shadow:0 10px 30px -10px rgba(2,6,22,.6);white-space:nowrap}
 #caption .w{opacity:.28}
 #caption .w.on{opacity:1}
-#flash{position:absolute;inset:0;background:var(--paper);opacity:0;pointer-events:none}
+#flash{position:absolute;inset:0;background:var(--bgDeep);opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -65,7 +66,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--paper)}
       <!-- giant background number (becomes backdrop in scene 2) -->
       <div class="abs" id="big" style="left:0;top:0;width:1920px;height:1080px">
         <div class="abs disp extrude" id="bigNum" style="font-size:470px;left:150px;top:170px;white-space:nowrap">10,000</div>
-        <div class="abs serif" id="bigLbl" style="font-size:150px;left:1120px;top:640px;color:var(--ink);white-space:nowrap">followers</div>
+        <div class="abs serif" id="bigLbl" style="font-size:150px;left:1120px;top:640px;color:var(--fg);white-space:nowrap">followers</div>
       </div>
       <!-- the post card -->
       <div class="abs" id="postWrap" style="left:960px;top:540px;width:0;height:0">
@@ -85,18 +86,18 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--paper)}
             <span>💬&#xFE0E; 312</span><span>↻ 0</span>
             <span id="likeChip" style="position:relative;color:var(--ink);font-weight:700">♡ 2 <span style="font-weight:400;color:var(--mute)">likes</span>
               <svg id="ring" width="220" height="110" viewBox="0 0 220 110" style="position:absolute;left:-46px;top:-34px;overflow:visible">
-                <path id="ringPath" d="M30 60 C 20 20, 120 8, 180 26 C 222 40, 210 92, 120 98 C 50 104, 8 84, 26 48 C 36 30, 70 18, 96 16" fill="none" stroke="#E5432A" stroke-width="6" stroke-linecap="round"/>
+                <path id="ringPath" d="M30 60 C 20 20, 120 8, 180 26 C 222 40, 210 92, 120 98 C 50 104, 8 84, 26 48 C 36 30, 70 18, 96 16" fill="none" stroke="#FF6A1A" stroke-width="6" stroke-linecap="round"/>
               </svg>
             </span>
           </div>
         </div>
       </div>
       <!-- scene 2 headline type -->
-      <div class="abs serif" id="how" style="font-size:210px;left:120px;top:250px;color:var(--ink)">How?</div>
+      <div class="abs serif" id="how" style="font-size:210px;left:120px;top:250px;color:var(--fg)">How?</div>
       <div class="abs disp extrude" id="this" style="font-size:230px;left:130px;top:500px">This.</div>
       <svg class="abs" id="arrow" width="360" height="200" viewBox="0 0 360 200" style="left:640px;top:560px;overflow:visible">
-        <path id="arrowPath" d="M10 150 C 120 190, 230 150, 320 70" fill="none" stroke="#17171B" stroke-width="7" stroke-linecap="round"/>
-        <path id="arrowHead" d="M286 64 L 324 66 L 316 104" fill="none" stroke="#17171B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="arrowPath" d="M10 150 C 120 190, 230 150, 320 70" fill="none" stroke="#F4EDE1" stroke-width="7" stroke-linecap="round"/>
+        <path id="arrowHead" d="M286 64 L 324 66 L 316 104" fill="none" stroke="#F4EDE1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <!-- foreground out-of-focus +1 that wipes into scene 3 -->
       <div class="abs mono" id="fgPlus" style="font-size:900px;font-weight:700;color:var(--red);left:0;top:0;filter:blur(18px);opacity:0;white-space:nowrap">+1</div>
@@ -110,7 +111,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--paper)}
       <div class="abs" id="profL" style="left:500px;top:470px"></div>
       <div class="abs" id="profR" style="left:1420px;top:470px"></div>
       <div class="abs" id="tokens" style="left:0;top:0"></div>
-      <div class="abs serif" id="nobody" style="font-size:118px;left:960px;top:850px;color:var(--ink);white-space:nowrap"></div>
+      <div class="abs serif" id="nobody" style="font-size:118px;left:960px;top:850px;color:var(--fg);white-space:nowrap"></div>
     </div>
   </div>
 
@@ -119,15 +120,15 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--paper)}
     <div class="layer" id="s4cam">
       <div class="abs" id="digitWall" style="left:0;top:0"></div>
       <div class="abs" id="conn" style="left:960px;top:470px">
-        <div class="abs serif" style="font-size:96px;color:var(--ink2);white-space:nowrap;left:-610px;top:-170px" id="itsnot">It's not</div>
-        <div class="abs serif" id="connWord" style="font-size:300px;color:var(--ink);white-space:nowrap;left:-610px;top:-110px">connection.</div>
+        <div class="abs serif" style="font-size:96px;color:var(--fg2);white-space:nowrap;left:-610px;top:-170px" id="itsnot">It's not</div>
+        <div class="abs serif" id="connWord" style="font-size:300px;color:var(--fg);white-space:nowrap;left:-610px;top:-110px">connection.</div>
         <svg class="abs" width="1300" height="120" viewBox="0 0 1300 120" style="left:-640px;top:40px;overflow:visible">
-          <path id="strike" d="M10 70 C 300 40, 800 90, 1280 46" fill="none" stroke="#E5432A" stroke-width="16" stroke-linecap="round"/>
+          <path id="strike" d="M10 70 C 300 40, 800 90, 1280 46" fill="none" stroke="#FF6A1A" stroke-width="16" stroke-linecap="round"/>
         </svg>
       </div>
       <div class="abs" id="nfn" style="left:0;top:0">
         <div class="abs disp extrude" id="n1" style="font-size:300px;left:110px;top:150px;white-space:nowrap">number</div>
-        <div class="abs serif" id="nfor" style="font-size:170px;left:1080px;top:420px;color:var(--ink);white-space:nowrap">for</div>
+        <div class="abs serif" id="nfor" style="font-size:170px;left:1080px;top:420px;color:var(--fg);white-space:nowrap">for</div>
         <div class="abs disp extrude" id="n2" style="font-size:300px;left:690px;top:600px;white-space:nowrap">number.</div>
       </div>
     </div>
@@ -136,8 +137,8 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--paper)}
   <!-- ============ SCENE 5 : THE PROOF ============ -->
   <div class="scene" id="s5">
     <div class="layer" id="s5cam">
-      <div class="abs mono" id="proofLbl" style="left:120px;top:96px;font-size:26px;letter-spacing:.32em;color:var(--mute)">THE PROOF</div>
-      <div class="abs disp" id="proofTitle" style="left:112px;top:132px;font-size:96px;color:var(--ink)">Same app. <span class="serif" style="font-weight:400;letter-spacing:-0.01em">Different game.</span></div>
+      <div class="abs mono" id="proofLbl" style="left:120px;top:96px;font-size:26px;letter-spacing:.32em;color:var(--fg2)">THE PROOF</div>
+      <div class="abs disp" id="proofTitle" style="left:112px;top:132px;font-size:96px;color:var(--fg)">Same app. <span class="serif" style="font-weight:400;letter-spacing:-0.01em">Different game.</span></div>
       <div class="abs" id="colA" style="left:120px;top:300px"></div>
       <div class="abs" id="colB" style="left:1000px;top:300px"></div>
     </div>
@@ -147,12 +148,12 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--paper)}
   <div class="scene" id="s6">
     <div class="layer" id="s6cam">
       <div class="abs" id="floor" style="left:1400px;top:880px"></div>
-      <div class="abs" id="scrim" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg, rgba(239,232,220,.97) 0%, rgba(239,232,220,.9) 38%, rgba(239,232,220,0) 62%)"></div>
+      <div class="abs" id="scrim" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg, rgba(19,32,74,.97) 0%, rgba(19,32,74,.9) 38%, rgba(19,32,74,0) 62%)"></div>
       <div class="abs" id="s6text" style="left:0;top:0;width:1920px;height:1080px">
-        <div class="abs disp" id="t6a" style="left:120px;top:300px;font-size:120px;color:var(--ink);white-space:nowrap">Those <span style="color:var(--red)">10,000?</span></div>
-        <div class="abs serif" id="t6b" style="left:126px;top:430px;font-size:84px;color:var(--ink2);white-space:nowrap">all doing the same thing.</div>
+        <div class="abs disp" id="t6a" style="left:120px;top:300px;font-size:120px;color:var(--fg);white-space:nowrap">Those <span style="color:var(--red)">10,000?</span></div>
+        <div class="abs serif" id="t6b" style="left:126px;top:430px;font-size:84px;color:var(--fg2);white-space:nowrap">all doing the same thing.</div>
         <div class="abs disp" id="t6c" style="left:120px;top:300px;font-size:132px;color:var(--red);white-space:nowrap">Collecting numbers.</div>
-        <div class="abs serif" id="t6d" style="left:126px;top:450px;font-size:110px;color:var(--ink);white-space:nowrap">Not reading posts.</div>
+        <div class="abs serif" id="t6d" style="left:126px;top:450px;font-size:110px;color:var(--fg);white-space:nowrap">Not reading posts.</div>
       </div>
     </div>
   </div>
@@ -161,11 +162,11 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--paper)}
   <div class="scene" id="s7">
     <div class="layer" id="s7cam">
       <div class="abs disp extrude" id="unwind" style="font-size:330px;left:960px;top:330px;white-space:nowrap"></div>
-      <div class="abs disp" id="stop" style="font-size:120px;left:960px;top:690px;color:var(--ink);white-space:nowrap">Stop chasing the count.</div>
-      <div class="abs disp" id="notgoal" style="font-size:132px;left:960px;top:330px;color:var(--ink);white-space:nowrap">Followers aren't the goal.</div>
+      <div class="abs disp" id="stop" style="font-size:120px;left:960px;top:690px;color:var(--fg);white-space:nowrap">Stop chasing the count.</div>
+      <div class="abs disp" id="notgoal" style="font-size:132px;left:960px;top:330px;color:var(--fg);white-space:nowrap">Followers aren't the goal.</div>
       <div class="abs serif" id="people" style="font-size:330px;left:960px;top:560px;color:var(--sage);white-space:nowrap">People are.</div>
       <div class="abs" id="crowd" style="left:960px;top:880px"></div>
-      <div class="abs mono" id="sign" style="left:960px;top:1000px;font-size:24px;letter-spacing:.3em;color:var(--mute);white-space:nowrap">DON'T JUST CONNECT · CONTRIBUTE</div>
+      <div class="abs mono" id="sign" style="left:960px;top:1000px;font-size:24px;letter-spacing:.3em;color:var(--fg2);white-space:nowrap">DON'T JUST CONNECT · CONTRIBUTE</div>
     </div>
   </div>
 
@@ -273,7 +274,7 @@ function build(){
   // digit wall
   const r=rng(7); let dw='';
   for(let i=0;i<120;i++){ const big=r()<.18; const txt=r()<.35?'+1':fmt(Math.floor(r()*99999));
-    dw+=`<div class="abs mono dig" data-x="${r()*2400-240}" data-y="${r()*1500-210}" data-z="${-600-r()*1800}" data-s="${r()}" style="font-size:${big?120:56}px;font-weight:${big?700:400};color:${r()<.3?'var(--red)':'var(--ink)'};white-space:nowrap">${txt}</div>`; }
+    dw+=`<div class="abs mono dig" data-x="${r()*2400-240}" data-y="${r()*1500-210}" data-z="${-600-r()*1800}" data-s="${r()}" style="font-size:${big?120:56}px;font-weight:${big?700:400};color:${r()<.3?'var(--red)':'var(--fg)'};white-space:nowrap">${txt}</div>`; }
   $('digitWall').innerHTML=dw;
   // proof columns
   const col=(id,tag,name,handle,label,bg,bio,fol,folMax,likeColor,barColor)=>`
@@ -293,7 +294,7 @@ function build(){
      <div class="mono" id="${id}R" style="position:absolute;right:50px;bottom:46px;font-size:26px;color:var(--mute);opacity:0"></div>
    </div>`;
   $('colA').innerHTML=col('A','EXHIBIT A · “LET\'S CONNECT”','Connect Maxx','@connect.maxx','CM','conic-gradient(from 30deg,#2E3A59,#6B7BA6,#2E3A59)','follow back 100%',0,0,'var(--red)','var(--red)');
-  $('colB').innerHTML=col('B','EXHIBIT B · REAL AUDIENCE','Maya Builds','@maya.builds','MB','conic-gradient(from 120deg,#4F7A5C,#9DBB8E,#4F7A5C)','posts what she makes',0,0,'var(--sage)','var(--sage)');
+  $('colB').innerHTML=col('B','EXHIBIT B · REAL AUDIENCE','Maya Builds','@maya.builds','MB','conic-gradient(from 120deg,#4F7A5C,#9DBB8E,#4F7A5C)','posts what she makes',0,0,'var(--real)','var(--real)');
   // follower wall rows
   const names=['growth.grind','connect.maxx','follow4follow','f4f.daily','gainz.only','networkking','follow.trainz','mutuals.hq','connect.daily','autofollow99','grow.w.me','lets.connect','followback.co','mutual.mike','ff.empire','gaintrain','connect.queen','followme.now','boost.bro','f4f.zone'];
   const cols=['#E5432A','#2E3A59','#C77B3A','#6B7BA6','#9E2A18','#3B3A40'];
@@ -484,7 +485,7 @@ function scene5(t){
   $('BL').textContent=fmt(150*lB);
   $('AR').textContent='engagement 0.03%'; $('BR').textContent='engagement 18.8%';
   $('AR').style.opacity=E.outCubic(P(t,three+.3,three+.7)); $('BR').style.opacity=E.outCubic(P(t,fif+.1,fif+.5));
-  $('BR').style.color='var(--sage)'; $('AR').style.color='var(--red)';
+  $('BR').style.color='var(--real)'; $('AR').style.color='var(--red)';
   tf($('s5cam'),{z:lerp(-200,0,enter)+lerp(0,900,exit),x:lerp(0,520,exit),y:lerp(0,120,exit),rx:drift(t,.3,.4),o:1-exit});
 }
 
