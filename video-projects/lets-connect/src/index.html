@@ -16,8 +16,8 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
-#stage{position:absolute;inset:0;overflow:hidden;background:
-  radial-gradient(110% 95% at 38% 28%, #2A2A30 0%, var(--bg) 50%, var(--bgDeep) 100%);}
+/* pre-rendered, dithered copy of radial-gradient(110% 95% at 38% 28%, #2A2A30 0%, #141416 50%, #0A0A0B 100%) — no banding */
+#stage{position:absolute;inset:0;overflow:hidden;background:var(--bg) url("../assets/img/stage_bg.png") 0 0 / 1920px 1080px no-repeat;}
 .scene{position:absolute;inset:0;perspective:1900px;perspective-origin:50% 45%;opacity:0;pointer-events:none}
 .layer{position:absolute;inset:0;transform-style:preserve-3d}
 .abs{position:absolute;transform-style:preserve-3d;will-change:transform}
@@ -67,10 +67,10 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
     <div class="layer" id="s1cam">
       <!-- giant background number (becomes backdrop in scene 2) -->
       <div class="abs" id="big" style="left:0;top:0;width:1920px;height:1080px">
-        <div class="abs disp extrude" id="bigNum" style="font-size:470px;left:150px;top:170px;white-space:nowrap">10,000</div>
-        <div class="abs serif" id="bigLbl" style="font-size:150px;left:1120px;top:640px;color:var(--fg);white-space:nowrap">followers</div>
+        <div class="abs disp extrude" id="bigNum" style="font-size:430px;left:140px;top:130px;white-space:nowrap">10,000</div>
+        <div class="abs serif" id="bigLbl" style="font-size:140px;left:760px;top:480px;color:var(--fg);white-space:nowrap">followers</div>
       </div>
-      <div class="abs disp" id="twoLikes" style="font-size:260px;left:1060px;top:600px;color:var(--fg);white-space:nowrap">2 <span class="serif" style="font-weight:400;font-size:150px;letter-spacing:-0.01em">likes</span></div>
+      <div class="abs disp" id="twoLikes" style="font-size:250px;left:1150px;top:690px;color:var(--fg);white-space:nowrap">2 <span class="serif" style="font-weight:400;font-size:150px;letter-spacing:-0.01em">likes</span></div>
     </div>
   </div>
   <div class="scene" id="s2">
@@ -78,7 +78,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
       <!-- the post card -->
       <div class="abs" id="postWrap" style="left:960px;top:540px;width:0;height:0">
         <div class="shadow" id="postShadow" style="width:900px;height:160px;left:-450px;top:250px"></div>
-        <div class="card" id="post" style="width:860px;left:-430px;top:-250px;padding:44px 48px 36px">
+        <div class="card" id="post" style="width:900px;left:-450px;top:-250px;padding:44px 48px 36px">
           <div class="row" style="gap:22px">
             <div class="avatar" style="width:84px;height:84px;font-size:36px;background:conic-gradient(from 210deg,#FFD60A,#B89A00,#FFD60A);color:#141416">GG</div>
             <div>
@@ -89,11 +89,11 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
           <div class="ui" id="postText" style="font-size:50px;line-height:1.28;color:var(--ink);margin-top:28px;font-weight:600;letter-spacing:-0.015em;min-height:172px"></div>
           <div class="ui" id="postTags" style="font-size:38px;color:var(--red);margin-top:10px;font-weight:600">#LetsConnect #FollowBack</div>
           <div style="height:1px;background:rgba(23,23,27,.09);margin:28px 0 22px"></div>
-          <div class="row mono" style="gap:60px;font-size:36px;color:var(--mute)">
+          <div class="row mono" style="gap:40px;font-size:64px;color:var(--mute);white-space:nowrap">
             <span>💬&#xFE0E; 312</span><span>↻ 0</span>
-            <span id="likeChip" style="position:relative;color:var(--ink);font-weight:700">♡ 2 <span style="font-weight:400;color:var(--mute)">likes</span>
-              <svg id="ring" width="220" height="110" viewBox="0 0 220 110" style="position:absolute;left:-46px;top:-34px;overflow:visible">
-                <path id="ringPath" d="M30 60 C 20 20, 120 8, 180 26 C 222 40, 210 92, 120 98 C 50 104, 8 84, 26 48 C 36 30, 70 18, 96 16" fill="none" stroke="#FFD60A" stroke-width="6" stroke-linecap="round"/>
+            <span id="likeChip" style="position:relative;margin-left:30px;color:var(--ink);font-weight:700">♡ 2 <span style="font-weight:400;color:var(--mute)">likes</span>
+              <svg id="ring" width="484" height="165" viewBox="0 0 484 165" style="position:absolute;left:-82px;top:-40px;overflow:visible">
+                <path id="ringPath" d="M 66 90 C 44 30 264 12 396 39 C 488 60 462 138 264 147 C 110 156 18 126 57 72 C 79 45 154 27 211 24" fill="none" stroke="#FFD60A" stroke-width="8" stroke-linecap="round"/>
               </svg>
             </span>
           </div>
@@ -102,9 +102,9 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
       <!-- scene 2 headline type -->
       <div class="abs serif" id="how" style="font-size:210px;left:200px;top:250px;color:var(--fg)">How?</div>
       <div class="abs disp extrude" id="this" style="font-size:230px;left:210px;top:500px">This.</div>
-      <svg class="abs" id="arrow" width="360" height="200" viewBox="0 0 360 200" style="left:640px;top:560px;overflow:visible">
-        <path id="arrowPath" d="M10 150 C 120 190, 230 150, 320 70" fill="none" stroke="#F4EDE1" stroke-width="7" stroke-linecap="round"/>
-        <path id="arrowHead" d="M286 64 L 324 66 L 316 104" fill="none" stroke="#F4EDE1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <svg class="abs" id="arrow" width="240" height="140" viewBox="0 0 240 140" style="left:680px;top:560px;overflow:visible">
+        <path id="arrowPath" d="M10 90 C 70 130, 160 120, 215 55" fill="none" stroke="#F4EDE1" stroke-width="7" stroke-linecap="round"/>
+        <path id="arrowHead" d="M181 52 L 217 53 L 213 89" fill="none" stroke="#F4EDE1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <!-- foreground out-of-focus +1 that wipes into scene 3 -->
       <div class="abs mono" id="fgPlus" style="font-size:900px;font-weight:700;color:var(--red);left:0;top:0;filter:blur(18px);opacity:0;white-space:nowrap">+1</div>
@@ -157,10 +157,10 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
       <div class="abs" id="floor" style="left:1380px;top:880px"></div>
       <div class="abs" id="scrim" style="display:none;"left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg, rgba(20,20,22,.97) 0%, rgba(20,20,22,.9) 38%, rgba(20,20,22,0) 62%)"></div>
       <div class="abs" id="s6text" style="left:0;top:0;width:1920px;height:1080px">
-        <div class="abs disp" id="t6a" style="left:120px;top:300px;font-size:120px;color:var(--fg);white-space:nowrap">Those <span style="color:var(--red)">10,000?</span></div>
-        <div class="abs serif" id="t6b" style="left:126px;top:430px;font-size:84px;color:var(--fg2);white-space:nowrap">all doing the same thing.</div>
-        <div class="abs disp" id="t6c" style="left:120px;top:300px;font-size:116px;color:var(--red);white-space:nowrap">Collecting numbers.</div>
-        <div class="abs serif" id="t6d" style="left:126px;top:450px;font-size:110px;color:var(--fg);white-space:nowrap">Not reading posts.</div>
+        <div class="abs disp" id="t6a" style="left:300px;top:300px;font-size:120px;color:var(--fg);white-space:nowrap">Those <span style="color:var(--red)">10,000?</span></div>
+        <div class="abs serif" id="t6b" style="left:306px;top:430px;font-size:84px;color:var(--fg2);white-space:nowrap">all doing the same thing.</div>
+        <div class="abs disp" id="t6c" style="left:300px;top:300px;font-size:116px;color:var(--red);white-space:nowrap">Collecting numbers.</div>
+        <div class="abs serif" id="t6d" style="left:306px;top:450px;font-size:110px;color:var(--fg);white-space:nowrap">Not reading posts.</div>
       </div>
     </div>
   </div>
@@ -173,7 +173,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
       <div class="abs disp" id="notgoal" style="font-size:132px;left:960px;top:330px;color:var(--fg);white-space:nowrap">Followers aren't the goal.</div>
       <div class="abs serif" id="people" style="font-size:330px;left:960px;top:440px;color:var(--sage);white-space:nowrap">People are.</div>
       <div class="abs" id="crowd" style="left:960px;top:960px"></div>
-      <div class="abs mono" id="sign" style="left:960px;top:1012px;font-size:36px;letter-spacing:.18em;color:var(--fg);white-space:nowrap">DON'T JUST CONNECT · CONTRIBUTE</div>
+      <div class="abs mono" id="sign" style="left:960px;top:930px;font-size:72px;letter-spacing:.08em;color:var(--fg);white-space:nowrap">DON'T JUST CONNECT · CONTRIBUTE</div>
     </div>
   </div>
 
@@ -293,12 +293,13 @@ function build(){
      <div class="ui" style="font-size:40px;color:var(--ink2);margin-top:30px;font-weight:600;letter-spacing:.03em">FOLLOWERS</div>
      <div class="row" style="gap:24px;margin-top:8px">
        <div style="flex:1;height:34px;background:#33363D;border-radius:17px;overflow:hidden"><div id="${id}FBar" style="height:100%;width:0;background:${barColor};border-radius:17px"></div></div>
-       <div class="mono" id="${id}F" style="font-size:72px;font-weight:700;color:var(--ink);width:300px;text-align:right">0</div></div>
+       <div class="mono" id="${id}F" style="font-size:72px;font-weight:700;color:var(--ink);width:300px;text-align:right">—</div></div>
      <div class="ui" style="font-size:40px;color:var(--ink2);margin-top:22px;font-weight:600;letter-spacing:.03em">AVG LIKES / POST</div>
-     <div class="row" style="gap:18px;margin-top:4px;align-items:baseline">
-       <div class="disp" id="${id}L" style="font-size:200px;color:${likeColor};letter-spacing:-0.05em">0</div>
-       <div class="serif" style="font-size:64px;color:var(--ink2)">♡</div></div>
-     <div class="mono" id="${id}R" style="position:absolute;right:50px;bottom:40px;font-size:48px;font-weight:700;color:var(--mute);opacity:0;text-align:right;line-height:1.1"></div>
+     <div class="row" style="margin-top:4px;align-items:flex-end;justify-content:space-between">
+       <div class="row" style="gap:14px;align-items:baseline">
+         <div class="disp" id="${id}L" style="font-size:200px;color:${likeColor};letter-spacing:-0.05em">—</div>
+         <div class="serif" style="font-size:64px;color:var(--ink2)">♡</div></div>
+       <div class="mono" id="${id}R" style="font-size:110px;font-weight:700;color:var(--mute);opacity:0;text-align:right;line-height:1;letter-spacing:-0.03em;padding-bottom:22px"></div></div>
    </div>`;
   $('colA').innerHTML=col('A','EXHIBIT A · “LET\'S CONNECT”','Connect Maxx','@connect.maxx','CM','conic-gradient(from 30deg,#2E3A59,#6B7BA6,#2E3A59)','follow back 100%',0,0,'var(--red)','var(--red)');
   $('colB').innerHTML=col('B','EXHIBIT B · REAL AUDIENCE','Maya Builds','@maya.builds','MB','conic-gradient(from 120deg,#1E8A5A,#3DDC97,#1E8A5A)','posts what she makes',0,0,'var(--real)','var(--real)');
@@ -335,12 +336,12 @@ function scene12(t){
   const count = 10000;   // frame 0 is the thumbnail: fully composed
   $('bigNum').textContent=fmt(count);
   // pull back on "Two"
-  const pb=E.inOutQuint(P(t,two-.55,two+.2));
+  const pb=1;   // hook is framed in its final layout from frame 0 (thumbnail); only the camera push moves
   // move to backdrop for scene 2
   const bd=0;
-  const bigS = lerp(1.14,1,pin) * lerp(1,.6,pb) * lerp(1,1.25,bd);
-  const bigX = lerp(0,-300,pb) + lerp(0,620,bd) + drift(t,.7,6);
-  const bigY = lerp(0,-150,pb) + 0 + drift(t,.55,5,1);
+  const bigS = 1;
+  const bigX = 0;
+  const bigY = 0;
   const bigZ = lerp(0,-900,bd);
   tf($('big'),{x:bigX,y:bigY,z:bigZ,s:bigS,rx:lerp(0,8,bd),ry:lerp(-2,-10,bd)});
   $('bigNum').style.color = '';
@@ -372,7 +373,7 @@ function scene12(t){
   $('postText').innerHTML = (shown + (tp<1&&tp>0&&Math.floor(t*3)%2===0?'<span style="color:var(--red)">|</span>':'')).replace(/(🤝|👋)/g,'<span class="emo">$1</span>');
   // likes ring draws after "likes"
   const rp=E.inOutQuint(P(t,thisW+.1,thisW+.7));
-  const rpath=$('ringPath'); const L=560; rpath.style.strokeDasharray=L; rpath.style.strokeDashoffset=L*(1-rp);
+  const rpath=$('ringPath'); const L=Math.ceil(rpath.getTotalLength())+2; rpath.style.strokeDasharray=L; rpath.style.strokeDashoffset=L*(1-rp);
   $('likeChip').style.color = rp>0?'var(--red)':'var(--ink)';
   // ---- scene 2 type
   const hw=E.outCubic(P(t,b-.9,b-.25));
@@ -380,9 +381,9 @@ function scene12(t){
   const th=E.spring(P(t,thisW-.05,thisW+.8));
   tf($('this'),{x:0,y:lerp(60,0,th),z:90,s:lerp(.8,1,th),o:clamp(th*2)});
   const ar=E.inOutQuint(P(t,thisW+.15,thisW+.7));
-  const ap=$('arrowPath'),ah=$('arrowHead'); ap.style.strokeDasharray=420; ap.style.strokeDashoffset=420*(1-ar);
+  const ap=$('arrowPath'),ah=$('arrowHead'); const AL=Math.ceil(ap.getTotalLength())+2; ap.style.strokeDasharray=AL; ap.style.strokeDashoffset=AL*(1-ar);
   ah.style.strokeDasharray=90; ah.style.strokeDashoffset=90*(1-E.outCubic(P(t,thisW+.6,thisW+.85)));
-  $('arrow').style.opacity=1;
+  tf($('arrow'),{z:200,o:1});   // drawn in front of the card (card sits at z≈80)
   // whole camera slow push in scene 2
   const camP=P(t,b,s3);
 
@@ -418,20 +419,21 @@ function scene3(t){
   // tokens: first two are the hero trades; the rest swarm after "plus"
   const toks=document.querySelectorAll('.tok');
   const L={x:500,y:470}, R={x:1420,y:470};
-  const fly=(el,from,to,t0,dur,scale=1,arc=-260)=>{
+  const fly=(el,from,to,t0,dur,scale=1,arc=-120,zArc=320)=>{
     const p=P(t,t0,t0+dur); if(p<=0||p>=1){el.style.opacity=0;return;}
     const q=E.inOut(p);
     const x=lerp(from.x,to.x,q), y=lerp(from.y,to.y,q)+arc*Math.sin(Math.PI*q);
     el.style.opacity= clamp(p*6)*clamp((1-p)*6);
-    el.style.transform=`translate3d(${x-40}px,${y-60}px,${260*Math.sin(Math.PI*q)}px) scale(${scale*(1+.35*Math.sin(Math.PI*q))})`;
+    el.style.transform=`translate3d(${x-40}px,${y-60}px,${zArc*Math.sin(Math.PI*q)}px) scale(${scale*(1+.35*Math.sin(Math.PI*q))})`;
   };
-  fly(toks[0],L,{x:1240,y:540},f1+.05,.75,1.25);
-  fly(toks[1],R,{x:320,y:540},f2+.05,.75,1.25);
-  const LT={x:500,y:150}, RT={x:1420,y:150};
+  // hero trades: from the pressed Follow button to the other card's count, kept low (count row) so they never cross name/bio text
+  fly(toks[0],{x:720,y:670},{x:1240,y:670},f1+.05,.75,1.25);
+  fly(toks[1],{x:1640,y:670},{x:320,y:670},f2+.05,.75,1.25);
+  const LT={x:500,y:250}, RT={x:1420,y:250};
   const rr=rng(3);
   for(let i=2;i<toks.length;i++){
     const dir=i%2? [LT,RT]:[RT,LT]; const t0=plus+.1+ (i-2)*0.075*(1-.5*rr()); const dur=.55+rr()*.3;
-    fly(toks[i],{x:dir[0].x+rr()*80-40,y:dir[0].y+rr()*40-20},{x:dir[1].x+rr()*80-40,y:dir[1].y+rr()*40-20},t0,dur,.6+rr()*.6,-80-rr()*160);
+    fly(toks[i],{x:dir[0].x+rr()*80-40,y:dir[0].y+rr()*40-20},{x:dir[1].x+rr()*80-40,y:dir[1].y+rr()*40-20},t0,dur,.6+rr()*.6,-40-rr()*70);
   }
   // unread posts between them
   const posts=document.querySelectorAll('.s3p'), seen=document.querySelectorAll('.s3seen');
@@ -453,11 +455,11 @@ function scene4(t){
   const cIn=E.outCubic(P(t,a-.95,a-.25));
   const sk=E.inOutQuint(P(t,con+.25,con+.65));
   const sp=$('strike'); sp.style.strokeDasharray=1400; sp.style.strokeDashoffset=1400*(1-sk);
-  const part2=E.inOutQuint(P(t,num1-.35,num1+.25));
+  const part2=E.inOutQuint(P(t,num1-.55,num1-.15));
   tf($('conn'),{y:lerp(40,0,cIn)+lerp(0,-260,part2),z:lerp(0,-700,part2),s:1,o:cIn*(1-part2)});
   tf($('itsnot'),{o:E.outCubic(P(t,a-.95,a-.25))});
   // part 2: number for number + digit wall
-  const n1=E.spring(P(t,num1-.08,num1+.7)), nf=E.outExpo(P(t,forW-.05,forW+.4)), n2=E.spring(P(t,num2-.08,num2+.7));
+  const n1=E.spring(P(t,num1-.12,num1+.66)), nf=E.outExpo(P(t,forW-.05,forW+.4)), n2=E.spring(P(t,num2-.08,num2+.7));
   const exit=0;
   tf($('n1'),{x:lerp(-120,0,n1),z:lerp(-300,0,n1),o:clamp(n1*2)*(1-exit)});
   tf($('nfor'),{y:lerp(30,0,nf),o:nf*(1-exit)});
@@ -490,12 +492,16 @@ function scene5(t){
   tf($('colB'),{x:lerp(80,0,B),z:lerp(-300,0,B)+lerp(0,60,verdict),ry:lerp(-18,-8,B)+drift(t,.4,.8,1),rx:4,o:B*lerp(.35,1,E.outCubic(P(t,eight-.35,eight+.2)))});
   // counters
   const fA=E.outCubic(P(t,ten-.1,ten+.9)), lA=P(t,three-.05,three+.3);
-  $('AF').textContent=fmt(10000*fA); $('AFBar').style.width=(100*fA)+'%';
-  $('AL').textContent=fmt(3*lA);
+  const dash=(p,v)=>p>0?fmt(Math.max(1,Math.ceil(v-1e-6))):'—';
+  const pend=(id,p,c)=>{ $(id).style.color=p>0?c:'#4A4D55'; };   // never show a "0" in an exhibit slot before its number lands
+  $('AF').textContent=dash(fA,10000*fA); $('AFBar').style.width=(100*fA)+'%';
+  $('AL').textContent=dash(lA,3*lA);
   const fB=E.outCubic(P(t,eight-.1,eight+.9)), lB=E.outCubic(P(t,hund-.1,fif+.4));
-  $('BF').textContent=fmt(800*fB); $('BFBar').style.width=(8*fB)+'%';
-  $('BL').textContent=fmt(150*lB);
-  $('AR').innerHTML='<div style="font-size:32px;font-weight:600;letter-spacing:.06em">ENGAGEMENT</div>0.03%'; $('BR').innerHTML='<div style="font-size:32px;font-weight:600;letter-spacing:.06em">ENGAGEMENT</div>18.8%';
+  $('BF').textContent=dash(fB,800*fB); $('BFBar').style.width=(8*fB)+'%';
+  $('BL').textContent=dash(lB,150*lB); $('BL').style.opacity=t<hund-.1?0:1;
+  pend('AL',lA,'var(--red)'); pend('BL',lB,'var(--real)');
+  const ENG='<div style="font-size:56px;font-weight:600;letter-spacing:.04em;margin-bottom:10px">ENGAGEMENT</div>';
+  $('AR').innerHTML=ENG+'0.03%'; $('BR').innerHTML=ENG+'18.8%';
   $('AR').style.opacity=E.outCubic(P(t,three+.3,three+.7)); $('BR').style.opacity=E.outCubic(P(t,fif+.1,fif+.5));
   $('BR').style.color='var(--real)'; $('AR').style.color='var(--red)';
 
@@ -538,23 +544,23 @@ function scene7(t){
   const unw=E.inOutQuint(P(t,a+.1,fol-.25));
   const uv=10000*(1-unw);
   $('unwind').textContent=fmt(uv);
-  const uOut=E.inOut(P(t,fol-.45,fol-.12));
+  const uOut=E.inOut(P(t,fol-.3,fol-.05));
   tf($('unwind'),{x:-$('unwind').offsetWidth/2,y:lerp(-40,0,u0),z:lerp(-200,0,u0)-unw*300,s:lerp(1,.8,unw),o:u0*(1-uOut)*lerp(1,.25,unw)});
   const sp=E.outCubic(P(t,a-.4,a));
   tf($('stop'),{x:-$('stop').offsetWidth/2,y:lerp(30,0,sp),o:sp*(1-uOut)});
   // followers aren't the goal
-  const g=E.outExpo(P(t,fol-.1,fol+.5));
+  const g=E.outExpo(P(t,fol-.15,fol+.45));
   const lift=E.inOutQuint(P(t,ppl-.5,ppl+.2));
-  tf($('notgoal'),{x:-$('notgoal').offsetWidth/2,y:lerp(40,0,g)+lerp(0,-110,lift),s:lerp(1,.72,lift),o:g*lerp(1,.45,lift)});
+  tf($('notgoal'),{x:-$('notgoal').offsetWidth/2,y:lerp(40,0,g)+lerp(0,-170,lift),s:lerp(1,.72,lift),o:g*lerp(1,.45,lift)});
   // People are.
   const pa=E.outExpo(P(t,ppl-.06,ppl+1.1));
-  tf($('people'),{x:-$('people').offsetWidth/2,y:lerp(70,-30,pa),z:lerp(-200,0,pa),o:clamp(pa*1.6)});
+  tf($('people'),{x:-$('people').offsetWidth/2,y:lerp(70,-90,pa),z:lerp(-200,0,pa),o:clamp(pa*1.6)});
   // crowd of real people
   document.querySelectorAll('.crw').forEach((el,i)=>{ const d=Math.abs(i-4); const p=E.outBack(P(t,ppl+.55+d*.09,ppl+1.05+d*.09));
     el.style.transform=`translate3d(0,${lerp(50,0,p)}px,0) scale(${lerp(.4,1,p)})`; el.style.opacity=clamp(p*2); });
-  tf($('crowd'),{y:-40});
-  const sg=E.outCubic(P(t,ppl+1.4,ppl+2.0));
-  tf($('sign'),{x:-$('sign').offsetWidth/2,y:-20,o:sg});
+  tf($('crowd'),{y:-150});
+  const areEnd=W(6,'are',0,'end'); const sg=E.outCubic(P(t,areEnd,areEnd+.6));
+  tf($('sign'),{x:-$('sign').offsetWidth/2,y:lerp(-4,-20,sg),o:sg});
   // camera: gentle settle, very slow push at the end
 
 }
@@ -598,8 +604,8 @@ function camAt(t){
     }
     if(i<n-1 && t>leave && t<T1(i+1)){
       const p=P(t,leave,T1(i+1)), A=ANCH[i], B=ANCH[i+1];
-      if(i===5){ // finale: pull back & rise — the only backward move
-        const q=E.inOut(p); return {x:lerp(A.x,B.x,q),y:lerp(A.y,B.y,E.inOutQuint(p)),z:lerp(A.z,B.z+BACK[i+1],q),yaw:0};
+      if(i===5){ // finale: pull back & rise — the only backward move (y and z move together)
+        const q=E.inOut(p); return {x:lerp(A.x,B.x,q),y:lerp(A.y,B.y,q),z:lerp(A.z,B.z+BACK[i+1],q),yaw:0};
       }
       const q=E.inOut(p);
       return {x:lerp(A.x,B.x,q),y:lerp(A.y,B.y,q),z:lerp(A.z,B.z+BACK[i+1],q),yaw: i===1? 12*Math.sin(Math.PI*q):0};
@@ -610,7 +616,7 @@ function camAt(t){
 let MOTES=null;
 function buildDust(){
   const r=rng(23); let h=''; MOTES=[];
-  for(let i=0;i<40;i++){ const m={x:-1100+r()*4300, y:-500+r()*2000, z:900-r()*16500, s:4+r()*12, a:.35+r()*.45}; MOTES.push(m);
+  for(let i=0;i<40;i++){ const m={x:-1100+r()*4300, y:-500+r()*2000, z:900-r()*16500, s:7+r()*12, a:.55+r()*.35}; MOTES.push(m);
     h+=`<div class="abs mote" style="left:0;top:0;width:${m.s*3}px;height:${m.s*3}px;margin:-${m.s*1.5}px 0 0 -${m.s*1.5}px;border-radius:50%;background:radial-gradient(circle, rgba(140,140,152,.9) 0, rgba(110,110,122,.35) ${m.s*0.5}px, rgba(110,110,122,0) ${m.s*1.5}px)"></div>`; }
   $('dustcam').innerHTML=h;
 }
@@ -621,9 +627,9 @@ function applyCamera(t){
     const root=$(id), layer=$(id+'cam'), A=ANCH[k];
     // timeline visibility: the next scene is invisible until the flight into it starts
     let o = k===0? 1 : (t<T0(k)? 0 : E.outCubic(P(t,T0(k),T0(k)+.55)));
-    if(k<n-1){ const s0=T0(k+1), s1=T1(k+1); if(t>=s1) o=0; else if(t>s0) o*= k===5? 1-E.outCubic(P(t,s0,s0+.4)) : 1-P(t,s0+.3,s1); }
+    if(k<n-1){ const s0=T0(k+1), s1=T1(k+1); if(t>=s1) o=0; else if(t>s0) o*= 1-E.inCubic(P(t,s0+.3,s1)); }
     // never let anything reach the lens (CSS 3D inverts geometry behind the eye)
-    const d=eyeZ-A.z; o*= clamp((d-650)/450);
+    const d=eyeZ-A.z; o*= clamp((d-320)/260);
     root.style.visibility = o>.002? 'visible':'hidden';
     root.style.opacity = o.toFixed(4);
     // rack focus: an arriving scene sharpens over the last 0.3 s of its flight
