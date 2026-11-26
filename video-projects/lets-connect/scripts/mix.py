@@ -12,6 +12,23 @@ SR = 48000
 DRIVE = 1.0                                   # limiter tanh drive
 DUCK = 0.55                                   # music duck depth under VO (0..1)
 LINE_DB = [0, 0, -1, -2, 0, -3.5, -3.5]        # per-line VO gain (dB) for a dynamic arc
+NO_VO = True   # text-only cut: no voiceover; the timeline is paced for comfortable reading instead
+
+# ---- reading-pace model (text-only cut) ----
+# each word "lands" at a pace a viewer can read without pausing; punctuation adds a beat
+WORD_BASE, PER_CHAR = 0.17, 0.045
+P_END, P_COMMA = 0.55, 0.22          # after . ? !   /   after , :
+LINE_GAP = 1.00                       # breath between lines (scene change)
+LINES_TXT = [
+ "Ten thousand followers. Two likes.",
+ "How? This. Let's connect! Drop a wave, I follow back.",
+ "I follow you. You follow me. We both get plus one. And nobody reads a thing.",
+ "It's not connection. It's number for number.",
+ "Here's the proof. Ten thousand followers: three likes. Eight hundred real followers: a hundred and fifty.",
+ "Because those ten thousand? They're all doing the same thing. Collecting numbers. Not reading posts.",
+ "Stop chasing the count. Followers aren't the goal. People are.",
+]
+EXTRA_AFTER = {(0, 'followers.'): 0.25, (1, 'This.'): 0.35, (6, 'goal.'): 0.9}   # dramatic holds
 
 # ---- timeline knobs ----
 FIRST = 0.30                                  # first word at 0.30 s (hook lands immediately)
@@ -24,7 +41,29 @@ def norm(w): return ''.join(c for c in w.lower() if c.isalnum() or c == "'")
 def load_vo_timing():
     return json.load(open(A('vo/timing.json')))
 
+def build_timing_reading():
+    lines = []; t = FIRST
+    for i, txt in enumerate(LINES_TXT):
+        words = []; lt = 0.0
+        for w in txt.split():
+            d = WORD_BASE + PER_CHAR * len(w)
+            words.append(dict(w=w.strip('.,?!:'), start=round(lt, 3), end=round(lt + d, 3)))
+            lt += d
+            if w[-1] in '.?!': lt += P_END
+            elif w[-1] in ',:': lt += P_COMMA
+            lt += EXTRA_AFTER.get((i, w), 0)
+        if i == 0:   # the hook: both numbers inside the first ~1.6 s, then hold so it sinks in
+            for w, st in zip(words, [0.0, 0.16, 0.34, 1.05, 1.25]): w['end'] = round(st + (w['end'] - w['start']), 3); w['start'] = st
+            lt = 2.9
+        dur = max(lt, len(txt) / 14 + 0.6)
+        lines.append(dict(id=i + 1, text=txt, file=None, start=round(t, 3), duration=round(dur, 3), words=words, split=None))
+        t += dur + (LINE_GAP if i < len(LINES_TXT) - 1 else 0)
+    out = dict(voice=None, mode='reading', lines=lines, total=round(t + TAIL, 3))
+    json.dump(out, open(A('timing_final.json'), 'w'), indent=1)
+    print('total', out['total'], [l['duration'] for l in lines]); return out
+
 def build_timing():
+    if NO_VO: return build_timing_reading()
     src = load_vo_timing(); lines = []; t = FIRST
     for i, L in enumerate(src['lines']):
         words = [dict(w=w['w'], start=w['start'], end=w['end']) for w in (L.get('words') or [])]
@@ -75,7 +114,7 @@ def build_audio():
     T = json.load(open(A('timing_final.json'))); total = T['total']; N = int(total * SR) + SR
     vo = np.zeros(N); sfx = np.zeros(N)
     # --- VO (line 7 split for the dramatic pause)
-    for L in T['lines']:
+    for L in ([] if NO_VO else T['lines']):
         x = read(A(L['file'])); g = db(LINE_DB[L['id'] - 1])
         if L.get('split'):   # line gain applies before the pause only; "People are." stays at full level
             k = int(L['split'] * SR); place(vo, x[:k], L['start'], g); place(vo, x[k:], L['start'] + L['split'] + PAUSE_BEFORE[1])
@@ -86,7 +125,7 @@ def build_audio():
     L = T['lines']; LS = lambda i: L[i]['start']
     def cue(n, t, g=0):
         if n in S: place(sfx, S[n], t, db(g))
-    CUT = 0.12                                  # scene cuts land ~0.12 s before each line start
+    CUT = 0.50                                  # scene cuts land ~0.12 s before each line start
     WPK = 0.23                                  # whoosh.wav energy peak (RMS max ~0.22 s, abs max ~0.25 s)
     cue('impact', 0.0, -2)
     for k in range(7): cue('tick', 0.03 + k * 0.08, -14 - k)          # counter spin in the hook
@@ -95,7 +134,7 @@ def build_audio():
     cue('pop', word_t(L[1], 'This') - 0.02, -9)
     cue('pop', word_t(L[1], 'This') + .4, -12)                         # ring draws (moved to line 2)
     for k in range(14): cue('tick', word_t(L[1], "Let's") + k * 0.175, -22)  # typing
-    cue('whoosh', LS(2) - 0.35 - WPK, -6)                               # giant +1 wipe (visual LS(2)-.6..-.05, centred ~-.35)
+    cue("whoosh", LS(2) - CUT - WPK, -8)                               # giant +1 wipe (visual LS(2)-.6..-.05, centred ~-.35)
     cue('pop', word_t(L[2], 'follow', 0), -8); cue('pop', word_t(L[2], 'follow', 1), -8)
     cue('tick', word_t(L[2], 'follow', 0) + .75, -12); cue('tick', word_t(L[2], 'follow', 1) + .75, -12)
     p = word_t(L[2], 'plus')
