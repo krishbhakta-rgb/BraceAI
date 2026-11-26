@@ -165,7 +165,7 @@ def build_audio():
     RPK = 1.43                                  # riser.wav peak (RMS max 1.426 s of 1.5 s; it cuts off right after)
     cue('impact', 0.0, -6)
     for k in range(7): cue('tick', 0.03 + k * 0.08, -14 - k)          # counter spin in the hook
-    cue('impact', word_t(L[0], 'Two') - 0.03, -12)                     # "2 likes" slam
+    pass  # (2 likes is on screen from frame 0)                     # "2 likes" slam
     cue('whoosh', FM(1) - WPK, -10)                                    # card to center
     cue('pop', word_t(L[1], 'This') - 0.02, -9)
     cue('pop', word_t(L[1], 'This') + .4, -12)                         # ring draws (moved to line 2)
