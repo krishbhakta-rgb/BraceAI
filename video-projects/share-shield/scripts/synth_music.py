@@ -1,13 +1,13 @@
 import numpy as np, wave, json, sys
 
 SR = 48000
-BPM = 104
+BPM = 112
 BEAT = 60 / BPM
 BAR = 4 * BEAT
-NBARS = 18  # ~39 s
+NBARS = 18  # 18 bars @112 = 38.6 s
 DUR = NBARS * BAR
 N = int(DUR * SR)
-rng = np.random.default_rng(11)
+rng = np.random.default_rng(29)
 t_all = np.arange(N) / SR
 
 
@@ -49,36 +49,45 @@ def adsr(n, a, d, s, r, sr=SR):
     return env[:n] if len(env) >= n else np.pad(env, (0, n - len(env)))
 
 
-# Progression (2 bars each): Fmaj9, Am7, Dm9, Bbmaj7(9)  -> warm, reflective, assured
+# Progression (1 bar each), Eb major: Ebmaj9 - Cm9 - Abmaj7 - Bb6  -> playful, confident, light
 chords = [
+    [51, 55, 58, 62, 65],  # Ebmaj9
     [48, 55, 58, 62, 63],  # Cm9
-    [44, 56, 60, 63, 67],  # Abmaj7
-    [51, 58, 62, 65, 67],  # Ebmaj9-ish
-    [46, 58, 62, 65, 67],  # Bb6/9
+    [44, 55, 60, 63, 67],  # Abmaj7
+    [46, 55, 58, 62, 65],  # Bb6(/9)
 ]
-roots = [36, 44, 39, 46]
+roots = [39, 36, 44, 46]
 
 
 def chord_at(bar):
-    return (bar // 2) % 4
+    return bar % 4
 
 
-# Arrangement intensities per bar (0..1)
-def lvl(name, bar):
+# Arrangement. Times in s; breakdown = bars 11-12 (23.57-27.86 s), groove back bar 13.
+KICK_IN = 3.2      # first camera flight
+HAT_IN = 8.0
+BRK = (11, 12)
+END_BAR = 17       # last bar: drums out, tail
+
+
+def lvl(name, bar, t=None):
+    """level for a part at a bar (t = event time in s, for time-gated entries)"""
+    brk = bar in BRK
+    drums_off = brk or bar >= END_BAR
     if name == "pad":
         return 1.0
     if name == "bass":
-        return 0 if bar < 1 else (0.6 if bar < 2 else (0.7 if bar in (13, 14) else 1.0))
+        return 0.7 if brk else 1.0
     if name == "pulse":
-        return 0 if bar < 1 else 1.0
+        return 0.0 if bar < 1 else (0.6 if brk else 1.0)
     if name == "kick":
-        return 0 if bar < 2 or bar in (13, 14) or bar >= 17 else 1.0
+        return 0.0 if drums_off or (t is not None and t < KICK_IN - 1e-3) else 1.0
     if name == "hat":
-        return 0 if bar < 4 or bar in (13, 14) or bar >= 17 else 1.0
-    if name == "rim":
-        return 0 if bar < 6 or bar in (13, 14) or bar >= 17 else 1.0
+        return 0.0 if drums_off or (t is not None and t < HAT_IN - 1e-3) else 1.0
+    if name == "clap":
+        return 0.0 if drums_off or bar < 5 else 1.0
     if name == "arp":
-        return 0 if bar < 4 or bar >= 17 else (0.6 if bar < 6 or bar in (13, 14) else 1.0)
+        return 0.0 if bar < 2 or bar >= END_BAR else (0.55 if bar < 4 or brk else 1.0)
     return 1.0
 
 
@@ -86,7 +95,7 @@ L = np.zeros(N)
 R = np.zeros(N)
 
 # ---------- kick positions (for sidechain) ----------
-kick_times = [b * BAR + k * BEAT for b in range(NBARS) for k in range(4) if lvl("kick", b) > 0]
+kick_times = [b * BAR + k * BEAT for b in range(NBARS) for k in range(4) if lvl("kick", b, b * BAR + k * BEAT) > 0]
 side = np.ones(N)
 sc_len = int(0.42 * SR)
 sc_curve = 1 - 0.55 * np.exp(-np.arange(sc_len) / SR / 0.11)
@@ -98,17 +107,17 @@ for kt in kick_times:
 # ---------- pad: detuned saws, chord per 2 bars, slow filter breathing ----------
 pad_L = np.zeros(N)
 pad_R = np.zeros(N)
-for seg in range(0, NBARS, 2):
+for seg in range(0, NBARS):
     c = chords[chord_at(seg)]
-    seg_len = 2 * BAR if seg + 2 <= NBARS else BAR
+    seg_len = BAR
     n = int((seg_len + 1.2) * SR)
     t = np.arange(n) / SR
-    env = adsr(n, 0.9, 0.5, 0.85, 1.4)
+    env = adsr(n, 0.35 if seg else 0.9, 0.4, 0.85, 1.1)
     sigL = np.zeros(n)
     sigR = np.zeros(n)
     # filter opens over the piece then closes at end
     prog = seg / NBARS
-    cutoff = 1000 + 1300 * np.sin(np.pi * min(1, prog * 1.15)) ** 1.2
+    cutoff = 1300 + 1500 * np.sin(np.pi * min(1, prog * 1.15)) ** 1.2
     for m in c:
         f = mtof(m)
         for k, det in enumerate([-7, -2.5, 2.5, 7]):
@@ -136,13 +145,17 @@ for b in range(NBARS):
         continue
     root = roots[chord_at(b)]
     f = mtof(root)
-    for k in range(4):
-        dur = BEAT * 0.92
+    # 8th-grid pattern: (pos in 8ths, semitone offset, length in 8ths, accent)
+    patt = [(0, 0, 1.6, 1.0), (1.5, 12, 0.5, 0.55), (3, 0, 0.9, 0.8), (4, 7, 0.9, 0.75),
+            (5.5, 12, 0.5, 0.5), (6, 0, 1.6, 0.8)]
+    for pos, off, ln, acc in patt:
+        dur = ln * BEAT / 2 * 0.95
         n = int(dur * SR)
         t = np.arange(n) / SR
-        env = adsr(n, 0.008, 0.25, 0.55, 0.12)
-        s = np.sin(2 * np.pi * f * t) + 0.18 * np.sin(2 * np.pi * 2 * f * t) + 0.05 * np.sin(2 * np.pi * 3 * f * t)
-        add(bass, s * env * g * (1.0 if k == 0 else 0.8), b * BAR + k * BEAT)
+        env = adsr(n, 0.006, 0.18, 0.6, 0.05)
+        fb = f * 2 ** (off / 12)
+        s = np.sin(2 * np.pi * fb * t) + 0.22 * np.sin(2 * np.pi * 2 * fb * t) + 0.06 * np.sin(2 * np.pi * 3 * fb * t)
+        add(bass, s * env * g * acc, b * BAR + pos * BEAT / 2)
 L += bass * 0.10 * side
 R += bass * 0.10 * side
 
@@ -229,9 +242,9 @@ def hat():
     nz = np.diff(np.concatenate([[0], nz]))
     return nz * np.exp(-t / 0.014)
 for b in range(NBARS):
-    if lvl("hat", b) == 0:
-        continue
     for k in range(4):
+        if lvl("hat", b, b * BAR + k * BEAT + BEAT / 2) == 0:
+            continue
         h = hat()
         add(hat_L, h * 0.55, b * BAR + k * BEAT + BEAT / 2)
         add(hat_R, h * 0.45, b * BAR + k * BEAT + BEAT / 2)
@@ -241,16 +254,17 @@ for b in range(NBARS):
             add(hat_L, h2 * 0.4, b * BAR + k * BEAT + 3 * BEAT / 4)
             add(hat_R, h2 * 0.6, b * BAR + k * BEAT + 3 * BEAT / 4)
 L += hat_L * 0.03; R += hat_R * 0.03
-def rim():
-    n = int(0.12 * SR); t = np.arange(n) / SR
-    tone = np.sin(2 * np.pi * 820 * t) * np.exp(-t / 0.012)
+def clap():
+    n = int(0.2 * SR); t = np.arange(n) / SR
     nz = rng.standard_normal(n); nz = np.diff(np.concatenate([[0], nz]))
-    return tone * 0.6 + nz * np.exp(-t / 0.02) * 0.4
+    env = sum(np.exp(-np.clip(t - d, 0, None) / 0.006) * (t >= d) for d in (0, 0.009, 0.018)) / 3
+    env += np.exp(-t / 0.06) * 0.5
+    return nz * env
 for b in range(NBARS):
-    if lvl("rim", b) == 0:
+    if lvl("clap", b) == 0:
         continue
     for k in (1, 3):
-        add(drum, rim() * 0.05, b * BAR + k * BEAT)
+        add(drum, clap() * 0.045, b * BAR + k * BEAT)
 L += drum; R += drum
 
 # ---------- reverb (stereo convolution with decaying noise IR), via FFT ----------
@@ -290,4 +304,4 @@ pcm = (np.clip(st, -1, 1) * 32767).astype("<i2")
 with wave.open(out, "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes(pcm.tobytes())
-print("wrote", out, DUR)
+print("wrote", out, round(DUR, 2), 'bar', round(BAR, 4))
