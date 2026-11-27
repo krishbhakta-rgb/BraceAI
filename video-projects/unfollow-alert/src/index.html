@@ -317,7 +317,7 @@ function s1(t){
   $('d3').style.transform=`translateY(${((1-q)*18).toFixed(2)}px)`; $('d3').style.opacity=p.toFixed(3); $('d3').style.filter=`blur(${b}px)`;
   const m=P(t,.35,1.4); fadeEl($('minus1'), t<.35?0: Math.min(1,m*6)*(1-E.inCubic(P(t,1.0,1.45))), {y:-30*E.outCubic(m)});
   revealAt($('h1a'),t,wtimes('L1',[0,1])); revealAt($('h1b'),t,wtimes('L1',[2,3]));
-  const w=E.outCubic(P(t,LS('L2')-.05,LS('L2')+.4)); fadeEl($('who'),w,{z:lerp(-260,0,w)}); $('who').style.filter=`blur(${((1-w)*10).toFixed(2)}px)`;
+  const w=E.outCubic(P(t,WT('L2',0)-.08,WT('L2',0)+.3)); fadeEl($('who'),w,{z:lerp(-260,0,w)}); $('who').style.filter=`blur(${((1-w)*10).toFixed(2)}px)`;
 }
 function s2(t){
   const a=FL[1]+.8, sc=E.inOut(P(t,a-.3,FL[2]+.2));
@@ -406,7 +406,7 @@ function hold(i,t){
   const n=ROOTS.length, A=ANCH[i], arrive=i?T1(i):0, leave=i<n-1?T0(i+1):TOT;
   const p=E.outCubic(P(t,arrive,leave));
   let ex=0,ey=0,ez=0;
-  if(i===0){ const z=E.inOut(P(t,.62,1.30));
+  if(i===0){ const z=E.inOut(P(t,.45,1.15));
     ex=lerp(G.stats.x-960,0,z); ey=lerp(G.stats.y-486,0,z); ez=lerp(ZOOM_D-PERSP-BACK[0],0,z); }
   if(i===1){ ex=lerp(-40,40,p); }
   if(i===3){ const q=E.inOut(P(t,LS('L7')-.6,LS('L7')+.4)); ex=0; ez=-40*q; }

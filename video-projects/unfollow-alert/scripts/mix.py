@@ -16,8 +16,8 @@ LINES = {
  'L9': 'Not to chase anyone. To learn what actually lands.', 'L10': 'Unfollow Alerts. Would you turn it on?'}
 ORDER = list(LINES)
 # silence BEFORE each line (s). Scene changes need >= 1.0 s for the 0.8 s camera flight.
-GAP = {'L1': 0.70, 'L2': 0.05, 'L3': 1.05, 'L4': 1.05, 'L5': 0.40, 'L6': 1.15, 'L7': 0.75,
-       'L8': 1.15, 'L9': 1.15, 'L10': 1.25}
+GAP = {'L1': 0.25, 'L2': 0.20, 'L3': 1.05, 'L4': 1.05, 'L5': 0.40, 'L6': 1.15, 'L7': 0.75,
+       'L8': 1.15, 'L9': 1.05, 'L10': 1.05}
 TAIL = 2.8
 NO_VO = False   # creator's own recorded voice (assets/audio/myvoice -> vo/)
 
