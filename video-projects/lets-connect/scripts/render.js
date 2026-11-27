@@ -20,12 +20,12 @@ async function openPage(browser) {
 
 (async () => {
   const mode = process.argv[2] || 'frames';
-  const browser = await chromium.launch({ args: ['--disable-gpu-vsync', '--force-color-profile=srgb'] });
+  const browser = await chromium.launch({ args: ['--disable-gpu-vsync', '--force-color-profile=srgb', '--force-gpu-mem-available-mb=8192'] });
   if (mode === 'stills') {
     const page = await openPage(browser);
     const out = path.join(ROOT, 'renders/previews'); fs.mkdirSync(out, { recursive: true });
     for (const ts of process.argv.slice(3)) {
-      await page.evaluate(t => window.renderFrame(t), +ts);
+      await page.evaluate(t => new Promise(r => { window.renderFrame(t); requestAnimationFrame(() => requestAnimationFrame(r)); }), +ts);
       await page.screenshot({ path: path.join(out, `still_${(+ts).toFixed(2)}.png`) });
     }
     console.log('stills done');
@@ -34,14 +34,15 @@ async function openPage(browser) {
     const probe = await openPage(browser);
     const total = await probe.evaluate(() => window.getTotal()); await probe.close();
     const N = Math.ceil(total * fps);
+    const I0 = Math.floor((+process.env.T_START || 0) * fps), I1 = process.env.T_END ? Math.ceil(+process.env.T_END * fps) : N;
     const out = path.join(ROOT, 'renders/frames'); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
     console.log(`total ${total.toFixed(2)}s -> ${N} frames, ${workers} workers`);
-    let next = 0, done = 0; const t0 = Date.now();
+    let next = I0, done = 0; const t0 = Date.now();
     await Promise.all(Array.from({ length: workers }, async () => {
       const page = await openPage(browser);
       while (true) {
-        const i = next++; if (i >= N) break;
-        await page.evaluate(t => window.renderFrame(t), i / fps);
+        const i = next++; if (i >= I1) break;
+        await page.evaluate(t => new Promise(r => { window.renderFrame(t); requestAnimationFrame(() => requestAnimationFrame(r)); }), i / fps);
         await page.screenshot({ path: path.join(out, String(i).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: +(process.env.JPGQ || 95) });
         if (++done % 150 === 0) console.log(`${done}/${N} (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
       }

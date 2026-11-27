@@ -20,7 +20,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
 #stage{position:absolute;inset:0;overflow:hidden;background:var(--bg) url("../assets/img/stage_bg.png") 0 0 / 1920px 1080px no-repeat;}
 .scene{position:absolute;inset:0;perspective:1900px;perspective-origin:50% 45%;opacity:0;pointer-events:none}
 .layer{position:absolute;inset:0;transform-style:preserve-3d}
-.abs{position:absolute;transform-style:preserve-3d;will-change:transform}
+.abs{position:absolute;transform-style:preserve-3d}
 .disp{font-family:var(--disp);font-weight:800;letter-spacing:-0.055em;line-height:.86}
 .serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-0.01em}
 .mono{font-family:var(--mono)}
@@ -605,7 +605,7 @@ function camAt(t){
     if(i<n-1 && t>leave && t<T1(i+1)){
       const p=P(t,leave,T1(i+1)), A=ANCH[i], B=ANCH[i+1];
       if(i===5){ // finale: pull back & rise — the only backward move (y and z move together)
-        const q=E.inOut(p); return {x:lerp(A.x,B.x,q),y:lerp(A.y,B.y,E.outCubic(p)),z:lerp(A.z,B.z+BACK[i+1],q),yaw:0};
+        const q=E.inOut(p); return {x:lerp(A.x,B.x,q),y:lerp(A.y,B.y,q),z:lerp(A.z,B.z+BACK[i+1],q),yaw:0};
       }
       const q=E.inOut(p);
       return {x:lerp(A.x,B.x,q),y:lerp(A.y,B.y,q),z:lerp(A.z,B.z+BACK[i+1],q),yaw: i===1? 12*Math.sin(Math.PI*q):0};
@@ -634,7 +634,7 @@ function applyCamera(t){
     root.style.opacity = o.toFixed(4);
     // rack focus: an arriving scene sharpens over the last 0.3 s of its flight
     const blur = (k>0 && t<T1(k))? 4*(1-P(t,T1(k)-.3,T1(k))) : 0;
-    root.style.filter = blur>.05? `blur(${blur.toFixed(2)}px)` : 'none';
+    root.style.filter = `blur(${blur.toFixed(2)}px)`;   // never toggle to 'none' (avoids a re-raster pop)
     root.style.zIndex = String(10+Math.round(100000-d));
     layer.style.transformOrigin=`960px 486px ${PERSP}px`;
     layer.style.transform=camCSS(c,A);
