@@ -14,16 +14,16 @@ sub-agent can implement without asking questions.
 
 ## What it checks (in this order)
 1. Hook: is the point (follower count drops 1,284→1,283, "Someone just unfollowed you. Who?") readable MUTED by 3.0 s?
-2. Sync: no voiceover (text-only). Does every SFX hit land on its visual (±2 frames)? Does every line stay on screen long enough to read at normal pace?
+2. Sync: VOICEOVER is back (open-source TTS, assets/audio/vo/). Each visual beat must land within ±0.15 s of its spoken word (word times in assets/audio/timing_final.json). Big on-screen type must reveal word-by-word WITH the voice, never ahead of it by >0.2 s. Karaoke captions (L7, L8) must highlight the spoken word. SFX on their visuals (±2 frames).
 3. Readability: any text overlapping text, cut off by frame edges, too small
    (< ~28 px at 1080p), or low contrast against the graphite background?
 4. Cuts: any two scenes visible at once, pops, blank/empty frames, jumps?
 5. Composition/depth: dead, empty or overcrowded frames; flat moments.
 6. Motion: jerky, too fast to read, everything moving at once, no settle time.
-7. Audio (music + SFX only): integrated ≈ -14 LUFS (±1.5);
+7. Audio: VO intelligible over music (music ducked ≥ 8 dB under voice), natural spacing between lines (no rushed run-ins, no dead air > 1.2 s), voice not clipped/distorted; integrated ≈ -14 LUFS (±1.5);
    true peak ≤ -1 dBTP; no clipping; no awkward silences; SFX on the beat.
 8. Specs (draft): 1920×1080, 30 fps, H.264 yuv420p, AAC 48 kHz, +faststart. Finals are re-rendered at 4K60.
-8b. Brand/ethics: clearly a fan concept, no X logo, fictional people only, nothing implies knowing WHY someone unfollowed.
+8b. Brand/ethics: X UI is recreated faithfully (X logo allowed) but must be clearly labelled a fan concept; fictional people only; nothing implies knowing WHY someone unfollowed.
 9. Score the 12 gate categories (Originality, Visual storytelling,
    Cinematography, Depth, Typography, Color, Transitions, Motion design,
    Sound design, Authenticity, Editing/pacing, Technical) 1–10.
