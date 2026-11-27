@@ -1,0 +1,47 @@
+{
+ "total": 32.6,
+ "lines": [
+  {
+   "start": 0.5,
+   "duration": 2.8,
+   "text": "1,284 \u2192 1,283 \u00b7 Someone just unfollowed you. \u00b7 Who?",
+   "words": []
+  },
+  {
+   "start": 4.3,
+   "duration": 2.6000000000000005,
+   "text": "X won't tell you. So you guess.",
+   "words": []
+  },
+  {
+   "start": 7.85,
+   "duration": 1.8499999999999996,
+   "text": "INTRODUCING \u00b7 Unfollow Alerts \u00b7 A CONCEPT FOR X",
+   "words": []
+  },
+  {
+   "start": 11.45,
+   "duration": 3.0500000000000007,
+   "text": "Maya Lin unfollowed you \u00b7 The second it happens.",
+   "words": []
+  },
+  {
+   "start": 15.7,
+   "duration": 5.600000000000001,
+   "text": "Followed you for 214 days \u00b7 Unfollowed 2 minutes ago \u00b7 Right after your post",
+   "words": []
+  },
+  {
+   "start": 22.3,
+   "duration": 2.0,
+   "text": "Plus a weekly recap. +42 / \u22123",
+   "words": []
+  },
+  {
+   "start": 25.3,
+   "duration": 7.300000000000001,
+   "text": "Not to chase anyone. To learn what lands. \u00b7 Would you turn it on?",
+   "words": []
+  }
+ ]
+}

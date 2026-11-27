@@ -1,0 +1,6 @@
+renders/frames/
+renders/previews/
+renders/qa/
+assets/audio/mix_raw.wav
+__pycache__/
+renders/finals/
