@@ -11,7 +11,7 @@ const TL = {
   pull0: 1.6, pull1: 3.0,        // camera pull-back reveals the call
   barIn: 0.0,                    // Huddle's floating share bar slides in
   // ---- S1 pain (in-scene flights, PFD long) ----
-  pf1: 3.2, pf2: 4.25, PFD: 1.0,
+  pf1: 3.0, pf2: 4.25, PFD: 1.25,
   b2: 4.62, b3: 5.02,            // "Group chat" + "Your order has shipped" banners
   every: [5.3, 5.95, 6.6],       // "Every. Single. Call."
   everyOut: 8.38,

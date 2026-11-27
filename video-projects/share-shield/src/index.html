@@ -139,7 +139,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
 
   <div id="ov">
     <div class="scrim" id="scrim1" style="background:linear-gradient(to top, rgba(10,10,12,.92) 0%, rgba(10,10,12,.78) 30%, rgba(10,10,12,0) 62%)"></div>
-    <div class="scrim" id="scrim2" style="background:linear-gradient(to top, rgba(10,10,12,.97) 0%, rgba(10,10,12,.92) 38%, rgba(10,10,12,0) 66%);backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(to top,#000 0%,#000 45%,transparent 68%)"></div>
+    <div class="scrim" id="scrim2" style="background:linear-gradient(to top, rgba(10,10,12,.97) 0%, rgba(10,10,12,.92) 38%, rgba(10,10,12,0) 66%);backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(to top,#000 0,#000 250px,transparent 315px),linear-gradient(to right,#000 0,#000 1700px,transparent 1820px);-webkit-mask-composite:source-in;mask-composite:intersect"></div>
     <div class="scrim" id="scrim3" style="background:radial-gradient(90% 75% at 0% 100%, rgba(10,10,12,.97) 0%, rgba(10,10,12,.88) 50%, transparent 100%);backdrop-filter:blur(8px);-webkit-mask-image:radial-gradient(90% 75% at 0% 100%,#000 0%,#000 50%,transparent 85%)"></div>
     <div class="ovt serif y" id="hk" style="left:110px;top:640px;font-size:220px"></div>
     <div class="ovt disp" id="ev" style="left:110px;top:800px;font-size:170px;color:var(--fg)"></div>
@@ -342,7 +342,7 @@ const K=2.4, DX=-576, DY=-378;
 function frameCam(A,F){ const X=DX+K*F.x, Y=DY+K*F.y;
   return {x:X+A.x-960+960/F.s, y:Y+A.y-486+486/F.s, z:A.z+1900/F.s-1900, yaw:0}; }
 const FL_=(a,b,q)=>({x:lerp(a.x,b.x,q),y:lerp(a.y,b.y,q),s:Math.exp(lerp(Math.log(a.s),Math.log(b.s),q))});
-const F0={x:520,y:-44,s:1.02}, FPB={x:300,y:-47,s:.80}, FP1={x:540,y:230,s:1.08}, FP1b={x:548,y:232,s:1.1}, FP2={x:420,y:-45,s:.92}, FP2b={x:398,y:-50,s:.885};
+const F0={x:520,y:-44,s:1.02}, FPB={x:300,y:-47,s:.80}, FP1={x:540,y:230,s:1.08}, FP1b={x:544,y:232,s:1.1}, FP2={x:420,y:-45,s:.92}, FP2b={x:398,y:-50,s:.885};
 const FM0={x:300,y:-47,s:.80}, FM1={x:350,y:-46,s:.84}, FA={x:498,y:-42,s:.99};
 let FOCUS={x:900,y:300}, TILT={rx:0,ry:0};
 function deskFrame(i,t){
