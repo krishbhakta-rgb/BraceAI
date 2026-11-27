@@ -19,6 +19,7 @@ ORDER = list(LINES)
 GAP = {'L1': 0.85, 'L2': 0.20, 'L3': 1.05, 'L4': 1.05, 'L5': 0.40, 'L6': 1.15, 'L7': 0.75,
        'L8': 1.15, 'L9': 1.15, 'L10': 1.25}
 TAIL = 2.8
+NO_VO = True   # user cut the voice: keep VO-derived timing (captions/word reveals), mute the voice
 
 vt = {}
 if os.path.exists(A('vo', 'timing.json')):
@@ -68,7 +69,7 @@ voc = np.zeros(N)
 for L in lines:
     a, b = int((L['start'] - 0.12) * SR), int((L['start'] + L['duration'] + 0.3) * SR); voc[max(0, a):min(N, b)] = 1
 k = int(0.12 * SR); voc = np.convolve(voc, np.ones(k) / k, 'same')
-env *= 1 - (1 - 10 ** (-9 / 20)) * voc
+if not NO_VO: env *= 1 - (1 - 10 ** (-9 / 20)) * voc
 for c in FL: env *= 1 - 0.5 * np.exp(-((tt - c - 0.4) / 0.18) ** 2)
 out += bed * env[:, None] * 10 ** (2 / 20)
 
@@ -91,7 +92,7 @@ cue('swell', LS['L10'] - 0.1, -6)
 
 # ---- voice on top ----
 for L in lines:
-    if L['id'] in vo:
+    if L['id'] in vo and not NO_VO:
         x = vo[L['id']] * 10 ** (4 / 20); i = int(L['start'] * SR); j = min(N, i + len(x)); out[i:j] += x[: j - i]
 
 ceil = 10 ** (-2 / 20)
