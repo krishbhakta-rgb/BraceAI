@@ -20,13 +20,11 @@ env *= np.clip(tt / 0.25, 0, 1)                    # tiny fade-in
 env *= np.clip((TOT - tt) / 2.2, 0, 1) ** 1.3       # tail
 # sidechain-style ducks under the key SFX cues (T6a)
 duck = np.ones(N)
-for c in [f + 0.4 for f in TL['FL'][1:6]] + [TL['rowIn'], TL['lift'] + 0.1, TL['chip1'], TL['chip2'], TL['chip3'], TL['who']]:
+for c in [f + 0.4 for f in TL['FL'][1:6]]:
+    duck *= 1 - 0.65 * np.exp(-((tt - c) / 0.18) ** 2)
+for c in [TL['rowIn'], TL['lift'] + 0.1, TL['chip1'], TL['chip2'], TL['chip3'], TL['who']]:
     duck *= 1 - 0.45 * np.exp(-((tt - c) / 0.18) ** 2)
 env *= duck
-# bed breakdown -7 dB from why1-0.3 to endcard, 0.3 s linear ramps (T6e)
-a, b, r = TL['why1'] - 0.3, TL['endcard'], 0.3
-w = np.clip(np.minimum((tt - (a - r)) / r, ((b + r) - tt) / r), 0, 1)
-env *= 1 + (10 ** (-7 / 20) - 1) * w
 out += bed * env[:, None] * 10 ** (4 / 20)
 
 SFX = {k: load(A('sfx', k + '.wav')) for k in ['impact', 'paper', 'pop', 'riser', 'swell', 'tick', 'whoosh']}
@@ -52,9 +50,9 @@ cue('paper', TL['lift'] + 0.1, -1)
 for c in ('chip1', 'chip2', 'chip3'):
     cue('tick', TL[c], -2)
     cue('pop', TL[c], -6)  # body under the tick so the chip reads over the bed
-cue('pop', TL['recap'] + 0.1, -9)
+cue('pop', TL['recap'] + 0.1, -4)
 cue('riser', TL['endcard'] - 1.5, -14)
-cue('swell', TL['endcard'] + 0.1, -9)
+cue('swell', TL['endcard'] + 0.1, -3)
 
 # true-peak-ish safety: soft knee then hard ceiling at -2 dBFS (loudnorm sets final level)
 ceil = 10 ** (-2 / 20)

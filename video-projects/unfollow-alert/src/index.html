@@ -88,11 +88,11 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
       </div>
       <div class="abs" style="left:0;right:0;top:256px;height:1.5px;background:#24252B"></div>
       <div class="abs" id="listAll" style="left:0;right:0;top:258px;height:600px">
-        <div class="nrow ui" style="top:0"><div class="avatar" style="width:72px;height:72px;font-size:30px;background:#3A3B42">♥</div><div style="font-size:40px;color:#C9C9D0;line-height:1.3"><b style="color:#F5F5F0">12 people</b> liked your post</div></div>
-        <div class="nrow ui" style="top:170px"><div class="avatar" style="width:72px;height:72px;font-size:34px;background:#3A3B42">+</div><div style="font-size:40px;color:#C9C9D0;line-height:1.3"><b style="color:#F5F5F0">3 new</b> followers</div></div>
-        <div class="nrow ui" style="top:340px"><div class="avatar" style="width:72px;height:72px;font-size:30px;background:#3A3B42">@</div><div style="font-size:40px;color:#C9C9D0;line-height:1.3"><b style="color:#F5F5F0">dev.demo</b> mentioned you</div></div>
+        <div class="nrow ui" style="top:0"><div class="avatar" style="width:72px;height:72px;font-size:30px;background:#3A3B42">♥</div><div style="font-size:40px;color:#C9C9D0;line-height:1.3;white-space:nowrap"><b style="color:#F5F5F0">12</b> new likes</div></div>
+        <div class="nrow ui" style="top:170px"><div class="avatar" style="width:72px;height:72px;font-size:34px;background:#3A3B42">+</div><div style="font-size:40px;color:#C9C9D0;line-height:1.3;white-space:nowrap"><b style="color:#F5F5F0">3</b> new followers</div></div>
+        <div class="nrow ui" style="top:340px"><div class="avatar" style="width:72px;height:72px;font-size:30px;background:#3A3B42">@</div><div style="font-size:40px;color:#C9C9D0;line-height:1.3;white-space:nowrap"><b style="color:#F5F5F0">@dev</b> mentioned you</div></div>
       </div>
-      <div class="abs" id="listUnf" style="left:0;right:0;top:258px;height:600px;opacity:0">
+      <div class="abs" id="listUnf" style="left:0;right:0;top:258px;height:600px;opacity:0;overflow:hidden">
         <div class="nrow ui" id="mrow" style="top:0;background:#16171B">
           <div class="abs" style="left:14px;top:79px;width:12px;height:12px;border-radius:50%;background:var(--y)"></div>
           <div class="avatar" style="width:90px;height:90px;font-size:36px;background:#8E5A7A">ML</div>
@@ -243,9 +243,8 @@ function s4(t){
   const k=E.inOut(P(t,TL.tabs,TL.tabs+.4));
   $('uline').style.left=lerp(UL.x0,UL.x1,k).toFixed(1)+'px'; $('uline').style.width=lerp(UL.w0,UL.w1,k).toFixed(1)+'px';
   $('tAll').style.color=k>.5?'#A3A3AB':'#F5F5F0'; $('tUnf').style.color=k>.5?'#F5F5F0':'#A3A3AB';
-  const sw=P(t,TL.tabs+.15,TL.tabs+.45);
-  $('listAll').style.opacity=(1-sw).toFixed(3);
-  $('listUnf').style.opacity=sw.toFixed(3);
+  $('listAll').style.opacity=(1-P(t,TL.tabs+.1,TL.tabs+.3)).toFixed(3);
+  $('listUnf').style.opacity=P(t,TL.tabs+.3,TL.tabs+.5).toFixed(3);
   const ri=E.outCubic(P(t,TL.rowIn,TL.rowIn+.45));
   $('mrow').style.transform=`translateY(${((1-ri)*-170).toFixed(1)}px)`; $('mrow').style.opacity=ri.toFixed(3);
   $('srow').style.transform=$('jrow').style.transform=`translateY(${((1-ri)*-170).toFixed(1)}px)`;
@@ -254,12 +253,13 @@ function s4(t){
   $('hl').style.opacity=(1-P(t,TL.lift,TL.lift+.3)).toFixed(3);
   // detail card lifts out of the row toward camera, arcs right and lands
   const L=P(t,TL.lift,TL.lift+1.0), q=E.inOut(L);
-  const dx=lerp(-830,0,q), dy=lerp(-105,0,q), z=320*Math.sin(Math.PI*q);
+  const dx=lerp(-814,0,q), dy=lerp(96,0,q), z=320*Math.sin(Math.PI*q);
   const det=$('det'); det.style.opacity=(t<TL.lift?0:clamp(L*8)).toFixed(3);
-  det.style.transform=`translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${(-8*Math.sin(Math.PI*q)).toFixed(2)}deg) scale(${lerp(.745,1,q).toFixed(4)},${lerp(.23,1,q).toFixed(4)})`;
-  $('detIn').style.opacity=clamp((q-.3)/.25).toFixed(3);
+  det.style.transform=`translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${(-8*Math.sin(Math.PI*q)).toFixed(2)}deg) scale(${lerp(.745,1,q).toFixed(4)})`;
+  det.style.clipPath=`inset(0 0 ${((1-q)*70).toFixed(2)}% 0 round 36px)`;
+  $('detIn').style.opacity='1';
   $('mrow').style.background='#16171B';
-  const mo=L>0? lerp(1,0,clamp(L*4)) : 1;
+  const mo=L>0? lerp(1,0,clamp(L/.15)) : 1;
   for(const ch of $('mrow').children) ch.style.opacity=mo.toFixed(3);
   [['r1',TL.chip1],['r2',TL.chip2],['r3',TL.chip3]].forEach(([id,c])=>{ const p=E.outCubic(P(t,c,c+.4));
     fadeEl($(id),t<c?0:p,{y:(1-p)*22}); });

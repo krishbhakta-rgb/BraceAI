@@ -4,7 +4,7 @@ SR = 48000
 BPM = 104
 BEAT = 60 / BPM
 BAR = 4 * BEAT
-NBARS = 17  # ~39 s
+NBARS = 18  # ~39 s
 DUR = NBARS * BAR
 N = int(DUR * SR)
 rng = np.random.default_rng(11)
@@ -68,30 +68,17 @@ def lvl(name, bar):
     if name == "pad":
         return 1.0
     if name == "bass":
-        return 0 if bar < 1 else (0.6 if bar < 2 else (0.7 if bar >= 14 else 1.0))
+        return 0 if bar < 1 else (0.6 if bar < 2 else (0.7 if bar in (13, 14) else 1.0))
     if name == "pulse":
         return 0 if bar < 1 else 1.0
     if name == "kick":
-        return 0 if bar < 2 or bar >= 14 else 1.0
+        return 0 if bar < 2 or bar in (13, 14) or bar >= 17 else 1.0
     if name == "hat":
-        return 0 if bar < 4 or bar >= 14 else 1.0
+        return 0 if bar < 4 or bar in (13, 14) or bar >= 17 else 1.0
     if name == "rim":
-        return 0 if bar < 6 or bar >= 13 else 1.0
+        return 0 if bar < 6 or bar in (13, 14) or bar >= 17 else 1.0
     if name == "arp":
-        return 0 if bar < 4 or bar >= 15 else (0.6 if bar < 6 else 1.0)
-    return 1.0
-    if name == "bass":
-        return 0 if bar < 2 else (0.6 if bar < 4 else 1.0)
-    if name == "pulse":
-        return 0 if bar < 2 else 1.0
-    if name == "kick":
-        return 0 if bar < 4 or bar >= 23 else 1.0
-    if name == "hat":
-        return 0 if bar < 8 or bar >= 22 else 1.0
-    if name == "rim":
-        return 0 if bar < 12 or bar >= 22 else 1.0
-    if name == "arp":
-        return 0 if bar < 8 or bar >= 23 else (0.6 if bar < 12 else 1.0)
+        return 0 if bar < 4 or bar >= 17 else (0.6 if bar < 6 or bar in (13, 14) else 1.0)
     return 1.0
 
 

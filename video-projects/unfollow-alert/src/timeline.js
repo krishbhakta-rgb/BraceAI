@@ -2,7 +2,7 @@
 // Reading-pace budget: ~0.17 s + 0.045 s/char per word, +0.55 s after . ? !
 (function(root){
 const TL = {
-  total: 36.8,
+  total: 37.4,
   // flight start into scene k (k>=1); each flight lasts TR seconds
   TR: 0.8,
   FL: [null, 3.4, 7.8, 10.9, 23.6, 27.6],
@@ -20,9 +20,9 @@ const TL = {
   lift: 15.7,          // row lifts out into detail card
   chip1: 16.75, chip2: 18.5, chip3: 20.1,
   recap: 24.4,         // "Plus a weekly recap."
-  why1: 28.5,          // "Not to chase anyone."
-  why2: 30.1,          // "To learn what lands."
-  endcard: 32.8,       // Unfollow Alerts / Would you turn it on?
+  why1: 28.1,          // "Not to chase anyone."
+  why2: 29.7,          // "To learn what lands."
+  endcard: 33.4,       // Unfollow Alerts / Would you turn it on?
 };
 TL.lines = [
   {start:TL.line1, end:3.3, text:'1,284 → 1,283 · Someone just unfollowed you. · Who?'},
