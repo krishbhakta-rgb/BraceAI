@@ -575,7 +575,7 @@ function SUBS(){ return [
 function captions(t){
   const pill=$('capPill'), box=pill.parentElement;
   const S=SUBS(); let cur=null;
-  for(const x of S) if(t>=x.a-.06 && t<x.b) cur=x;
+  for(const x of S) if(t>=x.a-.08 && t<x.b) cur=x;
   if(!cur){ box.style.opacity=0; return; }
   if(pill.dataset.k!==cur.html){ pill.innerHTML=cur.html; pill.dataset.k=cur.html; }
   const fin=E.outCubic(P(t,cur.a-.06,cur.a+.14)), fout=1-P(t,cur.b-.12,cur.b);

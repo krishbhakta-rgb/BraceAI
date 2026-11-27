@@ -35,7 +35,7 @@ async function openPage(browser) {
     const total = await probe.evaluate(() => window.getTotal()); await probe.close();
     const N = Math.ceil(total * fps);
     const I0 = Math.floor((+process.env.T_START || 0) * fps), I1 = process.env.T_END ? Math.ceil(+process.env.T_END * fps) : N;
-    const out = path.join(ROOT, 'renders/frames'); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
+    const out = path.join(ROOT, 'renders/frames'); if (!process.env.T_START) fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
     console.log(`total ${total.toFixed(2)}s -> ${N} frames, ${workers} workers`);
     let next = I0, done = 0; const t0 = Date.now();
     await Promise.all(Array.from({ length: workers }, async () => {
