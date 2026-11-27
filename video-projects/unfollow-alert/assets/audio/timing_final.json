@@ -1,438 +1,438 @@
 {
- "total": 41.01,
+ "total": 38.395,
  "lines": [
   {
    "id": "L1",
-   "start": 0.85,
-   "duration": 1.65,
+   "start": 0.7,
+   "duration": 2.223,
    "text": "Someone just unfollowed you.",
    "words": [
     {
      "w": "Someone",
-     "start": 0.0,
-     "end": 0.42
+     "start": 0.052,
+     "end": 0.692
     },
     {
      "w": "just",
-     "start": 0.42,
-     "end": 0.66
+     "start": 0.692,
+     "end": 1.032
     },
     {
      "w": "unfollowed",
-     "start": 0.66,
-     "end": 1.32
+     "start": 1.032,
+     "end": 1.752
     },
     {
      "w": "you.",
-     "start": 1.32,
-     "end": 1.44
+     "start": 1.752,
+     "end": 1.892
     }
    ]
   },
   {
    "id": "L2",
-   "start": 2.7,
-   "duration": 0.565,
+   "start": 2.973,
+   "duration": 0.874,
    "text": "Who?",
    "words": [
     {
      "w": "Who?",
-     "start": 0.0,
-     "end": 0.28
+     "start": 0.18,
+     "end": 0.56
     }
    ]
   },
   {
    "id": "L3",
-   "start": 4.315,
-   "duration": 4.34,
+   "start": 4.898,
+   "duration": 2.881,
    "text": "X won't tell you. So you scroll, and you guess.",
    "words": [
     {
      "w": "X",
-     "start": 0.0,
-     "end": 0.32
+     "start": 0.22,
+     "end": 0.48
     },
     {
      "w": "won't",
-     "start": 0.32,
-     "end": 0.76
+     "start": 0.48,
+     "end": 0.72
     },
     {
      "w": "tell",
-     "start": 0.76,
-     "end": 0.96
+     "start": 0.72,
+     "end": 0.94
     },
     {
      "w": "you.",
-     "start": 0.96,
-     "end": 1.375
+     "start": 0.94,
+     "end": 1.1
     },
     {
      "w": "So",
-     "start": 1.765,
-     "end": 2.02
+     "start": 1.1,
+     "end": 1.28
     },
     {
      "w": "you",
-     "start": 2.02,
-     "end": 2.26
+     "start": 1.28,
+     "end": 1.44
     },
     {
      "w": "scroll,",
-     "start": 2.26,
-     "end": 3.0
+     "start": 1.44,
+     "end": 1.78
     },
     {
      "w": "and",
-     "start": 3.315,
-     "end": 3.48
+     "start": 1.78,
+     "end": 2.12
     },
     {
      "w": "you",
-     "start": 3.48,
-     "end": 3.68
+     "start": 2.12,
+     "end": 2.24
     },
     {
      "w": "guess.",
-     "start": 3.68,
-     "end": 3.94
+     "start": 2.24,
+     "end": 2.54
     }
    ]
   },
   {
    "id": "L4",
-   "start": 9.705,
-   "duration": 2.43,
+   "start": 8.828,
+   "duration": 2.21,
    "text": "What if X just told you?",
    "words": [
     {
      "w": "What",
-     "start": 0.0,
-     "end": 0.3
+     "start": 0.091,
+     "end": 0.511
     },
     {
      "w": "if",
-     "start": 0.3,
-     "end": 0.52
+     "start": 0.511,
+     "end": 0.751
     },
     {
      "w": "X",
-     "start": 0.52,
-     "end": 1.095
+     "start": 0.751,
+     "end": 1.071
     },
     {
      "w": "just",
-     "start": 1.19,
-     "end": 1.515
+     "start": 1.071,
+     "end": 1.331
     },
     {
      "w": "told",
-     "start": 1.605,
-     "end": 1.84
+     "start": 1.331,
+     "end": 1.731
     },
     {
      "w": "you?",
-     "start": 1.84,
-     "end": 2.2
+     "start": 1.731,
+     "end": 2.051
     }
    ]
   },
   {
    "id": "L5",
-   "start": 12.535,
-   "duration": 1.78,
+   "start": 11.438,
+   "duration": 1.953,
    "text": "Introducing Unfollow Alerts.",
    "words": [
     {
      "w": "Introducing",
-     "start": 0.0,
-     "end": 0.64
+     "start": 0,
+     "end": 0.621
     },
     {
      "w": "Unfollow",
-     "start": 0.64,
-     "end": 1.04
+     "start": 0.621,
+     "end": 1.301
     },
     {
      "w": "Alerts.",
-     "start": 1.04,
-     "end": 1.74
+     "start": 1.301,
+     "end": 1.781
     }
    ]
   },
   {
    "id": "L6",
-   "start": 15.465,
-   "duration": 2.31,
+   "start": 14.541,
+   "duration": 2.007,
    "text": "The second someone leaves, you'll know.",
    "words": [
     {
      "w": "The",
-     "start": 0.0,
-     "end": 0.12
+     "start": 0.128,
+     "end": 0.368
     },
     {
      "w": "second",
-     "start": 0.12,
-     "end": 0.46
+     "start": 0.368,
+     "end": 0.708
     },
     {
      "w": "someone",
-     "start": 0.46,
-     "end": 0.88
+     "start": 0.708,
+     "end": 1.008
     },
     {
      "w": "leaves,",
-     "start": 0.88,
-     "end": 1.56
+     "start": 1.008,
+     "end": 1.308
     },
     {
      "w": "you'll",
-     "start": 1.67,
-     "end": 1.84
+     "start": 1.308,
+     "end": 1.788
     },
     {
      "w": "know.",
-     "start": 1.84,
-     "end": 2.06
+     "start": 1.788,
+     "end": 2.008
     }
    ]
   },
   {
    "id": "L7",
-   "start": 18.525,
-   "duration": 5.715,
+   "start": 17.299,
+   "duration": 5.451,
    "text": "Who it was. How long they followed you. And the post they left right after.",
    "words": [
     {
      "w": "Who",
-     "start": 0.0,
-     "end": 0.22
+     "start": 0,
+     "end": 0.741
     },
     {
      "w": "it",
-     "start": 0.22,
-     "end": 0.42
+     "start": 0.741,
+     "end": 1.001
     },
     {
      "w": "was.",
-     "start": 0.42,
-     "end": 0.995
+     "start": 1.001,
+     "end": 1.261
     },
     {
      "w": "How",
-     "start": 1.395,
-     "end": 1.6
+     "start": 1.581,
+     "end": 1.741
     },
     {
      "w": "long",
-     "start": 1.6,
-     "end": 1.9
+     "start": 1.741,
+     "end": 1.981
     },
     {
      "w": "they",
-     "start": 1.9,
-     "end": 2.14
+     "start": 1.981,
+     "end": 2.181
     },
     {
      "w": "followed",
-     "start": 2.14,
-     "end": 2.52
+     "start": 2.181,
+     "end": 2.441
     },
     {
      "w": "you.",
-     "start": 2.52,
-     "end": 3.08
+     "start": 2.441,
+     "end": 2.721
     },
     {
      "w": "And",
-     "start": 3.425,
-     "end": 3.56
+     "start": 2.781,
+     "end": 3.101
     },
     {
      "w": "the",
-     "start": 3.56,
-     "end": 3.685
+     "start": 3.101,
+     "end": 3.261
     },
     {
      "w": "post",
-     "start": 3.755,
-     "end": 4.02
+     "start": 3.261,
+     "end": 3.601
     },
     {
      "w": "they",
-     "start": 4.02,
-     "end": 4.3
+     "start": 3.601,
+     "end": 3.821
     },
     {
      "w": "left",
-     "start": 4.3,
-     "end": 4.66
+     "start": 3.821,
+     "end": 4.161
     },
     {
      "w": "right",
-     "start": 4.66,
-     "end": 4.96
+     "start": 4.161,
+     "end": 4.621
     },
     {
      "w": "after.",
-     "start": 4.96,
-     "end": 5.42
+     "start": 4.621,
+     "end": 5.161
     }
    ]
   },
   {
    "id": "L8",
-   "start": 25.39,
-   "duration": 3.78,
+   "start": 23.9,
+   "duration": 3.41,
    "text": "Plus a weekly recap of who came, and who went.",
    "words": [
     {
      "w": "Plus",
-     "start": 0.0,
-     "end": 0.2
+     "start": 0.149,
+     "end": 0.629
     },
     {
      "w": "a",
-     "start": 0.2,
-     "end": 0.46
+     "start": 0.629,
+     "end": 0.989
     },
     {
      "w": "weekly",
-     "start": 0.46,
-     "end": 0.67
+     "start": 0.989,
+     "end": 1.269
     },
     {
      "w": "recap",
-     "start": 0.73,
-     "end": 1.34
+     "start": 1.269,
+     "end": 1.789
     },
     {
      "w": "of",
-     "start": 1.34,
-     "end": 1.68
+     "start": 1.789,
+     "end": 2.049
     },
     {
      "w": "who",
-     "start": 1.68,
-     "end": 1.86
+     "start": 2.049,
+     "end": 2.249
     },
     {
      "w": "came,",
-     "start": 1.86,
-     "end": 2.26
+     "start": 2.249,
+     "end": 2.529
     },
     {
      "w": "and",
-     "start": 2.26,
-     "end": 2.92
+     "start": 2.529,
+     "end": 2.709
     },
     {
      "w": "who",
-     "start": 2.92,
-     "end": 3.24
+     "start": 2.709,
+     "end": 2.909
     },
     {
      "w": "went.",
-     "start": 3.24,
-     "end": 3.5
+     "start": 2.909,
+     "end": 3.209
     }
    ]
   },
   {
    "id": "L9",
-   "start": 30.32,
-   "duration": 3.79,
+   "start": 28.46,
+   "duration": 3.732,
    "text": "Not to chase anyone. To learn what actually lands.",
    "words": [
     {
      "w": "Not",
-     "start": 0.0,
-     "end": 0.24
+     "start": 0.286,
+     "end": 0.506
     },
     {
      "w": "to",
-     "start": 0.24,
-     "end": 0.44
+     "start": 0.506,
+     "end": 0.666
     },
     {
      "w": "chase",
-     "start": 0.44,
-     "end": 0.7
+     "start": 0.666,
+     "end": 0.926
     },
     {
      "w": "anyone.",
-     "start": 0.7,
-     "end": 1.405
+     "start": 0.926,
+     "end": 1.286
     },
     {
      "w": "To",
-     "start": 1.8,
-     "end": 1.9
+     "start": 1.286,
+     "end": 1.706
     },
     {
      "w": "learn",
-     "start": 1.9,
-     "end": 2.26
+     "start": 1.706,
+     "end": 2.026
     },
     {
      "w": "what",
-     "start": 2.26,
-     "end": 2.52
+     "start": 2.026,
+     "end": 2.306
     },
     {
      "w": "actually",
-     "start": 2.52,
-     "end": 2.98
+     "start": 2.306,
+     "end": 2.866
     },
     {
      "w": "lands.",
-     "start": 2.98,
-     "end": 3.48
+     "start": 2.866,
+     "end": 3.366
     }
    ]
   },
   {
    "id": "L10",
-   "start": 35.36,
-   "duration": 2.85,
+   "start": 33.442,
+   "duration": 2.152,
    "text": "Unfollow Alerts. Would you turn it on?",
    "words": [
     {
      "w": "Unfollow",
-     "start": 0.0,
-     "end": 0.56
+     "start": 0,
+     "end": 0.422
     },
     {
      "w": "Alerts.",
-     "start": 0.56,
-     "end": 1.07
+     "start": 0.422,
+     "end": 0.782
     },
     {
      "w": "Would",
-     "start": 1.15,
-     "end": 1.74
+     "start": 1.162,
+     "end": 1.322
     },
     {
      "w": "you",
-     "start": 1.74,
-     "end": 1.94
+     "start": 1.322,
+     "end": 1.482
     },
     {
      "w": "turn",
-     "start": 1.94,
-     "end": 2.24
+     "start": 1.482,
+     "end": 1.662
     },
     {
      "w": "it",
-     "start": 2.24,
-     "end": 2.42
+     "start": 1.662,
+     "end": 1.762
     },
     {
      "w": "on?",
-     "start": 2.42,
-     "end": 2.62
+     "start": 1.762,
+     "end": 1.902
     }
    ]
   }

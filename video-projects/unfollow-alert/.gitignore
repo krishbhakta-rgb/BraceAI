@@ -4,3 +4,6 @@ renders/qa/
 assets/audio/mix_raw.wav
 __pycache__/
 renders/finals/
+assets/audio/myvoice/
+assets/audio/vo/
+assets/audio/mix.wav
