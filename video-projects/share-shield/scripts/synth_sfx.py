@@ -131,10 +131,10 @@ rR = (shaped_noise(D, lambda tt: 400 * (10 ** np.clip(tt / D, 0, 1)), lambda tt:
 ri = np.stack([rL, rR], 1)
 sf.write(f"{OUT}/riser.wav", norm(fade(ri, 0.01, 0.04), -2), SR, subtype="PCM_16")
 
-# ---- swell: warm pad swell ~2.4 s (F major 9, in key with music bed) ----
+# ---- swell: warm pad swell ~2.4 s (Ebmaj9, in key with music bed) ----
 D = 2.4
 t = T(D)
-notes = [53, 57, 60, 64, 67, 72]
+notes = [51, 55, 58, 62, 65, 70]  # Eb G Bb D F Eb
 cut = 500 + 2200 * np.sin(np.pi * np.clip(t / D, 0, 1) * 0.85) ** 2
 padL = np.zeros(len(t)); padR = np.zeros(len(t))
 for k, m in enumerate(notes):
@@ -153,7 +153,7 @@ env = np.sin(np.pi / 2 * np.clip(t / 1.4, 0, 1)) ** 2 * np.clip((D - t) / 0.9, 0
 padL *= env; padR *= env
 wl = reverb(padL, 2.0, 31, 5000)[: len(t)]; wr = reverb(padR, 2.0, 32, 5000)[: len(t)]
 sw = np.stack([padL + wl * 0.35, padR + wr * 0.35], 1)
-sf.write(f"{OUT}/swell.wav", norm(fade(sw, 0.01, 0.1), -2), SR, subtype="PCM_16")
+sf.write(f"{OUT}/swell.wav", norm(fade(sw, 0.01, 0.1), -1), SR, subtype="PCM_16")
 
 # ---- chime: soft two-tone notification bell (1320 -> 1760 Hz), light reverb, stereo ----
 def bell(f0, dur, decay):
