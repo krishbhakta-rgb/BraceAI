@@ -28,6 +28,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .3  0 0 0 0 .3  0 0 0 1.1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
 #vig{position:absolute;inset:0;pointer-events:none;opacity:.6;z-index:299999;background:radial-gradient(75% 65% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%);}
 #flash{position:absolute;inset:0;background:var(--bgDeep);opacity:0;pointer-events:none;z-index:300002}
+#fan{position:absolute;top:80px;right:80px;z-index:300001;font:600 28px var(--ui);color:#A3A3AB;background:rgba(22,23,27,.85);border:1.5px solid #3A3D45;border-radius:999px;padding:8px 18px}
 #caption{position:absolute;left:0;right:0;bottom:60px;z-index:300001;display:flex;justify-content:center;pointer-events:none;opacity:0}
 #caption .pill{font-family:var(--ui);font-weight:700;font-size:44px;letter-spacing:-0.01em;color:#F5F5F0;background:rgba(22,23,27,.94);
   border:1.5px solid #3A3D45;padding:14px 34px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);white-space:nowrap}
@@ -91,6 +92,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
   <!-- ===== S3 WHAT IF / INTRO ===== -->
   <div class="scene" id="s3"><div class="layer" id="s3cam">
     <div class="abs disp center" id="whatif" style="top:420px;font-size:120px;color:var(--fg)"></div>
+    <div class="abs mono center g" id="intro" style="top:290px;font-size:44px;letter-spacing:.42em;opacity:0">INTRODUCING</div>
     <div class="abs center" id="title" style="top:380px;opacity:0">
       <svg width="150" height="150" viewBox="0 0 100 100" style="vertical-align:middle;margin-right:28px;margin-top:-28px"><path d="M50 12 C 32 12 24 26 24 42 L 24 60 L 16 72 L 84 72 L 76 60 L 76 42 C 76 26 68 12 50 12 Z" fill="#FFD60A"/><path d="M40 80 C 42 88 58 88 60 80 Z" fill="#FFD60A"/><circle cx="74" cy="24" r="13" fill="#141416"/><rect x="66" y="21.5" width="16" height="5" rx="2.5" fill="#FFD60A"/></svg><span class="disp" style="font-size:170px;color:var(--fg)">Unfollow <span class="y">Alerts</span></span>
     </div>
@@ -105,12 +107,12 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
       <div class="disp" id="hl2" style="font-size:90px;color:var(--fg);margin-top:8px"></div>
       <div class="serif y" id="hl3" style="font-size:150px;margin-top:26px"></div>
     </div>
-    <div class="abs" id="detWrap" style="left:1460px;top:540px;width:0;height:0">
-      <div class="xcard" id="det" style="width:780px;left:-390px;top:-400px;padding:40px 44px 40px;opacity:0">
+    <div class="abs" id="detWrap" style="left:1490px;top:540px;width:0;height:0">
+      <div class="xcard" id="det" style="width:700px;left:-350px;top:-400px;padding:40px 44px 40px;opacity:0">
         <div class="xrow" id="dh" style="gap:26px">
           <div class="av" style="width:104px;height:104px;font-size:40px;background:#8E5A7A">ML</div>
           <div style="line-height:1.2"><div style="font-size:42px;font-weight:800">Maya Lin</div><div style="font-size:32px;color:var(--xg)">@maya.demo</div></div>
-          <div id="dpill" style="margin-left:auto;font-size:28px;font-weight:700;color:var(--xyel);background:rgba(255,212,0,.12);border:1.5px solid rgba(255,212,0,.35);padding:10px 22px;border-radius:999px">Unfollowed · 2m</div>
+          <div id="dpill" style="margin-left:auto;white-space:nowrap;font-size:26px;font-weight:700;color:var(--xyel);background:rgba(255,212,0,.12);border:1.5px solid rgba(255,212,0,.35);padding:9px 18px;border-radius:999px">Unfollowed · 2m</div>
         </div>
         <div style="height:1.5px;background:var(--xb);margin:30px 0 6px"></div>
         <div id="r1" style="padding:18px 0 14px"><div style="font-size:30px;color:var(--xg)">Followed you for</div><div style="font-size:60px;font-weight:800;letter-spacing:-0.02em;margin-top:4px">214 days</div></div>
@@ -119,7 +121,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
             <div class="xrow" style="gap:16px"><div class="av" style="width:60px;height:60px;font-size:24px;background:linear-gradient(135deg,#C9A227,#6B5A1E)">AR</div>
               <div style="font-size:28px"><b>Alex Rivera</b> <span style="color:var(--xg)">@alex.demo · 3m</span></div></div>
             <div style="font-size:38px;margin:14px 0 0 76px;font-weight:500">Hot take: tabs &gt; spaces.</div>
-            <div class="xrow" id="r2act" style="margin:18px 0 0 76px;gap:70px;color:var(--xg);font-size:26px"></div>
+            <div class="xrow" id="r2act" style="margin:18px 0 0 76px;gap:40px;color:var(--xg);font-size:26px"></div>
           </div></div>
       </div>
     </div>
@@ -150,6 +152,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
     <div class="abs center g" id="legal" style="top:960px;font:500 30px var(--ui);opacity:0">Fan concept · not an official <svg viewBox="0 0 24 24" width="26" height="26" style="vertical-align:-4px;fill:#A3A3AB"><path class="xlogo"/></svg> feature</div>
   </div></div>
 
+  <div id="fan">Fan concept · not affiliated with X</div>
   <div id="caption"><div class="pill" id="capPill"></div></div>
   <div id="vig"></div><div id="grain"></div><div id="flash"></div>
 </div>
@@ -169,7 +172,7 @@ window.setTiming=j=>{ T=j; FL=null; };
 const L=id=>T.lines.find(x=>x.id===id);
 const LS=id=>L(id).start, LE=id=>L(id).start+L(id).duration;
 const WT=(id,i,edge='start')=>{const l=L(id); const w=l.words[Math.min(i,l.words.length-1)]; return l.start+w[edge];};
-function cues(){ TOT=T.total; FL=[null,...['L3','L4','L6','L8','L9','L10'].map(k=>LS(k)-.95)]; }
+function cues(){ TOT=T.total; FL=[null,...['L3','L4','L6','L8','L9','L10'].map(k=>LS(k)-.80)]; }
 
 /* ================= helpers ================= */
 const XLOGO='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z';
@@ -266,7 +269,7 @@ function build(){
   const navi=(n,label,on)=>`<a style="${on?'font-weight:800':''}"><span style="position:relative;display:inline-flex">${on?icFill(n,26,'#E7E9EA'):ic(n,26)}${on?'<span style="position:absolute;top:-2px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--xblue)"></span>':''}</span>${label}</a>`;
   const left3=[['Maya Lin','maya.demo','#8E5A7A','214 days · left after “Hot take: tabs &gt; spaces.”'],['Sam Reyes','sam.demo','#4F6F7A','38 days · left after your thread on side projects'],['Jo Park','jo.demo','#6A5D45','2 years · no recent interaction']];
   $('web').innerHTML=`<div style="display:flex;height:660px">
-   <div class="nav" style="width:255px;padding:4px 14px 0 34px;border-right:1px solid var(--xb)">
+   <div class="nav" id="wnav" style="width:255px;padding:4px 14px 0 34px;border-right:1px solid var(--xb)">
      <div style="height:56px;display:flex;align-items:center;padding-left:12px">${xlogo(30)}</div>
      ${navi('home','Home')}${navi('search','Explore')}${navi('bell','Notifications',1)}${navi('mail','Messages')}${navi('grok','Grok')}${navi('bookmark','Bookmarks')}${navi('person','Profile')}
      <div style="margin-top:16px;height:52px;width:200px;border-radius:999px;background:#EFF3F4;color:#0F1419;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center">Post</div></div>
@@ -282,7 +285,7 @@ function build(){
          <div style="flex:1"><div id="wm" style="font-size:44px;font-weight:800;color:var(--xyel);letter-spacing:-.02em">−0</div><div style="color:var(--xg)">unfollowed</div></div></div>
        ${left3.map(([n,h,c,s],i)=>`<div class="wl" style="display:flex;gap:12px;align-items:center;margin-top:${i?10:16}px;opacity:0">${av(40,ini(n),c)}<div style="min-width:0"><div><b>${n}</b> <span style="color:var(--xg)">@${h}</span></div><div style="color:var(--xg);font-size:14px;white-space:nowrap">${s}</div></div></div>`).join('')}
      </div></div>
-   <div style="width:330px;padding:10px 0 0 26px">
+   <div id="wrail" style="width:330px;padding:10px 0 0 26px">
      <div style="height:44px;border-radius:999px;background:#202327;display:flex;align-items:center;gap:10px;padding:0 16px;color:var(--xg)">${ic('search',18)} Search</div>
      <div style="margin-top:16px;border:1px solid var(--xb);border-radius:16px;padding:14px 16px">
        <div style="font-size:19px;font-weight:800">Unfollow Alerts</div>
@@ -327,6 +330,7 @@ function s2(t){
 function s3(t){
   revealAt($('whatif'),t,wtimes('L4',[0,1,2,3,4,5]));
   const out=E.inOut(P(t,LS('L5')-.25,LS('L5')+.1)); $('whatif').style.opacity=(1-out).toFixed(3); $('whatif').style.transform=`translateY(${(-40*out).toFixed(1)}px)`;
+  const ia=E.outCubic(P(t,WT('L5',0)-.05,WT('L5',0)+.35)); fadeEl($('intro'),ia,{y:(1-ia)*14});
   const b=E.outCubic(P(t,WT('L5',1)-.15,WT('L5',1)+.45)); fadeEl($('title'),b,{z:lerp(-300,0,b)}); $('title').style.filter=`blur(${((1-b)*8).toFixed(2)}px)`;
   const c=E.outCubic(P(t,LE('L5')-.1,LE('L5')+.35)); fadeEl($('tag'),c,{y:(1-c)*12});
 }
@@ -357,11 +361,13 @@ function s4(t){
   det.style.clipPath=`inset(0 0 ${((1-q)*(1-visFrac)*100).toFixed(2)}% 0 round 32px)`;
   const mo=(ri*(Lp>0?1-clamp(Lp/.12):1)).toFixed(3);
   for(const ch of $('mrow').children) ch.style.opacity=mo;
+  const dim=lerp(1,.25,clamp(Lp)); $('srow').style.opacity=$('jrow').style.opacity=(ri*dim).toFixed(3);
   // VO sync: "Who it was" (pill glow), "How long..." (r1), "And the post..." (r2)
   const pu=Math.exp(-Math.pow((t-WT('L7',0)-.15)/.22,2)); $('dpill').style.boxShadow=`0 0 ${(40*pu).toFixed(1)}px rgba(255,212,0,${(.55*pu).toFixed(3)})`;
   [['r1',WT('L7',3)],['r2',WT('L7',8)]].forEach(([id,c])=>{ const p=E.outCubic(P(t,c-.1,c+.3)); fadeEl($(id),t<c-.1?0:p,{y:(1-p)*22}); });
 }
 function s5(t){
+  const fq=E.inOut(P(t,LS('L8')-.2,LS('L8')+1.1)); ['wnav','wrail'].forEach(id=>{const el=$(id); el.style.opacity=lerp(1,.12,fq).toFixed(3); el.style.filter=`blur(${(6*fq).toFixed(2)}px)`;});
   const c=E.outCubic(P(t,LS('L8')+.1,LS('L8')+1.0));
   $('wp').textContent='+'+Math.round(42*c); $('wm').textContent='−'+Math.round(3*c);
   document.querySelectorAll('#web .wl').forEach((el,i)=>{ const s0=WT('L8',7)+i*.18; const p=E.outCubic(P(t,s0,s0+.35)); fadeEl(el,p,{x:(1-p)*-18}); });
@@ -396,11 +402,11 @@ function hold(i,t){
   const n=ROOTS.length, A=ANCH[i], arrive=i?T1(i):0, leave=i<n-1?T0(i+1):TOT;
   const p=E.outCubic(P(t,arrive,leave));
   let ex=0,ey=0,ez=0;
-  if(i===0){ const z=E.inOut(P(t,.95,2.25));
+  if(i===0){ const z=E.inOut(P(t,.62,1.30));
     ex=lerp(G.stats.x-960,0,z); ey=lerp(G.stats.y-486,0,z); ez=lerp(ZOOM_D-PERSP-BACK[0],0,z); }
   if(i===1){ ex=lerp(-40,40,p); }
-  if(i===3){ const q=E.inOut(P(t,LS('L7')-.6,LS('L7')+.4)); ex=110*q; ez=-80*q; }
-  if(i===4){ const q=E.inOut(P(t,LS('L8')-.2,LS('L8')+1.1)), rc=G.recap, zd=PERSP/1.7;
+  if(i===3){ const q=E.inOut(P(t,LS('L7')-.6,LS('L7')+.4)); ex=0; ez=-40*q; }
+  if(i===4){ const q=E.inOut(P(t,LS('L8')-.2,LS('L8')+1.1)), rc=G.recap, zd=PERSP/1.5;
     ex=lerp(0,rc.left+rc.width/2-960,q); ey=lerp(0,rc.top+rc.height/2-486+40,q); ez=lerp(0,zd-PERSP-BACK[4]*(1-p),q); }
   return {x:A.x+ex,y:A.y+ey,z:A.z+BACK[i]*(1-p)+ez,yaw:0};
 }
@@ -430,7 +436,7 @@ function applyCamera(t){
   ROOTS.forEach((id,k)=>{
     const root=$(id), layer=$(id+'cam'), A=ANCH[k];
     let o = k===0? 1 : (t<T0(k)? 0 : E.outCubic(P(t,T0(k),T0(k)+.55)));
-    if(k<n-1){ const s0=T0(k+1), s1=T1(k+1); if(t>=s1) o=0; else if(t>s0) o*= 1-E.outCubic(P(t,s0,s0+.45)); }
+    if(k<n-1){ const s0=T0(k+1), s1=T1(k+1); if(t>=s1) o=0; else if(t>s0) o*= 1-E.outCubic(P(t,s0+.2,s0+.65)); }
     const d=eyeZ-A.z; o*= clamp((d-CULL[k])/300);
     root.style.visibility = o>.002? 'visible':'hidden';
     root.style.opacity = o.toFixed(4);
@@ -453,6 +459,7 @@ window.renderFrame=(t)=>{
   if(!G) measure();
   s1(t); s2(t); s3(t); s4(t); s5(t); s6(t); s7(t);
   applyCamera(t); captions(t);
+  $('fan').style.opacity=(1-P(t,LE('L10')+.4,LE('L10')+.9)).toFixed(3);
   $('flash').style.opacity=P(t,TOT-.5,TOT).toFixed(3);
 };
 window.getTotal=()=>{ if(!FL) cues(); return TOT; };

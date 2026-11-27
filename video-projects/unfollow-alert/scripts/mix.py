@@ -16,7 +16,7 @@ LINES = {
  'L9': 'Not to chase anyone. To learn what actually lands.', 'L10': 'Unfollow Alerts. Would you turn it on?'}
 ORDER = list(LINES)
 # silence BEFORE each line (s). Scene changes need >= 1.0 s for the 0.8 s camera flight.
-GAP = {'L1': 0.45, 'L2': 0.30, 'L3': 1.05, 'L4': 1.05, 'L5': 0.40, 'L6': 1.15, 'L7': 0.75,
+GAP = {'L1': 0.85, 'L2': 0.20, 'L3': 1.05, 'L4': 1.05, 'L5': 0.40, 'L6': 1.15, 'L7': 0.75,
        'L8': 1.15, 'L9': 1.15, 'L10': 1.25}
 TAIL = 2.8
 
@@ -53,7 +53,7 @@ TOT = round(t + TAIL, 3)
 json.dump({'total': TOT, 'lines': lines}, open(A('timing_final.json'), 'w'), indent=1)
 LS = {L['id']: L['start'] for L in lines}
 def W(k, i): L = next(x for x in lines if x['id'] == k); return L['start'] + L['words'][min(i, len(L['words']) - 1)]['start']
-FL = [LS[k] - 0.95 for k in ('L3', 'L4', 'L6', 'L8', 'L9', 'L10')]
+FL = [LS[k] - 0.80 for k in ('L3', 'L4', 'L6', 'L8', 'L9', 'L10')]
 
 N = int(TOT * SR); tt = np.arange(N) / SR
 out = np.zeros((N, 2))

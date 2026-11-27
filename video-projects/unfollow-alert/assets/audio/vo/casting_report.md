@@ -126,23 +126,39 @@ A few plosive peaks would have exceeded 0 dBFS at that gain. They are caught by 
 | line | chosen take (of 3) | UTMOS | WER | wpm | max pause s | punctuation pauses s (S=sentence, C=comma) | F0 std st | LUFS | peak dBFS | samples soft-clamped | duration s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | L1 | k1 | 4.396 | 0 | 156 | 0.00 | - | 4.53 | -18.0 | -1.7 | 4 | 1.65 |
-| L2 | k3 | 3.216 | 0 | 109 | 0.00 | - | 2.96 | -18.0 | -6.6 | 0 | 0.66 |
-| L3 | k3 | 4.501 | 0 | 156 | 0.43 | S 0.43, C 0.00 | 3.44 | -18.0 | -1.0 | 48 | 3.96 |
-| L4 | k2 | 4.469 | 0 | 204 | 0.07 | - | 3.21 | -18.0 | -1.5 | 8 | 1.87 |
+| L2 | k3 | 2.399 | 0 | 129 | 0.00 | - | 1.87 | -18.0 | -6.5 | 0 | 0.58 |
+| L3 | k3 | 4.478 | 0 | 142 | 0.39 | S 0.39, C 0.32 | 2.94 | -18.0 | -1.1 | 35 | 4.34 |
+| L4 | k1 | 4.508 | 0 | 155 | 0.10 | - | 4.48 | -18.0 | -1.8 | 3 | 2.43 |
 | L5 | k1 | 4.388 | 0 | 107 | 0.07 | - | 2.52 | -18.0 | -2.7 | 0 | 1.78 |
 | L6 | k2 | 4.454 | 0 | 163 | 0.11 | C 0.11 | 3.62 | -18.0 | -1.1 | 19 | 2.31 |
 | L7 | k1 | 4.522 | 0 | 161 | 0.40 | S 0.40, S 0.34 | 4.01 | -18.0 | -1.0 | 63 | 5.71 |
-| L8 | k2 | 4.497 | 0 | 191 | 0.21 | C 0.21 | 2.84 | -18.0 | -1.0 | 81 | 3.26 |
+| L8 | k3 | 4.481 | 0 | 164 | 0.28 | C 0.28 | 3.60 | -18.1 | -1.0 | 175 | 3.78 |
 | L9 | k3 | 4.506 | 0 | 146 | 0.40 | S 0.40 | 3.27 | -18.0 | -1.3 | 15 | 3.79 |
 | L10 | k2 | 4.425 | 0 | 153 | 0.33 | S 0.33 | 3.36 | -18.0 | -2.3 | 3 | 2.85 |
 
-Total VO speech: 27.8 s. Mean final UTMOS is 4.34, or 4.46 excluding L2.
+Total VO speech: 29.2 s. Mean final UTMOS is 4.47, excluding L2 (see below).
+
+### Revision 2: fixes requested after the first delivery
+
+All fixes use the same voice, Supertonic F3, and the same post-processing.
+
+- **L4:** regenerated 3 takes at speed 0.78 and 3 at 0.72. The 0.78 takes still measured 180–188 wpm after trimming, so I kept **0.72, take k1**: **155 wpm**, UTMOS 4.508, WER 0.
+- **L8:** regenerated 3 takes each at speeds 0.78, 0.75 and 0.72. The 0.78 takes measured 179–188 wpm, so I kept **0.72, take k3**: **164 wpm**, a 0.275 s pause at "who came, and who went", UTMOS 4.481.
+- **L3:** tried two approaches, 3 takes each.
+  - **Split** synthesis of "X won't tell you." / "So you scroll," / "and you guess.", joined with 0.30 s and 0.22 s of inserted silence. The segments' own decay adds about 0.1–0.2 s, so the measured pauses came out at 0.39–0.48 s, over target.
+  - **Ellipsis**: "...So you scroll... and you guess." Same spoken words.
+
+  Kept **ellipsis, take k3**: **comma pause 0.315 s**, sentence pause 0.39 s, 142 wpm, UTMOS 4.478, WER 0. It is a single continuous synthesis, so it has no splice seams.
+- **L2 "Who?":** the original 4 takes, plus 4 each of the punctuation variants "Who??", "Who?!", "who?" and "Who...?" and 4 at speed 0.75 (24 in total), were analysed for pitch contour. For contour analysis, pyin frames are kept only where energy is above -30 dB and F0 is above 100 Hz.
+  - Every "Who?" variant *falls*, about -8 to -15 st from onset to end. Only "Who??" produces a rising question contour.
+  - Kept **"Who??" take k3**: F0 rises steadily from **214 Hz to 293 Hz (+5.5 st)**. The onset is intact: 40 ms lead, a 70 ms attack, and Whisper hears "Who?".
+  - Take k2 rose to 343 Hz and sounded squeaky (UTMOS 2.1). Take k1 is a dip-then-rise scoop with lower UTMOS.
+  - Caveat: UTMOS on this 0.3 s clip is **2.40**, against 3.2 for the falling version. UTMOS penalises the rising pitch on a single word and is not meaningful here, so judge it by ear. The previous falling take can be restored from `final_raw/st3_F3_sp0.85_st24_L2_k3.wav`.
 
 ### Known flaws / notes
 
-- **L2 "Who?"** scores UTMOS 3.2. UTMOS is unreliable on a 0.3 s one-word clip, and all engines scored 3.4–3.7 on it. Check it by ear.
-- **L3** has no pause at "scroll, and you guess" in any take (natural reading). The sentence break after "tell you." is 0.43 s.
-- **L4 (204 wpm)** and **L8 (191 wpm)** are slightly brisk short lines. L8 does pause 0.22 s at "who came, and who went". To slow them, regenerate both at speed 0.78.
+- **L2:** see the caveat above.
+- **Peak clamp:** on L8 the soft clamp touched 175 samples (0.1 %). This is inaudible, and integrated loudness is -18.06 LUFS.
 - `F3` is a female voice; `M4` is the male alternative.
 
 Pipeline (scratchpad `tts/`): `gen_st_lines.py` → `takesel.py` → `finalize.py` → `report.py`. Venvs: `stenv` (Supertonic) and `senv` (metrics and post-processing).
