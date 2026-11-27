@@ -276,7 +276,7 @@ function build(){
    <div style="width:600px;border-right:1px solid var(--xb)">
      <div style="height:53px;display:flex;align-items:center;padding:0 16px;font-size:20px;font-weight:800">Notifications</div>
      <div class="tabs"><div class="t">All</div><div class="t">Verified</div><div class="t">Mentions</div><div class="t on">Unfollows<div class="u" style="width:78px"></div></div></div>
-     <div id="recap" style="margin:14px 16px;border:1px solid var(--xb);border-radius:16px;padding:16px 18px">
+     <div id="recap" style="overflow:hidden;margin:14px 16px;border:1px solid var(--xb);border-radius:16px;padding:16px 18px">
        <div style="display:flex;align-items:center;gap:8px;color:var(--xg);font-size:14px">${ic('cal',16)} Weekly recap · Nov 21 – 27</div>
        <div style="font-size:21px;font-weight:800;margin-top:6px">Your week on X</div>
        <div style="display:flex;margin-top:12px">
@@ -306,7 +306,7 @@ function measure(){
   const r=el=>el.getBoundingClientRect();
   const st=r($('stats')), m=r($('mrow')), d=r($('det'));
   const fc0=r($('fcount')); G={ stats:{x:(fc0.left+st.right+70)/2, y:st.top+st.height/2}, recap:r($('recap')), fc:r($('fcount')), mrow:m, det:d,
-      ulA:r($('tAll')), ulU:r($('tUnf')), tabsL:r($('ntabs')).left };
+      ulA:r($('tAll')), recapH0:$('wm').parentElement.getBoundingClientRect().bottom-r($('recap')).top+18, ulU:r($('tUnf')), tabsL:r($('ntabs')).left };
   $('minus1').style.left=(st.right+14)+'px'; $('minus1').style.top=(st.top-10)+'px';
 }
 
@@ -359,6 +359,9 @@ function s4(t){
   const det=$('det'); det.style.opacity=(t<t0?0:clamp(Lp*10)).toFixed(3);
   det.style.transform=`translate3d(${lerp(dx0,0,q).toFixed(1)}px,${lerp(dy0,0,q).toFixed(1)}px,${z.toFixed(1)}px) rotateY(${(-7*Math.sin(Math.PI*q)).toFixed(2)}deg) scale(${s.toFixed(4)})`;
   det.style.clipPath=`inset(0 0 ${((1-q)*(1-visFrac)*100).toFixed(2)}% 0 round 32px)`;
+  if(Lp>=1){ const H=det.offsetHeight, y1=$('r1').offsetTop, y2=$('r2').offsetTop;
+    const p1=E.outCubic(P(t,WT('L7',3)-.1,WT('L7',3)+.3)), p2=E.outCubic(P(t,WT('L7',8)-.1,WT('L7',8)+.35));
+    const vis=lerp(lerp(y1+4,y2,p1),H,p2); det.style.clipPath=`inset(0 0 ${(100*(1-vis/H)).toFixed(2)}% 0 round 32px)`; }
   const mo=(ri*(Lp>0?1-clamp(Lp/.12):1)).toFixed(3);
   for(const ch of $('mrow').children) ch.style.opacity=mo;
   const dim=lerp(1,.25,clamp(Lp)); $('srow').style.opacity=$('jrow').style.opacity=(ri*dim).toFixed(3);
@@ -367,6 +370,7 @@ function s4(t){
   [['r1',WT('L7',3)],['r2',WT('L7',8)]].forEach(([id,c])=>{ const p=E.outCubic(P(t,c-.1,c+.3)); fadeEl($(id),t<c-.1?0:p,{y:(1-p)*22}); });
 }
 function s5(t){
+  const rh=E.inOut(P(t,WT('L8',7)-.3,WT('L8',7)+.3)); $('recap').style.maxHeight=(lerp(G.recapH0,G.recap.height,rh)/1.35).toFixed(1)+'px';
   const fq=E.inOut(P(t,LS('L8')-.2,LS('L8')+1.1)); ['wnav','wrail'].forEach(id=>{const el=$(id); el.style.opacity=lerp(1,.12,fq).toFixed(3); el.style.filter=`blur(${(6*fq).toFixed(2)}px)`;});
   const c=E.outCubic(P(t,LS('L8')+.1,LS('L8')+1.0));
   $('wp').textContent='+'+Math.round(42*c); $('wm').textContent='−'+Math.round(3*c);
@@ -407,7 +411,7 @@ function hold(i,t){
   if(i===1){ ex=lerp(-40,40,p); }
   if(i===3){ const q=E.inOut(P(t,LS('L7')-.6,LS('L7')+.4)); ex=0; ez=-40*q; }
   if(i===4){ const q=E.inOut(P(t,LS('L8')-.2,LS('L8')+1.1)), rc=G.recap, zd=PERSP/1.5;
-    ex=lerp(0,rc.left+rc.width/2-960,q); ey=lerp(0,rc.top+rc.height/2-486+40,q); ez=lerp(0,zd-PERSP-BACK[4]*(1-p),q); }
+    ex=lerp(0,rc.left+rc.width/2-960,q); ey=lerp(0,rc.top+rc.height/2-486+10,q); ez=lerp(0,zd-PERSP-BACK[4]*(1-p),q); }
   return {x:A.x+ex,y:A.y+ey,z:A.z+BACK[i]*(1-p)+ez,yaw:0};
 }
 function camAt(t){
@@ -436,8 +440,10 @@ function applyCamera(t){
   ROOTS.forEach((id,k)=>{
     const root=$(id), layer=$(id+'cam'), A=ANCH[k];
     let o = k===0? 1 : (t<T0(k)? 0 : E.outCubic(P(t,T0(k),T0(k)+.55)));
-    if(k<n-1){ const s0=T0(k+1), s1=T1(k+1); if(t>=s1) o=0; else if(t>s0) o*= 1-E.outCubic(P(t,s0+.2,s0+.65)); }
-    const d=eyeZ-A.z; o*= clamp((d-CULL[k])/300);
+    const d=eyeZ-A.z;
+    if(k<n-1){ const s0=T0(k+1), s1=T1(k+1); if(t>=s1) o=0; else if(t>s0){ o*= 1-E.outCubic(P(t,s0+.2,s0+.65));
+      const d0=hold(k,s0).z+PERSP-A.z; o*=clamp((d-.8*d0)/(.12*d0)); } }   // fade by distance before it balloons past ~1.3x
+    o*= clamp((d-CULL[k])/300);
     root.style.visibility = o>.002? 'visible':'hidden';
     root.style.opacity = o.toFixed(4);
     const blur = (k>0 && t<T1(k))? 4*(1-P(t,T1(k)-.3,T1(k))) : 0;
@@ -459,7 +465,10 @@ window.renderFrame=(t)=>{
   if(!G) measure();
   s1(t); s2(t); s3(t); s4(t); s5(t); s6(t); s7(t);
   applyCamera(t); captions(t);
-  $('fan').style.opacity=(1-P(t,LE('L10')+.4,LE('L10')+.9)).toFixed(3);
+  // fan-concept chip: top-right, except during the x.com scene where it sits top-left (over the blurred nav)
+  const inS5=t>=FL[4]+.4 && t<FL[5]+.4, dip=Math.min(1,Math.abs(t-(FL[4]+.4))/.25,Math.abs(t-(FL[5]+.4))/.25);
+  const fan=$('fan'); fan.style.right=inS5?'auto':'80px'; fan.style.left=inS5?'80px':'auto';
+  fan.style.opacity=((1-P(t,LE('L10')+.4,LE('L10')+.9))*dip).toFixed(3);
   $('flash').style.opacity=P(t,TOT-.5,TOT).toFixed(3);
 };
 window.getTotal=()=>{ if(!FL) cues(); return TOT; };
