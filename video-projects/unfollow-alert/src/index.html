@@ -18,7 +18,8 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
 .scene{position:absolute;inset:0;perspective:1900px;perspective-origin:50% 45%;opacity:0;pointer-events:none}
 .layer{position:absolute;inset:0;transform-style:preserve-3d}
 .abs{position:absolute;transform-style:preserve-3d}
-.disp{font-family:var(--disp);font-weight:800;letter-spacing:-0.05em;line-height:.9}
+.disp{font-family:var(--disp);font-weight:800;letter-spacing:-0.05em;line-height:.9;word-spacing:.12em}
+.disp .w{margin-right:.04em}
 .serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-0.01em;line-height:1}
 .mono{font-family:var(--mono)}
 .ui{font-family:var(--ui)}
@@ -32,14 +33,14 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 50px 100px -30px rgba(0,0,0,.75)}
 .avatar{border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#F5F5F0;font-family:var(--ui);font-weight:700;letter-spacing:-0.02em}
 .row{display:flex;align-items:center}
-.lbl{font-family:var(--mono);font-size:28px;letter-spacing:.16em;color:var(--fg2);text-transform:uppercase}
+.lbl{font-family:var(--mono);font-size:40px;letter-spacing:.12em;color:var(--fg2);text-transform:uppercase}
 #grain{position:absolute;inset:-100px;pointer-events:none;opacity:.06;mix-blend-mode:overlay;z-index:300000;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .3  0 0 0 0 .3  0 0 0 1.1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
 #vig{position:absolute;inset:0;pointer-events:none;opacity:.6;z-index:299999;
   background:radial-gradient(75% 65% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%);}
 #flash{position:absolute;inset:0;background:var(--bgDeep);opacity:0;pointer-events:none;z-index:300002}
 /* phone */
-#phone{left:250px;top:70px;width:640px;height:940px;border-radius:70px;background:#0B0B0D;border:2px solid #3A3D45;
+#phone{left:264px;top:70px;width:640px;height:940px;border-radius:70px;background:#0B0B0D;border:2px solid #3A3D45;
   box-shadow:inset 0 0 0 10px #17181C, 0 60px 120px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.04)}
 #phone .scr{position:absolute;left:22px;top:22px;right:22px;bottom:22px;border-radius:52px;overflow:hidden;background:#000}
 .nrow{position:absolute;left:0;right:0;height:170px;padding:0 34px;border-bottom:1.5px solid #24252B;display:flex;align-items:center;gap:22px}
@@ -53,7 +54,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
   <!-- ===== S1 HOOK ===== -->
   <div class="scene" id="s1"><div class="layer" id="s1cam">
     <div class="abs disp ext center" id="count" style="top:150px;font-size:360px">1,28<span id="dig" style="position:relative;display:inline-block"><span style="visibility:hidden">4</span><span class="abs" id="d4" style="left:0;top:0">4</span><span class="abs" id="d3" style="left:0;top:0;opacity:0">3</span></span></div>
-    <div class="abs lbl center" id="folLbl" style="top:492px;font-size:34px;letter-spacing:.42em">FOLLOWERS</div>
+    <div class="abs lbl center" id="folLbl" style="top:492px;font-size:40px;letter-spacing:.42em">FOLLOWERS</div>
     <div class="abs mono y" id="minus1" style="left:1335px;top:150px;font-size:110px;font-weight:700;opacity:0">−1</div>
     <div class="abs disp center" id="line1" style="top:575px;font-size:96px;color:var(--fg)"></div>
     <div class="abs serif y center" id="who" style="top:700px;font-size:250px;opacity:0">Who?</div>
@@ -68,11 +69,11 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
 
   <!-- ===== S3 INTRO ===== -->
   <div class="scene" id="s3"><div class="layer" id="s3cam">
-    <div class="abs mono center g" id="intro" style="top:350px;font-size:34px;letter-spacing:.42em;opacity:0">INTRODUCING</div>
+    <div class="abs mono center g" id="intro" style="top:350px;font-size:44px;letter-spacing:.42em;opacity:0">INTRODUCING</div>
     <div class="abs center" id="title" style="top:430px;opacity:0">
       <svg class="bell" width="150" height="150" viewBox="0 0 100 100" style="margin-right:28px;margin-top:-28px"><path d="M50 12 C 32 12 24 26 24 42 L 24 60 L 16 72 L 84 72 L 76 60 L 76 42 C 76 26 68 12 50 12 Z" fill="#FFD60A"/><path d="M40 80 C 42 88 58 88 60 80 Z" fill="#FFD60A"/><circle cx="74" cy="24" r="13" fill="#141416"/><rect x="66" y="21.5" width="16" height="5" rx="2.5" fill="#FFD60A"/></svg><span class="disp" style="font-size:170px;color:var(--fg)">Unfollow <span class="y">Alerts</span></span>
     </div>
-    <div class="abs mono center g" id="tag" style="top:660px;font-size:32px;letter-spacing:.3em;opacity:0">A CONCEPT FOR X</div>
+    <div class="abs mono center g" id="tag" style="top:660px;font-size:40px;letter-spacing:.3em;opacity:0">A CONCEPT FOR X</div>
   </div></div>
 
   <!-- ===== S4 PHONE + DETAIL ===== -->
@@ -81,29 +82,29 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
       <div class="abs ui" style="left:44px;top:26px;font-size:28px;font-weight:600;color:#F5F5F0">9:41</div>
       <div class="abs" style="right:44px;top:34px;width:64px;height:22px;border-radius:7px;border:2.5px solid #F5F5F0;opacity:.85"><div style="position:absolute;left:3px;top:3px;bottom:3px;width:40px;border-radius:3px;background:#F5F5F0"></div></div>
       <div class="abs ui" style="left:34px;top:96px;font-size:46px;font-weight:800;color:#F5F5F0;letter-spacing:-0.02em">Notifications</div>
-      <div class="abs ui" id="tabs" style="left:34px;top:184px;font-size:34px;font-weight:600;white-space:nowrap">
+      <div class="abs ui" id="tabs" style="left:34px;top:184px;font-size:40px;font-weight:600;white-space:nowrap">
         <span id="tAll" style="color:#F5F5F0">All</span><span style="display:inline-block;width:44px"></span><span id="tMen" class="g">Mentions</span><span style="display:inline-block;width:44px"></span><span id="tUnf" class="g">Unfollows</span>
         <div class="abs" id="uline" style="top:56px;height:6px;border-radius:3px;background:var(--y)"></div>
       </div>
       <div class="abs" style="left:0;right:0;top:256px;height:1.5px;background:#24252B"></div>
       <div class="abs" id="listAll" style="left:0;right:0;top:258px;height:600px">
-        <div class="nrow ui" style="top:0"><div class="avatar" style="width:72px;height:72px;font-size:30px;background:#3A3B42">♥</div><div style="font-size:32px;color:#C9C9D0;line-height:1.3"><b style="color:#F5F5F0">12 people</b> liked your post</div></div>
-        <div class="nrow ui" style="top:170px"><div class="avatar" style="width:72px;height:72px;font-size:34px;background:#3A3B42">+</div><div style="font-size:32px;color:#C9C9D0;line-height:1.3"><b style="color:#F5F5F0">3 new</b> followers</div></div>
-        <div class="nrow ui" style="top:340px"><div class="avatar" style="width:72px;height:72px;font-size:30px;background:#3A3B42">@</div><div style="font-size:32px;color:#C9C9D0;line-height:1.3"><b style="color:#F5F5F0">dev.demo</b> mentioned you</div></div>
+        <div class="nrow ui" style="top:0"><div class="avatar" style="width:72px;height:72px;font-size:30px;background:#3A3B42">♥</div><div style="font-size:40px;color:#C9C9D0;line-height:1.3"><b style="color:#F5F5F0">12 people</b> liked your post</div></div>
+        <div class="nrow ui" style="top:170px"><div class="avatar" style="width:72px;height:72px;font-size:34px;background:#3A3B42">+</div><div style="font-size:40px;color:#C9C9D0;line-height:1.3"><b style="color:#F5F5F0">3 new</b> followers</div></div>
+        <div class="nrow ui" style="top:340px"><div class="avatar" style="width:72px;height:72px;font-size:30px;background:#3A3B42">@</div><div style="font-size:40px;color:#C9C9D0;line-height:1.3"><b style="color:#F5F5F0">dev.demo</b> mentioned you</div></div>
       </div>
       <div class="abs" id="listUnf" style="left:0;right:0;top:258px;height:600px;opacity:0">
         <div class="nrow ui" id="mrow" style="top:0;background:#16171B">
           <div class="abs" style="left:14px;top:79px;width:12px;height:12px;border-radius:50%;background:var(--y)"></div>
           <div class="avatar" style="width:90px;height:90px;font-size:36px;background:#8E5A7A">ML</div>
-          <div style="line-height:1.22"><div style="font-size:38px;font-weight:700;color:#F5F5F0">Maya Lin</div><div style="font-size:32px;font-weight:600" class="y">unfollowed you · 2m</div><div style="font-size:30px" class="g">@maya.demo</div></div>
+          <div style="line-height:1.22"><div style="font-size:44px;font-weight:700;color:#F5F5F0">Maya Lin</div><div style="font-size:40px;font-weight:600" class="y">unfollowed you · 2m</div></div>
         </div>
-        <div class="nrow ui" id="srow" style="top:170px;opacity:.5">
+        <div class="nrow ui" id="srow" style="top:170px;opacity:.7">
           <div class="avatar" style="width:90px;height:90px;font-size:36px;background:#4F7A5C">SR</div>
-          <div style="line-height:1.22"><div style="font-size:38px;font-weight:700;color:#F5F5F0">Sam Reyes</div><div style="font-size:32px" class="g">unfollowed you · 4d</div><div style="font-size:30px" class="g">@sam.demo</div></div>
+          <div style="line-height:1.22"><div style="font-size:44px;font-weight:700;color:#F5F5F0">Sam Reyes</div><div style="font-size:40px" class="g">unfollowed you · 4d</div></div>
         </div>
-        <div class="nrow ui" id="jrow" style="top:340px;opacity:.3">
+        <div class="nrow ui" id="jrow" style="top:340px;opacity:.5">
           <div class="avatar" style="width:90px;height:90px;font-size:36px;background:#6A5D45">JP</div>
-          <div style="line-height:1.22"><div style="font-size:38px;font-weight:700;color:#F5F5F0">Jo Park</div><div style="font-size:32px" class="g">unfollowed you · 1w</div><div style="font-size:30px" class="g">@jo.demo</div></div>
+          <div style="line-height:1.22"><div style="font-size:44px;font-weight:700;color:#F5F5F0">Jo Park</div><div style="font-size:40px" class="g">unfollowed you · 1w</div></div>
         </div>
       </div>
     </div></div>
@@ -114,12 +115,12 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
     <!-- detail card (lifts out of the phone row) -->
     <div class="abs" id="detWrap" style="left:1400px;top:530px;width:0;height:0">
       <div class="card ui" id="det" style="width:800px;left:-400px;top:-370px;padding:44px 48px 40px;opacity:0">
-        <div class="row" style="gap:26px">
+        <div id="detIn"><div class="row" style="gap:26px">
           <div class="avatar" style="width:110px;height:110px;font-size:44px;background:#8E5A7A">ML</div>
-          <div style="line-height:1.2"><div style="font-size:52px;font-weight:800;color:#F5F5F0;letter-spacing:-0.02em">Maya Lin</div><div style="font-size:34px" class="g">@maya.demo</div></div>
+          <div style="line-height:1.2"><div style="font-size:52px;font-weight:800;color:#F5F5F0;letter-spacing:-0.02em">Maya Lin</div><div style="font-size:40px" class="g">@maya.demo</div></div>
           <div class="mono" style="margin-left:auto;font-size:28px;font-weight:700;letter-spacing:.12em;color:#141416;background:var(--y);padding:10px 18px;border-radius:999px">UNFOLLOWED</div>
         </div>
-        <div style="height:1.5px;background:#33353C;margin:32px 0 6px"></div>
+        <div style="height:1.5px;background:#33353C;margin:32px 0 6px"></div></div>
         <div class="dr" id="r1" style="padding:20px 0"><div class="lbl">Followed you for</div><div style="font-size:58px;font-weight:800;color:#F5F5F0;letter-spacing:-0.02em;margin-top:6px">214 days</div></div>
         <div class="dr" id="r2" style="padding:20px 0"><div class="lbl">Unfollowed</div><div style="font-size:58px;font-weight:800;color:#F5F5F0;letter-spacing:-0.02em;margin-top:6px">2 minutes ago</div></div>
         <div class="dr" id="r3" style="padding:20px 0 0"><div class="lbl">Right after your post</div>
@@ -181,7 +182,7 @@ function reveal(el,t,t0){ let s=t0; el.querySelectorAll('.w').forEach(sp=>{ cons
 function fadeEl(el,o,{x=0,y=0,z=0,s=1,ry=0}={}){ el.style.opacity=o.toFixed(4); el.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateY(${ry}deg) scale(${s})`; }
 
 /* ---------- build ---------- */
-let WALL=[];
+let WALL=[]; const QIDX=[1,4,9,14,17];
 function build(){
   setWords($('line1'),[['Someone just'],['unfollowed','y'],['you.']]);
   setWords($('g1'),[["X won't tell you."]]);
@@ -193,16 +194,18 @@ function build(){
   setWords($('why2'),[['To learn what lands.']]);
   // anonymous follower wall: 24 avatars at 3 depths, keeping the text box clear
   const r=rng(5), init='JKALMRTSNBCDEFGHPWVZOIQU'; let h=''; WALL=[];
-  const slots=[]; for(let row=0;row<4;row++) for(let col=0;col<8;col++) slots.push([col,row]);
-  let n=0, QC=0;
+  const slots=[]; for(let row=0;row<5;row++) for(let col=0;col<8;col++) slots.push([col,row]);
+  let n=0;
   for(const [col,row] of slots){
-    const x=90+col*250+(row%2)*110+r()*40, y=70+row*270+r()*40;
-    if(x>300&&x<1560&&y>300&&y<760) continue;
-    if(n>=24) break;
-    const z=[-700,-300,80][n%3], s=120+r()*50, q=(x>260&&x<1560&&y>120&&y<900&&QC<3&&n%3===1)?(QC++,true):false;
+    // grid is laid out in SCREEN space, then pushed back along the view ray to its depth
+    const sx=90+col*250+(row%2)*110+r()*40, sy=70+row*220+r()*40;
+    if(n>=40) break;
+    const z=[-1100,-600,-250,80][n%4], s=120+r()*50, f=1900/(1900-z), ss=s*f;
+    if(sx+ss>330&&sx<1540&&sy+ss>330&&sy<740) continue;   // keep the text box clear (on-screen size)
+    const q=QIDX.includes(n), x=960+(sx-960)/f, y=486+(sy-486)/f;
     const shade=['#2B2C32','#303138','#35363E','#2E2F36'][n%4];
     WALL.push({x,y,z,s,q});
-    h+=`<div class="abs wa" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px"><div class="avatar" style="width:${s.toFixed(0)}px;height:${s.toFixed(0)}px;font-size:${(s*.36).toFixed(0)}px;background:${shade};color:#8D8D96;border:1.5px solid #3A3B42">${init[n]}${init[(n*7+3)%24]}</div>${q?`<div class="abs qm" style="left:${(s*.62).toFixed(0)}px;top:${(-s*.12).toFixed(0)}px;width:62px;height:62px;border-radius:50%;background:var(--y);color:#141416;font-family:var(--disp);font-weight:800;font-size:46px;display:flex;align-items:center;justify-content:center;opacity:0">?</div>`:''}</div>`;
+    h+=`<div class="abs wa" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px"><div class="avatar" style="width:${s.toFixed(0)}px;height:${s.toFixed(0)}px;font-size:${(s*.36).toFixed(0)}px;background:${shade};color:#8D8D96;border:1.5px solid #3A3B42">${init[n%24]}${init[(n*7+3+Math.floor(n/24)*5)%24]}</div>${q?`<div class="abs qm" style="left:${(s*.62).toFixed(0)}px;top:${(-s*.12).toFixed(0)}px;width:84px;height:84px;border-radius:50%;background:var(--y);color:#141416;font-family:var(--disp);font-weight:800;font-size:60px;display:flex;align-items:center;justify-content:center;opacity:0">?</div>`:''}</div>`;
     n++;
   }
   $('wall').innerHTML=h;
@@ -250,18 +253,20 @@ function s4(t){
   reveal($('hl1'),t,TL.headline); reveal($('hl2'),t,TL.headline+.55);
   $('hl').style.opacity=(1-P(t,TL.lift,TL.lift+.3)).toFixed(3);
   // detail card lifts out of the row toward camera, arcs right and lands
-  const L=P(t,TL.lift+.1,TL.lift+1.0), q=E.inOut(L);
-  const dx=lerp(-830,0,q), dy=lerp(-115,0,q), z=200*Math.sin(Math.PI*q), s=lerp(.71,1,q);
-  const det=$('det'); det.style.opacity=(t<TL.lift+.1?0:clamp(L*5)).toFixed(3);
-  det.style.transform=`translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${(-8*Math.sin(Math.PI*q)).toFixed(2)}deg) scale(${s.toFixed(4)})`;
-  $('mrow').style.background = L>0? '#101114':'#16171B';
-  if(L>0) $('mrow').style.opacity=lerp(1,.35,clamp(L*3)).toFixed(3);
+  const L=P(t,TL.lift,TL.lift+1.0), q=E.inOut(L);
+  const dx=lerp(-830,0,q), dy=lerp(-105,0,q), z=320*Math.sin(Math.PI*q);
+  const det=$('det'); det.style.opacity=(t<TL.lift?0:clamp(L*8)).toFixed(3);
+  det.style.transform=`translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${(-8*Math.sin(Math.PI*q)).toFixed(2)}deg) scale(${lerp(.745,1,q).toFixed(4)},${lerp(.23,1,q).toFixed(4)})`;
+  $('detIn').style.opacity=clamp((q-.3)/.25).toFixed(3);
+  $('mrow').style.background='#16171B';
+  const mo=L>0? lerp(1,0,clamp(L*4)) : 1;
+  for(const ch of $('mrow').children) ch.style.opacity=mo.toFixed(3);
   [['r1',TL.chip1],['r2',TL.chip2],['r3',TL.chip3]].forEach(([id,c])=>{ const p=E.outCubic(P(t,c,c+.4));
     fadeEl($(id),t<c?0:p,{y:(1-p)*22}); });
 }
 function s5(t){
   reveal($('rc'),t,TL.recap-.15);
-  const a=E.outCubic(P(t,TL.FL[4]+.45,TL.FL[4]+.9)); fadeEl($('rcard'),a,{z:lerp(-200,0,a)});
+  const a=E.outCubic(P(t,TL.FL[4]+.15,TL.FL[4]+.6)); fadeEl($('rcard'),a,{z:lerp(-200,0,a)});
   const c=E.outCubic(P(t,TL.recap+.1,TL.recap+.9));
   $('rp').textContent='+'+Math.round(42*c); $('rm').textContent='−'+Math.round(3*c);
   const sp=$('spark'); if(!sp.dataset.L){ sp.dataset.L=sp.getTotalLength(); sp.style.strokeDasharray=sp.dataset.L; }
@@ -285,7 +290,8 @@ const T0=k=>TL.FL[k], T1=k=>TL.FL[k]+TL.TR;
 function hold(i,t){
   const n=ROOTS.length, A=ANCH[i], arrive=i?T1(i):0, leave=i<n-1?T0(i+1):TL.total;
   const p=E.outCubic(P(t,arrive,leave));
-  let ex=0,ez=0; if(i===3){ const q=E.inOut(P(t,TL.lift,TL.lift+1.0)); ex=230*q; ez=-60*q; }
+  let ex=0,ez=0; if(i===3){ const q=E.inOut(P(t,TL.lift,TL.lift+1.0)); ex=120*q; ez=-90*q; }
+  if(i===1) ex=lerp(-60,60,p);
   return {x:A.x+ex,y:A.y,z:A.z+BACK[i]*(1-p)+ez,yaw:0};
 }
 function camAt(t){
@@ -295,7 +301,7 @@ function camAt(t){
     if(t<=leave && (i===0||t>=T1(i))) return hold(i,t);
     if(i<n-1 && t>leave && t<T1(i+1)){
       const a=hold(i,leave), b=hold(i+1,T1(i+1)), q=E.inOut(P(t,leave,T1(i+1)));
-      const bank = i===2? 9*Math.sin(Math.PI*q) : i===3? -7*Math.sin(Math.PI*q) : 0;
+      const bank = i===2? 4*Math.sin(Math.PI*q) : i===3? -7*Math.sin(Math.PI*q) : 0;
       return {x:lerp(a.x,b.x,q),y:lerp(a.y,b.y,q),z:lerp(a.z,b.z,q),yaw:bank};
     }
   }
@@ -314,7 +320,7 @@ function applyCamera(t){
   ROOTS.forEach((id,k)=>{
     const root=$(id), layer=$(id+'cam'), A=ANCH[k];
     let o = k===0? 1 : (t<T0(k)? 0 : E.outCubic(P(t,T0(k),T0(k)+.55)));
-    if(k<n-1){ const s0=T0(k+1), s1=T1(k+1); if(t>=s1) o=0; else if(t>s0) o*= 1-E.inCubic(P(t,s0+.3,s1)); }
+    if(k<n-1){ const s0=T0(k+1), s1=T1(k+1); if(t>=s1) o=0; else if(t>s0) o*= 1-E.outCubic(P(t,s0,s0+.45)); }
     const d=eyeZ-A.z; o*= clamp((d-460)/300);
     root.style.visibility = o>.002? 'visible':'hidden';
     root.style.opacity = o.toFixed(4);

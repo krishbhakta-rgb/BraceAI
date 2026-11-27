@@ -14,10 +14,19 @@ def load(p):
 out = np.zeros((N, 2))
 # music: skip the first 1.2 s of the bed so its kick (bar 2) enters on the first flight (3.4 s)
 bed = load(A('music.wav'))[int(1.2 * SR):]
-bed = bed[:N] if len(bed) >= N else np.pad(bed, ((0, N - len(bed)), (0, 0)))
+bed = bed[:N] if len(bed) >= N else np.pad(bed, ((0, N - len(bed)), (0, 0)))  # zero-pad fallback
 env = np.ones(N); tt = np.arange(N) / SR
 env *= np.clip(tt / 0.25, 0, 1)                    # tiny fade-in
 env *= np.clip((TOT - tt) / 2.2, 0, 1) ** 1.3       # tail
+# sidechain-style ducks under the key SFX cues (T6a)
+duck = np.ones(N)
+for c in [f + 0.4 for f in TL['FL'][1:6]] + [TL['rowIn'], TL['lift'] + 0.1, TL['chip1'], TL['chip2'], TL['chip3'], TL['who']]:
+    duck *= 1 - 0.45 * np.exp(-((tt - c) / 0.18) ** 2)
+env *= duck
+# bed breakdown -7 dB from why1-0.3 to endcard, 0.3 s linear ramps (T6e)
+a, b, r = TL['why1'] - 0.3, TL['endcard'], 0.3
+w = np.clip(np.minimum((tt - (a - r)) / r, ((b + r) - tt) / r), 0, 1)
+env *= 1 + (10 ** (-7 / 20) - 1) * w
 out += bed * env[:, None] * 10 ** (4 / 20)
 
 SFX = {k: load(A('sfx', k + '.wav')) for k in ['impact', 'paper', 'pop', 'riser', 'swell', 'tick', 'whoosh']}
@@ -31,13 +40,18 @@ def cue(name, t, db, peak=0.0):
 cue('impact', 0.0, -8)
 cue('tick', TL['tickDrop'], -3)
 cue('pop', TL['tickDrop'] + 0.05, -12)
+cue('impact', TL['who'], -10)
+cue('tick', TL['who'], -6)
+for k in range(5):  # five '?' marks on the guess wall
+    cue('pop', TL['wall'] + .5 + k * .3, -15)
 for k in range(1, len(TL['FL'])):
-    cue('whoosh', TL['FL'][k] + 0.4, -7, peak=1)
+    cue('whoosh', TL['FL'][k] + 0.4, 2, peak=1)
 cue('tick', TL['tabs'], -10)
 cue('pop', TL['rowIn'], -5)
-cue('paper', TL['lift'] + 0.1, -6)
+cue('paper', TL['lift'] + 0.1, -1)
 for c in ('chip1', 'chip2', 'chip3'):
-    cue('tick', TL[c], -11)
+    cue('tick', TL[c], -2)
+    cue('pop', TL[c], -6)  # body under the tick so the chip reads over the bed
 cue('pop', TL['recap'] + 0.1, -9)
 cue('riser', TL['endcard'] - 1.5, -14)
 cue('swell', TL['endcard'] + 0.1, -9)
