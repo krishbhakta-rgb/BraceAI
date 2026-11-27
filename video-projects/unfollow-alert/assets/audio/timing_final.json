@@ -1,5 +1,5 @@
 {
- "total": 41.025,
+ "total": 41.01,
  "lines": [
   {
    "id": "L1",
@@ -32,19 +32,19 @@
   {
    "id": "L2",
    "start": 2.7,
-   "duration": 0.58,
+   "duration": 0.565,
    "text": "Who?",
    "words": [
     {
      "w": "Who?",
      "start": 0.0,
-     "end": 0.32
+     "end": 0.28
     }
    ]
   },
   {
    "id": "L3",
-   "start": 4.33,
+   "start": 4.315,
    "duration": 4.34,
    "text": "X won't tell you. So you scroll, and you guess.",
    "words": [
@@ -102,7 +102,7 @@
   },
   {
    "id": "L4",
-   "start": 9.72,
+   "start": 9.705,
    "duration": 2.43,
    "text": "What if X just told you?",
    "words": [
@@ -140,7 +140,7 @@
   },
   {
    "id": "L5",
-   "start": 12.55,
+   "start": 12.535,
    "duration": 1.78,
    "text": "Introducing Unfollow Alerts.",
    "words": [
@@ -163,7 +163,7 @@
   },
   {
    "id": "L6",
-   "start": 15.48,
+   "start": 15.465,
    "duration": 2.31,
    "text": "The second someone leaves, you'll know.",
    "words": [
@@ -201,7 +201,7 @@
   },
   {
    "id": "L7",
-   "start": 18.54,
+   "start": 18.525,
    "duration": 5.715,
    "text": "Who it was. How long they followed you. And the post they left right after.",
    "words": [
@@ -284,7 +284,7 @@
   },
   {
    "id": "L8",
-   "start": 25.405,
+   "start": 25.39,
    "duration": 3.78,
    "text": "Plus a weekly recap of who came, and who went.",
    "words": [
@@ -342,7 +342,7 @@
   },
   {
    "id": "L9",
-   "start": 30.335,
+   "start": 30.32,
    "duration": 3.79,
    "text": "Not to chase anyone. To learn what actually lands.",
    "words": [
@@ -395,7 +395,7 @@
   },
   {
    "id": "L10",
-   "start": 35.375,
+   "start": 35.36,
    "duration": 2.85,
    "text": "Unfollow Alerts. Would you turn it on?",
    "words": [

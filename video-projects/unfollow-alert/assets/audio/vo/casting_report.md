@@ -126,7 +126,7 @@ A few plosive peaks would have exceeded 0 dBFS at that gain. They are caught by 
 | line | chosen take (of 3) | UTMOS | WER | wpm | max pause s | punctuation pauses s (S=sentence, C=comma) | F0 std st | LUFS | peak dBFS | samples soft-clamped | duration s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | L1 | k1 | 4.396 | 0 | 156 | 0.00 | - | 4.53 | -18.0 | -1.7 | 4 | 1.65 |
-| L2 | k3 | 2.399 | 0 | 129 | 0.00 | - | 1.87 | -18.0 | -6.5 | 0 | 0.58 |
+| L2 | k3 | 3.536 | 0 | 130 | 0.00 | - | 5.06 | -18.0 | -6.8 | 0 | 0.56 |
 | L3 | k3 | 4.478 | 0 | 142 | 0.39 | S 0.39, C 0.32 | 2.94 | -18.0 | -1.1 | 35 | 4.34 |
 | L4 | k1 | 4.508 | 0 | 155 | 0.10 | - | 4.48 | -18.0 | -1.8 | 3 | 2.43 |
 | L5 | k1 | 4.388 | 0 | 107 | 0.07 | - | 2.52 | -18.0 | -2.7 | 0 | 1.78 |
@@ -136,7 +136,7 @@ A few plosive peaks would have exceeded 0 dBFS at that gain. They are caught by 
 | L9 | k3 | 4.506 | 0 | 146 | 0.40 | S 0.40 | 3.27 | -18.0 | -1.3 | 15 | 3.79 |
 | L10 | k2 | 4.425 | 0 | 153 | 0.33 | S 0.33 | 3.36 | -18.0 | -2.3 | 3 | 2.85 |
 
-Total VO speech: 29.2 s. Mean final UTMOS is 4.47, excluding L2 (see below).
+Total VO speech: 29.2 s. Mean final UTMOS is 4.37 over all lines, or 4.47 excluding L2.
 
 ### Revision 2: fixes requested after the first delivery
 
@@ -149,15 +149,11 @@ All fixes use the same voice, Supertonic F3, and the same post-processing.
   - **Ellipsis**: "...So you scroll... and you guess." Same spoken words.
 
   Kept **ellipsis, take k3**: **comma pause 0.315 s**, sentence pause 0.39 s, 142 wpm, UTMOS 4.478, WER 0. It is a single continuous synthesis, so it has no splice seams.
-- **L2 "Who?":** the original 4 takes, plus 4 each of the punctuation variants "Who??", "Who?!", "who?" and "Who...?" and 4 at speed 0.75 (24 in total), were analysed for pitch contour. For contour analysis, pyin frames are kept only where energy is above -30 dB and F0 is above 100 Hz.
-  - Every "Who?" variant *falls*, about -8 to -15 st from onset to end. Only "Who??" produces a rising question contour.
-  - Kept **"Who??" take k3**: F0 rises steadily from **214 Hz to 293 Hz (+5.5 st)**. The onset is intact: 40 ms lead, a 70 ms attack, and Whisper hears "Who?".
-  - Take k2 rose to 343 Hz and sounded squeaky (UTMOS 2.1). Take k1 is a dip-then-rise scoop with lower UTMOS.
-  - Caveat: UTMOS on this 0.3 s clip is **2.40**, against 3.2 for the falling version. UTMOS penalises the rising pitch on a single word and is not meaningful here, so judge it by ear. The previous falling take can be restored from `final_raw/st3_F3_sp0.85_st24_L2_k3.wav`.
+- **L2 "Who?":** I tried "Who??" for a rising contour (+5.5 st), but its UTMOS was 2.4, a likely artefact. It was rejected in favour of the coordinator's call: wh-questions naturally fall in English. I made 4 new plain "Who?" takes and judged them on post-processed UTMOS: 2.61, 3.22, **3.54** and 1.90. Kept **take k3**: UTMOS 3.54, WER 0, onset intact (45 ms lead, 70 ms attack). F0 falls from 238 Hz to 128 Hz, with a +1.4 st lift at the end.
 
 ### Known flaws / notes
 
-- **L2:** see the caveat above.
+- **L2:** UTMOS is unreliable on a 0.3 s single word. 3.54 is the best plain take.
 - **Peak clamp:** on L8 the soft clamp touched 175 samples (0.1 %). This is inaudible, and integrated loudness is -18.06 LUFS.
 - `F3` is a female voice; `M4` is the male alternative.
 
