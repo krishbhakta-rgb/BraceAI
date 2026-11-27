@@ -9,20 +9,20 @@ const TL = {
   // ---- S1 hook ----
   hookText: 0.9,                 // "Everyone saw that."
   pull0: 1.6, pull1: 3.0,        // camera pull-back reveals the call
-  barIn: 1.7,                    // Huddle's floating share bar slides in
+  barIn: 0.0,                    // Huddle's floating share bar slides in
   // ---- S1 pain (in-scene flights, PFD long) ----
-  pf1: 3.2, pf2: 4.2, PFD: 0.6,
+  pf1: 3.2, pf2: 4.25, PFD: 1.0,
   b2: 4.62, b3: 5.02,            // "Group chat" + "Your order has shipped" banners
   every: [5.3, 5.95, 6.6],       // "Every. Single. Call."
   everyOut: 8.38,
   // ---- S2 intro ----
-  intro: 8.65, title: 9.05, tag: 9.5,
+  intro: 8.45, title: 8.6, tag: 9.1,
   // ---- S3 turn on ----
   curMove: 12.2, click: 12.95, oneClick: 13.0, sheet: 13.15, tog: [13.55, 13.8, 14.05], shareGo: 14.35,
   // ---- S4 magic (camera locked) ----
   beatA: 16.55, beatB: 18.75, beatC: 20.95, magicEnd: 23.15,
-  fly: [16.75, 16.9, 17.05], FLYD: 0.5, // banners -> "3 held" chip (lands at fly+FLYD)
-  sweep: 18.95, SWD: 0.5,        // icons -> stacks (stagger <= 0.6)
+  fly: [16.6, 16.72, 16.84], FLYD: 0.5, // banners -> "3 held" chip (lands at fly+FLYD)
+  sweep: 18.95, SWD: 0.6,        // icons -> stacks (stagger <= 0.6)
   blur: 21.15,                   // private tabs blur (stagger 0.12)
   // ---- S4 after ----
   callEnd: 23.25, pop: 23.5, curTo: 23.9, restore: 24.55, back: [24.75, 25.15, 25.5], scatter: 24.95,
