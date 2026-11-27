@@ -1,0 +1,351 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Unfollow Alerts</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<script src="timeline.js"></script>
+<style>
+:root{
+  --bg:#141416; --bgDeep:#0A0A0B; --bgLift:#26262B; --fg:#F5F5F0; --fg2:#A3A3AB;
+  --y:#FFD60A; --mint:#3DDC97; --card:#202127; --line:#3A3D45;
+  --disp:'Bricolage Grotesque',sans-serif; --serif:'Instrument Serif',serif;
+  --mono:'JetBrains Mono',monospace; --ui:'Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+#stage{position:absolute;inset:0;overflow:hidden;background:var(--bg) url("../assets/img/stage_bg.png") 0 0 / 1920px 1080px no-repeat;}
+.scene{position:absolute;inset:0;perspective:1900px;perspective-origin:50% 45%;opacity:0;pointer-events:none}
+.layer{position:absolute;inset:0;transform-style:preserve-3d}
+.abs{position:absolute;transform-style:preserve-3d}
+.disp{font-family:var(--disp);font-weight:800;letter-spacing:-0.05em;line-height:.9;word-spacing:.12em}
+.disp .w{margin-right:.04em}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-0.01em;line-height:1}
+.mono{font-family:var(--mono)}
+.ui{font-family:var(--ui)}
+.center{left:0;width:1920px;text-align:center;white-space:nowrap}
+.w{display:inline-block;opacity:0}
+.y{color:var(--y)} .mint{color:var(--mint)} .g{color:var(--fg2)}
+/* flat-faced yellow type with a short (6px) side */
+.ext{color:var(--y);text-shadow:1px 1px 0 #E8C200,2px 2px 0 #D4B000,3px 3px 0 #BF9E00,4px 4px 0 #AA8C00,5px 5px 0 #957A00,6px 6px 0 #806900,
+  14px 22px 30px rgba(0,0,0,.55), 30px 50px 80px rgba(0,0,0,.45);}
+.card{position:absolute;background:var(--card);border-radius:36px;border:1.5px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 50px 100px -30px rgba(0,0,0,.75)}
+.avatar{border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#F5F5F0;font-family:var(--ui);font-weight:700;letter-spacing:-0.02em}
+.row{display:flex;align-items:center}
+.lbl{font-family:var(--mono);font-size:40px;letter-spacing:.12em;color:var(--fg2);text-transform:uppercase}
+#grain{position:absolute;inset:-100px;pointer-events:none;opacity:.06;mix-blend-mode:overlay;z-index:300000;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .3  0 0 0 0 .3  0 0 0 1.1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+#vig{position:absolute;inset:0;pointer-events:none;opacity:.6;z-index:299999;
+  background:radial-gradient(75% 65% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%);}
+#flash{position:absolute;inset:0;background:var(--bgDeep);opacity:0;pointer-events:none;z-index:300002}
+/* phone */
+#phone{left:264px;top:70px;width:640px;height:940px;border-radius:70px;background:#0B0B0D;border:2px solid #3A3D45;
+  box-shadow:inset 0 0 0 10px #17181C, 0 60px 120px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.04)}
+#phone .scr{position:absolute;left:22px;top:22px;right:22px;bottom:22px;border-radius:52px;overflow:hidden;background:#000}
+.nrow{position:absolute;left:0;right:0;height:170px;padding:0 34px;border-bottom:1.5px solid #24252B;display:flex;align-items:center;gap:22px}
+.bell{display:inline-block;vertical-align:middle}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="scene" id="dust" style="opacity:1;z-index:1"><div class="layer" id="dustcam"></div></div>
+
+  <!-- ===== S1 HOOK ===== -->
+  <div class="scene" id="s1"><div class="layer" id="s1cam">
+    <div class="abs disp ext center" id="count" style="top:150px;font-size:360px">1,28<span id="dig" style="position:relative;display:inline-block"><span style="visibility:hidden">4</span><span class="abs" id="d4" style="left:0;top:0">4</span><span class="abs" id="d3" style="left:0;top:0;opacity:0">3</span></span></div>
+    <div class="abs lbl center" id="folLbl" style="top:492px;font-size:40px;letter-spacing:.42em">FOLLOWERS</div>
+    <div class="abs mono y" id="minus1" style="left:1335px;top:150px;font-size:110px;font-weight:700;opacity:0">−1</div>
+    <div class="abs disp center" id="line1" style="top:575px;font-size:96px;color:var(--fg)"></div>
+    <div class="abs serif y center" id="who" style="top:700px;font-size:250px;opacity:0">Who?</div>
+  </div></div>
+
+  <!-- ===== S2 GUESS ===== -->
+  <div class="scene" id="s2"><div class="layer" id="s2cam">
+    <div class="abs" id="wall" style="left:0;top:0"></div>
+    <div class="abs disp center" id="g1" style="top:380px;font-size:110px;color:var(--fg)"></div>
+    <div class="abs serif center" id="g2" style="top:520px;font-size:160px;color:var(--fg)"></div>
+  </div></div>
+
+  <!-- ===== S3 INTRO ===== -->
+  <div class="scene" id="s3"><div class="layer" id="s3cam">
+    <div class="abs mono center g" id="intro" style="top:350px;font-size:44px;letter-spacing:.42em;opacity:0">INTRODUCING</div>
+    <div class="abs center" id="title" style="top:430px;opacity:0">
+      <svg class="bell" width="150" height="150" viewBox="0 0 100 100" style="margin-right:28px;margin-top:-28px"><path d="M50 12 C 32 12 24 26 24 42 L 24 60 L 16 72 L 84 72 L 76 60 L 76 42 C 76 26 68 12 50 12 Z" fill="#FFD60A"/><path d="M40 80 C 42 88 58 88 60 80 Z" fill="#FFD60A"/><circle cx="74" cy="24" r="13" fill="#141416"/><rect x="66" y="21.5" width="16" height="5" rx="2.5" fill="#FFD60A"/></svg><span class="disp" style="font-size:170px;color:var(--fg)">Unfollow <span class="y">Alerts</span></span>
+    </div>
+    <div class="abs mono center g" id="tag" style="top:660px;font-size:40px;letter-spacing:.3em;opacity:0">A CONCEPT FOR X</div>
+  </div></div>
+
+  <!-- ===== S4 PHONE + DETAIL ===== -->
+  <div class="scene" id="s4"><div class="layer" id="s4cam">
+    <div class="abs" id="phone"><div class="scr">
+      <div class="abs ui" style="left:44px;top:26px;font-size:28px;font-weight:600;color:#F5F5F0">9:41</div>
+      <div class="abs" style="right:44px;top:34px;width:64px;height:22px;border-radius:7px;border:2.5px solid #F5F5F0;opacity:.85"><div style="position:absolute;left:3px;top:3px;bottom:3px;width:40px;border-radius:3px;background:#F5F5F0"></div></div>
+      <div class="abs ui" style="left:34px;top:96px;font-size:46px;font-weight:800;color:#F5F5F0;letter-spacing:-0.02em">Notifications</div>
+      <div class="abs ui" id="tabs" style="left:34px;top:184px;font-size:40px;font-weight:600;white-space:nowrap">
+        <span id="tAll" style="color:#F5F5F0">All</span><span style="display:inline-block;width:44px"></span><span id="tMen" class="g">Mentions</span><span style="display:inline-block;width:44px"></span><span id="tUnf" class="g">Unfollows</span>
+        <div class="abs" id="uline" style="top:56px;height:6px;border-radius:3px;background:var(--y)"></div>
+      </div>
+      <div class="abs" style="left:0;right:0;top:256px;height:1.5px;background:#24252B"></div>
+      <div class="abs" id="listAll" style="left:0;right:0;top:258px;height:600px">
+        <div class="nrow ui" style="top:0"><div class="avatar" style="width:72px;height:72px;font-size:30px;background:#3A3B42">♥</div><div style="font-size:40px;color:#C9C9D0;line-height:1.3;white-space:nowrap"><b style="color:#F5F5F0">12</b> new likes</div></div>
+        <div class="nrow ui" style="top:170px"><div class="avatar" style="width:72px;height:72px;font-size:34px;background:#3A3B42">+</div><div style="font-size:40px;color:#C9C9D0;line-height:1.3;white-space:nowrap"><b style="color:#F5F5F0">3</b> new followers</div></div>
+        <div class="nrow ui" style="top:340px"><div class="avatar" style="width:72px;height:72px;font-size:30px;background:#3A3B42">@</div><div style="font-size:40px;color:#C9C9D0;line-height:1.3;white-space:nowrap"><b style="color:#F5F5F0">@dev</b> mentioned you</div></div>
+      </div>
+      <div class="abs" id="listUnf" style="left:0;right:0;top:258px;height:600px;opacity:0;overflow:hidden">
+        <div class="nrow ui" id="mrow" style="top:0;background:#16171B">
+          <div class="abs" style="left:14px;top:79px;width:12px;height:12px;border-radius:50%;background:var(--y)"></div>
+          <div class="avatar" style="width:90px;height:90px;font-size:36px;background:#8E5A7A">ML</div>
+          <div style="line-height:1.22"><div style="font-size:44px;font-weight:700;color:#F5F5F0">Maya Lin</div><div style="font-size:40px;font-weight:600" class="y">unfollowed you · 2m</div></div>
+        </div>
+        <div class="nrow ui" id="srow" style="top:170px;opacity:.7">
+          <div class="avatar" style="width:90px;height:90px;font-size:36px;background:#4F7A5C">SR</div>
+          <div style="line-height:1.22"><div style="font-size:44px;font-weight:700;color:#F5F5F0">Sam Reyes</div><div style="font-size:40px" class="g">unfollowed you · 4d</div></div>
+        </div>
+        <div class="nrow ui" id="jrow" style="top:340px;opacity:.5">
+          <div class="avatar" style="width:90px;height:90px;font-size:36px;background:#6A5D45">JP</div>
+          <div style="line-height:1.22"><div style="font-size:44px;font-weight:700;color:#F5F5F0">Jo Park</div><div style="font-size:40px" class="g">unfollowed you · 1w</div></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="abs" id="hl" style="left:1010px;top:340px;white-space:nowrap">
+      <div class="disp" id="hl1" style="font-size:132px;color:var(--fg)"></div>
+      <div class="serif y" id="hl2" style="font-size:160px;margin-top:6px"></div>
+    </div>
+    <!-- detail card (lifts out of the phone row) -->
+    <div class="abs" id="detWrap" style="left:1400px;top:530px;width:0;height:0">
+      <div class="card ui" id="det" style="width:800px;left:-400px;top:-370px;padding:44px 48px 40px;opacity:0">
+        <div id="detIn"><div class="row" style="gap:26px">
+          <div class="avatar" style="width:110px;height:110px;font-size:44px;background:#8E5A7A">ML</div>
+          <div style="line-height:1.2"><div style="font-size:52px;font-weight:800;color:#F5F5F0;letter-spacing:-0.02em">Maya Lin</div><div style="font-size:40px" class="g">@maya.demo</div></div>
+          <div class="mono" style="margin-left:auto;font-size:28px;font-weight:700;letter-spacing:.12em;color:#141416;background:var(--y);padding:10px 18px;border-radius:999px">UNFOLLOWED</div>
+        </div>
+        <div style="height:1.5px;background:#33353C;margin:32px 0 6px"></div></div>
+        <div class="dr" id="r1" style="padding:20px 0"><div class="lbl">Followed you for</div><div style="font-size:58px;font-weight:800;color:#F5F5F0;letter-spacing:-0.02em;margin-top:6px">214 days</div></div>
+        <div class="dr" id="r2" style="padding:20px 0"><div class="lbl">Unfollowed</div><div style="font-size:58px;font-weight:800;color:#F5F5F0;letter-spacing:-0.02em;margin-top:6px">2 minutes ago</div></div>
+        <div class="dr" id="r3" style="padding:20px 0 0"><div class="lbl">Right after your post</div>
+          <div style="margin-top:14px;background:#17181C;border:1.5px solid #33353C;border-radius:22px;padding:20px 26px;font-size:42px;font-weight:600;color:#F5F5F0;letter-spacing:-0.01em">“Hot take: tabs &gt; spaces.”</div></div>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- ===== S5 RECAP ===== -->
+  <div class="scene" id="s5"><div class="layer" id="s5cam">
+    <div class="abs disp center" id="rc" style="top:150px;font-size:100px;color:var(--fg)"></div>
+    <div class="card ui" id="rcard" style="left:510px;top:330px;width:900px;height:540px;padding:44px 56px;opacity:0">
+      <div class="lbl">This week</div>
+      <div class="row" style="margin-top:20px;gap:0">
+        <div style="width:394px"><div class="disp mint" id="rp" style="font-size:190px">+0</div><div style="font-size:40px;margin-top:8px" class="g">new followers</div></div>
+        <div style="width:1.5px;height:250px;background:#33353C;margin-right:56px"></div>
+        <div><div class="disp y" id="rm" style="font-size:190px">−0</div><div style="font-size:40px;margin-top:8px" class="g">unfollowed</div></div>
+      </div>
+      <svg class="abs" width="788" height="90" viewBox="0 0 788 90" style="left:56px;top:420px;overflow:visible">
+        <path id="spark" d="M0 70 C 60 66 90 50 140 56 S 240 30 300 40 S 400 60 450 34 S 560 20 610 26 S 720 8 788 12" fill="none" stroke="#3DDC97" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div></div>
+
+  <!-- ===== S6 WHY + END ===== -->
+  <div class="scene" id="s6"><div class="layer" id="s6cam">
+    <div class="abs" id="whyG" style="left:0;top:0;width:1920px;height:1080px">
+      <div class="abs disp center" id="why1" style="top:330px;font-size:116px;color:var(--fg)"></div>
+      <div class="abs serif center mint" id="why2" style="top:500px;font-size:150px"></div>
+    </div>
+    <div class="abs" id="endG" style="left:0;top:0;width:1920px;height:1080px;opacity:0">
+      <div class="abs center" style="top:300px">
+        <svg class="bell" width="130" height="130" viewBox="0 0 100 100" style="margin-right:24px;margin-top:-24px"><path d="M50 12 C 32 12 24 26 24 42 L 24 60 L 16 72 L 84 72 L 76 60 L 76 42 C 76 26 68 12 50 12 Z" fill="#FFD60A"/><path d="M40 80 C 42 88 58 88 60 80 Z" fill="#FFD60A"/><circle cx="74" cy="24" r="13" fill="#141416"/><rect x="66" y="21.5" width="16" height="5" rx="2.5" fill="#FFD60A"/></svg><span class="disp" style="font-size:150px;color:var(--fg)">Unfollow <span class="y">Alerts</span></span>
+      </div>
+      <div class="abs ui center" id="cta" style="top:540px;font-size:70px;font-weight:700;color:var(--fg);letter-spacing:-0.02em">Would you turn it on?</div>
+      <div class="abs mono center g" id="reply" style="top:650px;font-size:40px;letter-spacing:.08em">Reply yes / no</div>
+      <div class="abs ui center g" style="top:965px;font-size:28px;opacity:.85">Fan concept · not an official X feature</div>
+    </div>
+  </div></div>
+
+  <div id="vig"></div><div id="grain"></div><div id="flash"></div>
+</div>
+
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const P=(t,a,b)=>clamp((t-a)/(b-a));
+const E={ outCubic:x=>1-Math.pow(1-x,3), inCubic:x=>x*x*x, inOut:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,
+  outQuint:x=>1-Math.pow(1-x,5), outBack:x=>{const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)} };
+const $=id=>document.getElementById(id);
+function rng(seed){return ()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646}}
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+
+/* word-by-word text: segments = [[text, className], ...] */
+function setWords(el,segs){ el.innerHTML=segs.map(([s,c])=>s.split(' ').map(w=>`<span class="w ${c||''}">${w}</span>`).join(' ')).join(' '); }
+function reveal(el,t,t0){ let s=t0; el.querySelectorAll('.w').forEach(sp=>{ const p=E.outCubic(P(t,s,s+.34));
+  sp.style.opacity=p.toFixed(3); sp.style.transform=`translateY(${((1-p)*24).toFixed(1)}px)`; sp.style.filter=`blur(${((1-p)*6).toFixed(2)}px)`;
+  s+=.07+.022*sp.textContent.length; }); }
+function fadeEl(el,o,{x=0,y=0,z=0,s=1,ry=0}={}){ el.style.opacity=o.toFixed(4); el.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateY(${ry}deg) scale(${s})`; }
+
+/* ---------- build ---------- */
+let WALL=[]; const QIDX=[1,4,9,14,17];
+function build(){
+  setWords($('line1'),[['Someone just'],['unfollowed','y'],['you.']]);
+  setWords($('g1'),[["X won't tell you."]]);
+  setWords($('g2'),[['So you'],['guess.','y']]);
+  setWords($('hl1'),[['The second']]);
+  setWords($('hl2'),[['it happens.']]);
+  setWords($('rc'),[['Plus a weekly'],['recap.','y']]);
+  setWords($('why1'),[['Not to chase anyone.']]);
+  setWords($('why2'),[['To learn what lands.']]);
+  // anonymous follower wall: 24 avatars at 3 depths, keeping the text box clear
+  const r=rng(5), init='JKALMRTSNBCDEFGHPWVZOIQU'; let h=''; WALL=[];
+  const slots=[]; for(let row=0;row<5;row++) for(let col=0;col<8;col++) slots.push([col,row]);
+  let n=0;
+  for(const [col,row] of slots){
+    // grid is laid out in SCREEN space, then pushed back along the view ray to its depth
+    const sx=90+col*250+(row%2)*110+r()*40, sy=70+row*220+r()*40;
+    if(n>=40) break;
+    const z=[-1100,-600,-250,80][n%4], s=120+r()*50, f=1900/(1900-z), ss=s*f;
+    if(sx+ss>330&&sx<1540&&sy+ss>330&&sy<740) continue;   // keep the text box clear (on-screen size)
+    const q=QIDX.includes(n), x=960+(sx-960)/f, y=486+(sy-486)/f;
+    const shade=['#2B2C32','#303138','#35363E','#2E2F36'][n%4];
+    WALL.push({x,y,z,s,q});
+    h+=`<div class="abs wa" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px"><div class="avatar" style="width:${s.toFixed(0)}px;height:${s.toFixed(0)}px;font-size:${(s*.36).toFixed(0)}px;background:${shade};color:#8D8D96;border:1.5px solid #3A3B42">${init[n%24]}${init[(n*7+3+Math.floor(n/24)*5)%24]}</div>${q?`<div class="abs qm" style="left:${(s*.62).toFixed(0)}px;top:${(-s*.12).toFixed(0)}px;width:84px;height:84px;border-radius:50%;background:var(--y);color:#141416;font-family:var(--disp);font-weight:800;font-size:60px;display:flex;align-items:center;justify-content:center;opacity:0">?</div>`:''}</div>`;
+    n++;
+  }
+  $('wall').innerHTML=h;
+}
+
+/* ---------- scenes ---------- */
+function s1(t){
+  const p=P(t,TL.tickDrop,TL.tickDrop+.32), q=E.outCubic(p);
+  $('d4').style.transform=`translateY(${(-q*120).toFixed(1)}px)`; $('d4').style.opacity=(1-p).toFixed(3); $('d4').style.filter=`blur(${(Math.sin(Math.PI*p)*5).toFixed(2)}px)`;
+  $('d3').style.transform=`translateY(${((1-q)*120).toFixed(1)}px)`; $('d3').style.opacity=p.toFixed(3); $('d3').style.filter=`blur(${(Math.sin(Math.PI*p)*5).toFixed(2)}px)`;
+  const m=P(t,TL.tickDrop,TL.tickDrop+1.2);
+  fadeEl($('minus1'), t<TL.tickDrop?0: Math.min(1,m*6)*(1-E.inCubic(P(t,TL.tickDrop+.7,TL.tickDrop+1.25))), {y:-70*E.outCubic(m), z:60});
+  reveal($('line1'),t,TL.line1);
+  const w=E.outCubic(P(t,TL.who,TL.who+.45));
+  fadeEl($('who'),w,{z:lerp(-260,0,w)}); $('who').style.filter=`blur(${((1-w)*10).toFixed(2)}px)`;
+}
+function s2(t){
+  document.querySelectorAll('#wall .wa').forEach((el,i)=>{ const a=WALL[i];
+    el.style.transform=`translate3d(0,0,${a.z}px)`;
+    const qm=el.querySelector('.qm'); if(qm){ const k=WALL.slice(0,i).filter(w=>w.q).length; const pp=E.outBack(P(t,TL.wall+.5+k*.3,TL.wall+.85+k*.3)); qm.style.opacity=clamp(pp*2).toFixed(3); qm.style.transform=`scale(${Math.max(0,pp).toFixed(3)})`; }
+  });
+  reveal($('g1'),t,TL.wall); reveal($('g2'),t,TL.wall+1.15);
+}
+function s3(t){
+  const a=E.outCubic(P(t,TL.intro,TL.intro+.45)); fadeEl($('intro'),a,{y:(1-a)*16});
+  const b=E.outCubic(P(t,TL.title,TL.title+.6)); fadeEl($('title'),b,{z:lerp(-300,0,b)}); $('title').style.filter=`blur(${((1-b)*8).toFixed(2)}px)`;
+  const c=E.outCubic(P(t,TL.tag,TL.tag+.45)); fadeEl($('tag'),c,{y:(1-c)*12});
+}
+let UL=null;
+function s4(t){
+  // phone settles from a slight yaw to flat before anything must be read
+  const ys=E.inOut(P(t,TL.FL[3]+.3,TL.tabs-.1));
+  $('phone').style.transform=`rotateY(${lerp(10,0,ys).toFixed(3)}deg)`;
+  if(!UL){ const a=$('tAll'),u=$('tUnf'); UL={x0:a.offsetLeft,w0:a.offsetWidth,x1:u.offsetLeft,w1:u.offsetWidth}; }
+  const k=E.inOut(P(t,TL.tabs,TL.tabs+.4));
+  $('uline').style.left=lerp(UL.x0,UL.x1,k).toFixed(1)+'px'; $('uline').style.width=lerp(UL.w0,UL.w1,k).toFixed(1)+'px';
+  $('tAll').style.color=k>.5?'#A3A3AB':'#F5F5F0'; $('tUnf').style.color=k>.5?'#F5F5F0':'#A3A3AB';
+  $('listAll').style.opacity=(1-P(t,TL.tabs+.1,TL.tabs+.3)).toFixed(3);
+  $('listUnf').style.opacity=P(t,TL.tabs+.3,TL.tabs+.5).toFixed(3);
+  const ri=E.outCubic(P(t,TL.rowIn,TL.rowIn+.45));
+  $('mrow').style.transform=`translateY(${((1-ri)*-170).toFixed(1)}px)`; $('mrow').style.opacity=ri.toFixed(3);
+  $('srow').style.transform=$('jrow').style.transform=`translateY(${((1-ri)*-170).toFixed(1)}px)`;
+  // headline, then hand the right side over to the detail card
+  reveal($('hl1'),t,TL.headline); reveal($('hl2'),t,TL.headline+.55);
+  $('hl').style.opacity=(1-P(t,TL.lift,TL.lift+.3)).toFixed(3);
+  // detail card lifts out of the row toward camera, arcs right and lands
+  const L=P(t,TL.lift,TL.lift+1.0), q=E.inOut(L);
+  const dx=lerp(-814,0,q), dy=lerp(96,0,q), z=320*Math.sin(Math.PI*q);
+  const det=$('det'); det.style.opacity=(t<TL.lift?0:clamp(L*8)).toFixed(3);
+  det.style.transform=`translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${(-8*Math.sin(Math.PI*q)).toFixed(2)}deg) scale(${lerp(.745,1,q).toFixed(4)})`;
+  det.style.clipPath=`inset(0 0 ${((1-q)*70).toFixed(2)}% 0 round 36px)`;
+  $('detIn').style.opacity='1';
+  $('mrow').style.background='#16171B';
+  const mo=L>0? lerp(1,0,clamp(L/.15)) : 1;
+  for(const ch of $('mrow').children) ch.style.opacity=mo.toFixed(3);
+  [['r1',TL.chip1],['r2',TL.chip2],['r3',TL.chip3]].forEach(([id,c])=>{ const p=E.outCubic(P(t,c,c+.4));
+    fadeEl($(id),t<c?0:p,{y:(1-p)*22}); });
+}
+function s5(t){
+  reveal($('rc'),t,TL.recap-.15);
+  const a=E.outCubic(P(t,TL.FL[4]+.15,TL.FL[4]+.6)); fadeEl($('rcard'),a,{z:lerp(-200,0,a)});
+  const c=E.outCubic(P(t,TL.recap+.1,TL.recap+.9));
+  $('rp').textContent='+'+Math.round(42*c); $('rm').textContent='−'+Math.round(3*c);
+  const sp=$('spark'); if(!sp.dataset.L){ sp.dataset.L=sp.getTotalLength(); sp.style.strokeDasharray=sp.dataset.L; }
+  sp.style.strokeDashoffset=(+sp.dataset.L*(1-E.inOut(P(t,TL.recap,TL.recap+1.1)))).toFixed(1);
+}
+function s6(t){
+  reveal($('why1'),t,TL.why1); reveal($('why2'),t,TL.why2);
+  const out=E.inOut(P(t,TL.endcard-.15,TL.endcard+.35));
+  fadeEl($('whyG'),1-out,{y:-60*out});
+  const e=E.outCubic(P(t,TL.endcard+.15,TL.endcard+.7));
+  fadeEl($('endG'),e,{z:lerp(-220,0,e)}); $('endG').style.filter=`blur(${((1-e)*8).toFixed(2)}px)`;
+  const c=E.outCubic(P(t,TL.endcard+.8,TL.endcard+1.2)); fadeEl($('cta'),c,{y:(1-c)*18});
+  const r=E.outCubic(P(t,TL.endcard+1.4,TL.endcard+1.8)); fadeEl($('reply'),r,{y:(1-r)*14});
+}
+
+/* ===================== 3D CAMERA (same engine as "Let's Connect") ===================== */
+const PERSP=1900, ROOTS=['s1','s2','s3','s4','s5','s6'];
+const ANCH=[{x:0,y:0,z:0},{x:0,y:0,z:-2800},{x:0,y:0,z:-5600},{x:900,y:0,z:-8400},{x:2500,y:0,z:-11000},{x:2500,y:-700,z:-10100}];
+const BACK=[110,120,90,100,80,70];
+const T0=k=>TL.FL[k], T1=k=>TL.FL[k]+TL.TR;
+function hold(i,t){
+  const n=ROOTS.length, A=ANCH[i], arrive=i?T1(i):0, leave=i<n-1?T0(i+1):TL.total;
+  const p=E.outCubic(P(t,arrive,leave));
+  let ex=0,ez=0; if(i===3){ const q=E.inOut(P(t,TL.lift,TL.lift+1.0)); ex=120*q; ez=-90*q; }
+  if(i===1) ex=lerp(-60,60,p);
+  return {x:A.x+ex,y:A.y,z:A.z+BACK[i]*(1-p)+ez,yaw:0};
+}
+function camAt(t){
+  const n=ROOTS.length;
+  for(let i=0;i<n;i++){
+    const leave=i<n-1?T0(i+1):1e9;
+    if(t<=leave && (i===0||t>=T1(i))) return hold(i,t);
+    if(i<n-1 && t>leave && t<T1(i+1)){
+      const a=hold(i,leave), b=hold(i+1,T1(i+1)), q=E.inOut(P(t,leave,T1(i+1)));
+      const bank = i===2? 4*Math.sin(Math.PI*q) : i===3? -7*Math.sin(Math.PI*q) : 0;
+      return {x:lerp(a.x,b.x,q),y:lerp(a.y,b.y,q),z:lerp(a.z,b.z,q),yaw:bank};
+    }
+  }
+  return hold(n-1,t);
+}
+let MOTES=null;
+function buildDust(){
+  const r=rng(29); let h=''; MOTES=[];
+  for(let i=0;i<40;i++){ const m={x:-1000+r()*4800, y:-700+r()*2200, z:900-r()*13500, s:7+r()*12, a:.5+r()*.35}; MOTES.push(m);
+    h+=`<div class="abs mote" style="left:0;top:0;width:${m.s*3}px;height:${m.s*3}px;margin:-${m.s*1.5}px 0 0 -${m.s*1.5}px;border-radius:50%;background:radial-gradient(circle, rgba(140,140,152,.9) 0, rgba(110,110,122,.35) ${m.s*0.5}px, rgba(110,110,122,0) ${m.s*1.5}px)"></div>`; }
+  $('dustcam').innerHTML=h;
+}
+function camCSS(c,A){ return `rotateY(${c.yaw.toFixed(3)}deg) translate3d(${(A.x-c.x).toFixed(2)}px,${(A.y-c.y).toFixed(2)}px,${(A.z-c.z).toFixed(2)}px)`; }
+function applyCamera(t){
+  const c=camAt(t), eyeZ=c.z+PERSP, n=ROOTS.length;
+  ROOTS.forEach((id,k)=>{
+    const root=$(id), layer=$(id+'cam'), A=ANCH[k];
+    let o = k===0? 1 : (t<T0(k)? 0 : E.outCubic(P(t,T0(k),T0(k)+.55)));
+    if(k<n-1){ const s0=T0(k+1), s1=T1(k+1); if(t>=s1) o=0; else if(t>s0) o*= 1-E.outCubic(P(t,s0,s0+.45)); }
+    const d=eyeZ-A.z; o*= clamp((d-460)/300);
+    root.style.visibility = o>.002? 'visible':'hidden';
+    root.style.opacity = o.toFixed(4);
+    const blur = (k>0 && t<T1(k))? 4*(1-P(t,T1(k)-.3,T1(k))) : 0;
+    root.style.filter = `blur(${blur.toFixed(2)}px)`;
+    root.style.zIndex = String(10+Math.round(100000-d));
+    layer.style.transformOrigin=`960px 486px ${PERSP}px`;
+    layer.style.transform=camCSS(c,A);
+  });
+  const dl=$('dustcam'); dl.style.transformOrigin=`960px 486px ${PERSP}px`; dl.style.transform=camCSS(c,{x:0,y:0,z:0});
+  document.querySelectorAll('.mote').forEach((el,i)=>{ const m=MOTES[i]; const d=eyeZ-m.z;
+    const o=m.a*clamp((d-350)/400)*clamp((7000-d)/3000);
+    el.style.visibility=o>.002?'visible':'hidden'; el.style.opacity=o.toFixed(3);
+    el.style.transform=`translate3d(${m.x}px,${m.y}px,${m.z}px)`; });
+}
+
+window.renderFrame=(t)=>{
+  s1(t); s2(t); s3(t); s4(t); s5(t); s6(t);
+  applyCamera(t);
+  $('flash').style.opacity=P(t,TL.total-.5,TL.total).toFixed(3);
+};
+window.getTotal=()=>TL.total;
+window.setTiming=()=>{};
+build(); buildDust();
+document.fonts.ready.then(()=>{ window.__ready=true; renderFrame(0); });
+</script>
+</body>
+</html>
