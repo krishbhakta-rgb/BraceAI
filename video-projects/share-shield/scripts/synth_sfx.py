@@ -154,4 +154,55 @@ padL *= env; padR *= env
 wl = reverb(padL, 2.0, 31, 5000)[: len(t)]; wr = reverb(padR, 2.0, 32, 5000)[: len(t)]
 sw = np.stack([padL + wl * 0.35, padR + wr * 0.35], 1)
 sf.write(f"{OUT}/swell.wav", norm(fade(sw, 0.01, 0.1), -2), SR, subtype="PCM_16")
+
+# ---- chime: soft two-tone notification bell (1320 -> 1760 Hz), light reverb, stereo ----
+def bell(f0, dur, decay):
+    t = T(dur)
+    env = (1 - np.exp(-t / 0.0025)) * np.exp(-t / decay)
+    s = (np.sin(2 * np.pi * f0 * t) + 0.22 * np.sin(2 * np.pi * 2.0 * f0 * t) * np.exp(-t / (decay * 0.35))
+         + 0.08 * np.sin(2 * np.pi * 2.76 * f0 * t) * np.exp(-t / (decay * 0.2)))
+    return s * env
+D = 0.95
+t = T(D)
+ch = np.zeros(len(t))
+b1 = bell(1320, 0.8, 0.22); ch[: len(b1)] += b1
+o = int(0.11 * SR); b2 = bell(1760, D - 0.11, 0.26); ch[o: o + len(b2)] += b2 * 0.9
+cL = ch + reverb(ch, 0.9, seed=41, dark=7000)[: len(t)] * 0.14
+cR = ch + reverb(ch, 0.9, seed=42, dark=7000)[: len(t)] * 0.14
+chime = np.stack([cL, cR], 1) * np.clip((D - t) / 0.25, 0, 1)[:, None]
+sf.write(f"{OUT}/chime.wav", norm(fade(chime, 0.0005, 0.03)), SR, subtype="PCM_16")
+
+# ---- click: crisp trackpad click (~40 ms): down-click + tiny release ----
+t = T(0.04)
+def clk(t0, amp, f):
+    tt = np.clip(t - t0, 0, None); on = (t >= t0)
+    nz = hp(rng.standard_normal(len(t)), 2500, 4) * np.exp(-tt / 0.0007)
+    body = np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.003)
+    return (nz * 0.7 + body * 0.6) * on * amp
+click = clk(0.0, 1.0, 1900) + clk(0.022, 0.35, 2600)
+sf.write(f"{OUT}/click.wav", norm(fade(click, 0.0002, 0.004)), SR, subtype="PCM_16")
+
+# ---- stack: airy swoosh that settles into a soft tap (~0.5 s), R->center ----
+D = 0.5
+t = T(D)
+env = lambda tt: np.clip(tt / 0.3, 0, 1) ** 1.6 * np.clip((0.42 - tt) / 0.12, 0, 1) + 1e-4
+x = shaped_noise(D, lambda tt: 700 + 2600 * np.clip(tt / 0.32, 0, 1) ** 1.3,
+                 lambda tt: 0.8 + 0 * tt, env, 51)
+x = lp(x, 7000)
+tap_t = 0.33
+tt = np.clip(t - tap_t, 0, None)
+settle = (np.sin(2 * np.pi * 520 * tt) * 0.5 + np.sin(2 * np.pi * 780 * tt) * 0.25) * np.exp(-tt / 0.03) * (t >= tap_t)
+settle += lp(rng.standard_normal(len(t)), 2200) * np.exp(-tt / 0.006) * (t >= tap_t) * 0.35
+st = x / np.max(np.abs(x)) + settle * 0.55
+st = st + reverb(st, 0.4, seed=52, dark=6000)[: len(t)] * 0.12
+stk = pan(st, 0.75 - 0.25 * np.clip(t / 0.33, 0, 1))
+sf.write(f"{OUT}/stack.wav", norm(fade(stk, 0.002, 0.03)), SR, subtype="PCM_16")
+
+# ---- toggle: tiny pitched UI tick (~60 ms), upward blip ----
+t = T(0.06)
+f = 1500 + 700 * (1 - np.exp(-t / 0.006))
+tg = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.012) * (1 - np.exp(-t / 0.0006))
+tg += hp(rng.standard_normal(len(t)), 4000, 4) * np.exp(-t / 0.0006) * 0.4
+tg = lp(tg, 9000)
+sf.write(f"{OUT}/toggle.wav", norm(fade(tg, 0.0002, 0.008)), SR, subtype="PCM_16")
 print("ok")
