@@ -566,8 +566,8 @@ K(TL.crashOut, Sx(A_WIDGET, 12.6, 0.03, 1.24, 30, 0.35));
 K(TL.crashOut + TL.CR, Sx(V(0, 0.4, -3.5), 33, -0.42, 0.88, 30, 1.0), 'crash');
 // S2: speed ramp toward the slot as the paper feeds (fast in, slow-mo out)
 K(TL.printStart, Sx(V(0, 0.4, -4.5), 31.5, -0.45, 0.86, 30, 1.0));
-K(TL.printStart + 0.45, Sx(V(1.5, 0.6, -13.5), 25, -0.78, 0.50, 30, 1.0), 'out');
-K(TL.crashIn, Sx(V(1.8, 0.6, -15.5), 23.2, -0.86, 0.47, 30, 1.0));
+K(TL.printStart + 0.45, Sx(V(-0.6, 0.6, -15.8), 26, -0.80, 0.50, 30, 1.0), 'out');
+K(TL.crashIn, Sx(V(-0.9, 0.6, -18.2), 24.5, -0.86, 0.47, 30, 1.0));
 // S3: crash in to the receipt, macro push along it with speed-ramped slides
 K(TL.crashIn + TL.CI, Sx(B_INSTA, 13.6, -0.07, 1.02, 30, 0.3), 'crash');
 K(TL.ramp1, Sx(B_INSTA.clone().add(V(0, 0, -0.2)), 12.9, -0.04, 1.03, 30, 0.3));

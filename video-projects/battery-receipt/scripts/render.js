@@ -6,7 +6,7 @@
 // Usage:
 //   node scripts/render.js frames [fps=30] [workers=2]     -> renders/frames/%05d.png
 //   node scripts/render.js stills t1 t2 ...                -> renders/previews/still_<t>.png
-// Env: SUBFRAMES (default 6, 0/1 = off), BLUR_PX (default 10), T_START/T_END (partial range), DSF (device scale).
+// Env: SUBFRAMES (default 6 = minimum per blurred frame, scaled up to 3x with speed; 0/1 = off), BLUR_PX (default 10), T_START/T_END (partial range), DSF (device scale).
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -40,7 +40,9 @@ async function openPage(browser, url) {
 async function draw(page, t, fps) {
   return page.evaluate(([t, fps, SUB, BLUR_PX]) => new Promise(r => {
     const m = window.motionAt(t, fps);
-    if (SUB > 1 && m > BLUR_PX) window.renderFrameBlur(t, SUB, 0.5 / fps);   // 180 deg shutter = half a frame
+    // adaptive: enough sub-frames that each step moves <= ~6 px (no strobing), from SUB up to 3*SUB
+    const n = Math.min(SUB * 3, Math.max(SUB, Math.ceil(m * 0.5 / 6)));
+    if (SUB > 1 && m > BLUR_PX) window.renderFrameBlur(t, n, 0.5 / fps);   // 180 deg shutter = half a frame
     else window.renderFrame(t);
     requestAnimationFrame(() => requestAnimationFrame(() => r(m)));
   }), [t, fps, SUB, BLUR_PX]);
