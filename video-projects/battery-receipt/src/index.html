@@ -1,0 +1,699 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Battery Receipt</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<script src="vo_data.js"></script>
+<script src="timeline.js"></script>
+<script type="importmap">
+{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}
+</script>
+<style>
+:root{
+  --noir:#0B0B0C; --red:#FF3B2F; --chrome:#C9CDD2; --paper:#F4F1EA; --grey:#8E9196;
+  --disp:'Big Shoulders Display',sans-serif; --cap:'Familjen Grotesk',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--noir)}
+body{font-synthesis:none;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden;background:var(--noir)}
+#gl,#acc{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#acc{display:none}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 75% at 50% 48%,rgba(0,0,0,0) 58%,rgba(0,0,0,.42) 100%)}
+.ov{position:absolute;pointer-events:none}
+#chip{right:34px;top:30px;font:600 40px/1 var(--cap);color:var(--chrome);padding:12px 24px 13px;border-radius:999px;
+  border:2px solid rgba(201,205,210,.38);background:rgba(11,11,12,.72);letter-spacing:0}
+#chip i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--red);margin-right:12px;vertical-align:4px}
+#title{left:118px;top:150px;font:800 168px/0.9 var(--disp);color:var(--paper);letter-spacing:-0.005em;white-space:nowrap}
+#title .m{display:block;overflow:hidden;padding-bottom:10px}
+#title .m span{display:inline-block}
+#title .r{color:var(--red)}
+#cap{left:0;width:1920px;bottom:70px;text-align:center;white-space:nowrap;font:600 60px/1.1 var(--cap);color:#fff;letter-spacing:-0.005em;
+  text-shadow:0 2px 18px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.6)}
+#cap .cw{display:inline-block;margin:0 .12em}
+#cap .k.on{color:var(--red)}
+#end{left:120px;top:0;height:1080px;display:flex;flex-direction:column;justify-content:center;opacity:0}
+#end .t{font:800 158px/0.9 var(--disp);color:var(--paper);letter-spacing:-0.005em;white-space:nowrap}
+#end .t b{font-weight:800;color:var(--red)}
+#end .q{font:600 68px/1.1 var(--cap);color:#fff;margin-top:34px;white-space:nowrap}
+#end .s{font:500 40px/1.2 var(--cap);color:var(--grey);margin-top:26px;white-space:nowrap}
+#end .m{display:block;overflow:hidden;padding-bottom:8px}
+#end .m>span{display:inline-block}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <canvas id="acc" width="1920" height="1080"></canvas>
+  <div id="vig"></div>
+  <div class="ov" id="title"><span class="m"><span id="t1">Battery</span></span><span class="m"><span id="t2">Receipt<span class="r">.</span></span></span></div>
+  <div class="ov" id="cap"></div>
+  <div class="ov" id="end">
+    <span class="m"><span class="t" id="e1">Battery Receipt<b>.</b></span></span>
+    <span class="m"><span class="q" id="e2">Would you read yours?</span></span>
+    <span class="m"><span class="s" id="e3">Concept · not an Apple feature</span></span>
+  </div>
+  <div class="ov" id="chip"><i></i>Concept</div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const TL = window.TL;
+// ---------------------------------------------------------------- helpers
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, u) => a + (b - a) * u;
+const P = (t, a, b) => clamp((t - a) / (b - a));
+const E = {
+  lin: u => u,
+  io: u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2,            // travel (.65,0,.35,1)-like
+  out: u => 1 - Math.pow(1 - u, 3),                                               // entrance
+  outExpo: u => u >= 1 ? 1 : 1 - Math.pow(2, -9 * u),
+  quint: u => u < .5 ? 16 * u ** 5 : 1 - Math.pow(-2 * u + 2, 5) / 2,            // whip: all speed in the middle
+  crash: u => { const s = 1.05; const v = u - 1; return 1 + (s + 1) * v * v * v + s * v * v; },  // ~4 % overshoot
+  ramp: u => { const a = .82; return u - a * Math.sin(2 * Math.PI * u) / (2 * Math.PI); },        // slow-fast-slow speed ramp
+};
+const outCubicBezier = u => 1 - Math.pow(1 - u, 4);   // ~cubic-bezier(.22,1,.36,1)
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const $ = id => document.getElementById(id);
+
+// ---------------------------------------------------------------- renderer / scene
+const canvas = $('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(1920, 1080, false);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = true;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const MAXANI = renderer.capabilities.getMaxAnisotropy();
+
+const scene = new THREE.Scene();
+const NOIR = new THREE.Color('#0B0B0C');
+scene.background = NOIR.clone();
+scene.fog = new THREE.Fog(0x0b0b0c, 70, 170);
+
+// studio environment for reflections: black room, one big softbox, two white strips, one red strip
+{
+  const env = new THREE.Scene();
+  env.background = new THREE.Color(0x020203);
+  const panel = (w, h, col, k, pos, look) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide }));
+    m.position.set(...pos); m.lookAt(...look); env.add(m);
+  };
+  panel(26, 14, 0xfff6ec, 5.0, [-4, 20, 4], [0, 0, 0]);          // overhead softbox
+  panel(3, 22, 0xffffff, 4.0, [-22, 6, -6], [0, 4, 0]);          // left strip
+  panel(2.4, 18, 0xffffff, 2.2, [16, 7, 18], [0, 4, 0]);         // front-right strip
+  panel(2.2, 20, 0xff3b2f, 6.0, [20, 6, -16], [0, 4, 0]);        // red strip (rim reflections)
+  panel(40, 3, 0xff3b2f, 1.2, [0, 1.2, -30], [0, 2, 0]);         // red floor-line glow behind
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(env, 0.035).texture;
+  pm.dispose();
+}
+
+// lights
+const key = new THREE.SpotLight(0xfff2e6, 11000, 0, 0.34, 0.8, 2);
+key.position.set(-20, 46, 18); key.target.position.set(0, 0, -6);
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.00012; key.shadow.normalBias = 0.02;
+key.shadow.camera.near = 20; key.shadow.camera.far = 110;
+scene.add(key, key.target);
+const rim = new THREE.SpotLight(0xff3b2f, 1500, 0, 0.62, 1.0, 2);
+rim.position.set(26, 5, -34); rim.target.position.set(0, 3.5, -4);
+const haze = new THREE.SpotLight(0xff3b2f, 9000, 0, 0.7, 1.0, 2);
+haze.position.set(0, 70, -150); haze.target.position.set(0, 0, -95); scene.add(haze, haze.target);
+const rim2 = new THREE.SpotLight(0xdfe6f0, 2200, 0, 0.3, 0.9, 2);
+rim2.position.set(-30, 9, -26); rim2.target.position.set(0, 1, -2); scene.add(rim2, rim2.target); scene.add(rim, rim.target);
+const fill = new THREE.HemisphereLight(0x9aa3b0, 0x0b0b0c, 0.25); scene.add(fill);
+const sweep = new THREE.SpotLight(0xffffff, 900, 0, 0.18, 1.0, 2);     // ambient: a soft pool that drifts over the floor
+sweep.position.set(0, 60, 0); scene.add(sweep, sweep.target);
+
+// floor
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(600, 600),
+  new THREE.MeshPhysicalMaterial({ color: 0x070708, roughness: 0.78, metalness: 0.0, clearcoat: 0.0, envMapIntensity: 0.4 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+// ---------------------------------------------------------------- textures (canvas, >= 2x)
+await document.fonts.ready;
+await Promise.all(['700 100px "IBM Plex Mono"', '500 80px "IBM Plex Mono"', '400 64px "IBM Plex Mono"', '600 60px Inter', '700 60px Inter',
+  '500 60px Inter', '400 60px Inter', '700 100px "Familjen Grotesk"', '600 60px "Familjen Grotesk"', '800 100px "Big Shoulders Display"'].map(f => document.fonts.load(f)));
+
+function tex(cv) {
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = MAXANI;
+  t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; return t;
+}
+
+// ---- receipt (58 mm thermal paper, 24 px/mm) ----
+const PXMM = 24, RW = 58 * PXMM;
+const R = { blocks: {} };
+function drawReceipt() {
+  const lines = []; let y = 14;  // mm from the tip
+  const L = (o) => { lines.push({ ...o, y }); y += o.adv; };
+  L({ k: 'c', txt: 'BATTERY RECEIPT', f: '700 118px "IBM Plex Mono"', adv: 8.4 });
+  L({ k: 'c', txt: 'who used your battery today', f: '500 62px "IBM Plex Mono"', adv: 5.2 });
+  L({ k: 'c', txt: 'Thu 27 Nov · 07:02–23:47', f: '400 62px "IBM Plex Mono"', adv: 6.0 });
+  L({ k: 'dash', adv: 6.5 });
+  const b = (name, l, p, subs, red) => {
+    const y0 = y; L({ k: 'row', l, r: p, f: '700 100px "IBM Plex Mono"', adv: 6.0, red });
+    subs.forEach(s => L({ k: 'sub', txt: s, f: '500 80px "IBM Plex Mono"', adv: 4.6 }));
+    if (name) R.blocks[name] = [y0 - 4.8, y - 1.0];
+    y += 4.2;
+  };
+  b('insta', 'Instagram', '41%', ['mostly while your', 'screen was off'], true);
+  b('maps', 'Maps', '18%', ['you were lost.', 'fair.']);
+  b('game', 'Puzzle Kingdom', '12%', ['not opened in', '3 weeks']);
+  b(null, 'Messages', '9%', []); y -= 3.0;
+  b(null, 'Screen, system', '20%', []);
+  L({ k: 'dash', adv: 6.0 });
+  L({ k: 'row', l: 'TOTAL', r: '100%', f: '700 100px "IBM Plex Mono"', adv: 8.5 });
+  L({ k: 'dash', adv: 6.5 });
+  L({ k: 'c', txt: 'Worst offender', f: '500 72px "IBM Plex Mono"', adv: 6.2 });
+  L({ k: 'c', txt: 'INSTAGRAM', f: '700 110px "IBM Plex Mono"', adv: 8.0, red: true });
+  L({ k: 'c', txt: 'Fix: stop background', f: '500 72px "IBM Plex Mono"', adv: 5.0 });
+  L({ k: 'c', txt: 'refresh · saves ~2 h', f: '500 72px "IBM Plex Mono"', adv: 8.0 });
+  L({ k: 'bar', adv: 15 });
+  L({ k: 'c', txt: 'thank you for charging', f: '400 62px "IBM Plex Mono"', adv: 12 });
+  const H = Math.ceil(y * PXMM);
+  const cv = document.createElement('canvas'); cv.width = RW; cv.height = H;
+  const c = cv.getContext('2d');
+  c.fillStyle = '#F4F1EA'; c.fillRect(0, 0, RW, H);
+  const r = rng(7);
+  for (let i = 0; i < 2600; i++) {   // paper fibres + faint thermal speckle
+    c.fillStyle = `rgba(${150 + r() * 40},${140 + r() * 40},${120 + r() * 30},${0.04 + r() * 0.05})`;
+    c.fillRect(r() * RW, r() * H, 1 + r() * 6, 1 + r() * 2);
+  }
+  const ink = '#1C1B1A', red = '#D8261C', M = 3.2 * PXMM;
+  c.textBaseline = 'alphabetic';
+  for (const o of lines) {
+    const yy = o.y * PXMM;
+    if (o.k === 'c') { c.font = o.f; c.fillStyle = o.red ? red : ink; c.textAlign = 'center'; c.fillText(o.txt, RW / 2, yy); }
+    if (o.k === 'row') { c.font = o.f; c.textAlign = 'left'; c.fillStyle = ink; c.fillText(o.l, M, yy); c.textAlign = 'right'; c.fillStyle = o.red ? red : ink; c.fillText(o.r, RW - M, yy); }
+    if (o.k === 'sub') { c.font = o.f; c.textAlign = 'left'; c.fillStyle = '#3A3936'; c.fillText(o.txt, M + 2.4 * PXMM, yy); }
+    if (o.k === 'dash') { c.fillStyle = ink; for (let x = M; x < RW - M; x += 34) c.fillRect(x, yy - 3.2 * PXMM, 20, 5); }
+    if (o.k === 'bar') { c.fillStyle = ink; const rr = rng(3); let x = M + 40; while (x < RW - M - 40) { const w = 4 + Math.floor(rr() * 4) * 5; if (rr() > .35) c.fillRect(x, yy - 12 * PXMM, w, 10 * PXMM); x += w + 6 + Math.floor(rr() * 3) * 5; } }
+  }
+  R.H = H; R.len = H / PXMM / 10;   // cm
+  return tex(cv);
+}
+const receiptTex = drawReceipt();
+
+// ---- phone screen (iOS-like, 1179 x 2556 = 393 x 852 pt @3x) ----
+const SW = 1179, SH = 2556, S3 = 3;
+const scv = document.createElement('canvas'); scv.width = SW; scv.height = SH;
+const sc = scv.getContext('2d');
+const screenTex = tex(scv);
+let screenKey = '';
+function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function statusBar(c, pct, time) {
+  c.fillStyle = '#fff'; c.textBaseline = 'middle';
+  if (time) { c.font = '600 51px Inter'; c.textAlign = 'center'; c.fillText(time, 150, 82); }
+  // signal bars
+  for (let i = 0; i < 4; i++) { c.fillStyle = i < 2 ? '#fff' : 'rgba(255,255,255,.35)'; rrect(c, 830 + i * 19, 98 - 12 - i * 8, 13, 12 + i * 8, 3); c.fill(); }
+  // wifi
+  c.strokeStyle = '#fff'; c.lineWidth = 7; c.lineCap = 'round';
+  for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(944, 100, 12 + i * 12, -Math.PI * .75, -Math.PI * .25); c.stroke(); }
+  // battery (red sliver at 1 %)
+  c.lineWidth = 3.5; c.strokeStyle = 'rgba(255,255,255,.45)'; rrect(c, 994, 66, 78, 36, 11); c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.45)'; rrect(c, 1076, 77, 6, 14, 3); c.fill();
+  c.fillStyle = pct <= 10 ? '#FF3B30' : '#fff'; rrect(c, 999, 71, Math.max(7, 68 * pct / 100), 26, 7); c.fill();
+}
+function wallpaper(c) {
+  const g = c.createLinearGradient(0, 0, 0, SH); g.addColorStop(0, '#16161A'); g.addColorStop(.55, '#0E0E10'); g.addColorStop(1, '#2A0D0B');
+  c.fillStyle = g; c.fillRect(0, 0, SW, SH);
+  const rg = c.createRadialGradient(SW * .5, SH * 1.02, 40, SW * .5, SH * 1.02, SH * .55);
+  rg.addColorStop(0, 'rgba(255,59,47,.55)'); rg.addColorStop(1, 'rgba(255,59,47,0)'); c.fillStyle = rg; c.fillRect(0, 0, SW, SH);
+}
+function island(c) { c.fillStyle = '#000'; rrect(c, SW / 2 - 186, 33, 372, 110, 55); c.fill(); }
+function drawLock(alertK) {
+  const c = sc; wallpaper(c); statusBar(c, 1, null);
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = 'rgba(255,255,255,.92)';
+  c.font = '600 63px Inter'; c.fillText('Thursday 27 November', SW / 2, 330);
+  c.font = '700 330px Inter'; c.fillStyle = 'rgba(255,255,255,.96)';
+  c.save(); c.translate(SW / 2, 640); c.scale(1, 1.06); c.fillText('23:47', 0, 0); c.restore();
+  // lock-screen battery widget (ring + percentage)
+  const wx = SW / 2, wy = 830;
+  c.lineWidth = 14; c.strokeStyle = 'rgba(255,255,255,.22)'; c.beginPath(); c.arc(wx - 130, wy, 66, 0, Math.PI * 2); c.stroke();
+  c.strokeStyle = '#FF3B30'; c.lineCap = 'round'; c.beginPath(); c.arc(wx - 130, wy, 66, -Math.PI / 2, -Math.PI / 2 + 0.22); c.stroke();
+  c.fillStyle = '#fff'; c.font = '700 50px Inter'; c.textAlign = 'center'; c.fillText('1%', wx - 130, wy + 18);
+  c.textAlign = 'left'; c.font = '600 48px Inter'; c.fillText('iPhone', wx - 30, wy - 8);
+  c.fillStyle = '#FF453A'; c.fillText('4 min left', wx - 30, wy + 50);
+  // Live Activity (bottom of the lock screen): the concept's own card
+  if (alertK > 0) {
+    const ax = 42, aw = SW - 84, ay = 1560, ah = 560;
+    c.fillStyle = 'rgba(28,28,30,.94)'; rrect(c, ax, ay, aw, ah, 66); c.fill();
+    // battery glyph
+    const bx = ax + 70, by = ay + 92, bw = 250, bh = 120;
+    c.lineWidth = 10; c.strokeStyle = 'rgba(255,255,255,.5)'; rrect(c, bx, by, bw, bh, 32); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.5)'; rrect(c, bx + bw + 10, by + 38, 14, 44, 7); c.fill();
+    c.fillStyle = '#FF3B30'; rrect(c, bx + 14, by + 14, 26, bh - 28, 12); c.fill();
+    c.textAlign = 'left'; c.fillStyle = '#FF3B30'; c.font = '700 250px Inter'; c.fillText('1%', bx - 8, ay + 470);
+    c.fillStyle = '#fff'; c.font = '700 62px Inter'; c.fillText('Battery Receipt', ax + 560, ay + 150);
+    c.fillStyle = 'rgba(235,235,245,.7)'; c.font = '500 52px Inter';
+    c.fillText('Who ate it?', ax + 560, ay + 236); c.fillText('Printing now', ax + 560, ay + 306);
+    c.fillStyle = 'rgba(255,255,255,.16)'; rrect(c, ax + 560, ay + 400, aw - 640, 16, 8); c.fill();
+    c.fillStyle = '#FF3B30'; rrect(c, ax + 560, ay + 400, 60, 16, 8); c.fill();
+  }
+  // flashlight + camera buttons, home indicator
+  if (!alertK) { for (const x of [190, SW - 190]) { c.fillStyle = 'rgba(40,40,44,.75)'; c.beginPath(); c.arc(x, SH - 260, 75, 0, Math.PI * 2); c.fill(); }
+  c.fillStyle = '#fff'; rrect(c, 172, SH - 300, 36, 70, 10); c.fill();
+  rrect(c, SW - 230, SH - 285, 80, 56, 12); c.fill(); c.fillStyle = 'rgba(40,40,44,1)'; c.beginPath(); c.arc(SW - 190, SH - 257, 17, 0, Math.PI * 2); c.fill();
+  }
+  c.fillStyle = 'rgba(255,255,255,.9)'; rrect(c, SW / 2 - 210, SH - 40, 420, 15, 8); c.fill();
+  island(c);
+}
+function drawPrint(u) {   // u: print progress 0..1, then 1 = printed
+  const c = sc; c.fillStyle = '#000'; c.fillRect(0, 0, SW, SH);
+  const g = c.createRadialGradient(SW / 2, 1150, 30, SW / 2, 1150, 900); g.addColorStop(0, 'rgba(255,59,47,.20)'); g.addColorStop(1, 'rgba(255,59,47,0)');
+  c.fillStyle = g; c.fillRect(0, 0, SW, SH);
+  statusBar(c, 1, '23:47');
+  // big battery glyph
+  const bx = SW / 2 - 230, by = 820, bw = 460, bh = 210;
+  c.lineWidth = 14; c.strokeStyle = 'rgba(255,255,255,.55)'; rrect(c, bx, by, bw, bh, 52); c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.55)'; rrect(c, bx + bw + 16, by + 70, 22, 70, 10); c.fill();
+  c.fillStyle = '#FF3B30'; rrect(c, bx + 20, by + 20, 40, bh - 40, 22); c.fill();
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  c.fillStyle = '#fff'; c.font = '700 96px Inter'; c.fillText('1%', SW / 2, by + bh + 190);
+  c.font = '700 84px Inter'; c.fillText(u < 1 ? 'Printing receipt…' : 'Receipt printed', SW / 2, 1460);
+  c.font = '500 54px Inter'; c.fillStyle = 'rgba(235,235,245,.6)'; c.fillText('Who used your battery today', SW / 2, 1550);
+  c.fillStyle = 'rgba(255,255,255,.14)'; rrect(c, 200, 1660, SW - 400, 18, 9); c.fill();
+  c.fillStyle = '#FF3B30'; rrect(c, 200, 1660, Math.max(18, (SW - 400) * u), 18, 9); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.9)'; rrect(c, SW / 2 - 210, SH - 40, 420, 15, 8); c.fill();
+  island(c);
+}
+// Settings > Battery (iOS dark). k: 0 before tap, tap press 0..1, done 0..1
+function drawSettings(press, done) {
+  const c = sc; c.fillStyle = '#000'; c.fillRect(0, 0, SW, SH); statusBar(c, 1, '23:48');
+  c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  c.fillStyle = '#0A84FF'; c.font = '400 51px Inter'; c.fillText('‹ Settings', 40, 262);
+  c.fillStyle = '#fff'; c.font = '700 102px Inter'; c.fillText('Battery', 48, 420);
+  const X = 48, Wd = SW - 96;
+  const group = (y, h) => { c.fillStyle = '#1C1C1E'; rrect(c, X, y, Wd, h, 30); c.fill(); };
+  const sep = y => { c.fillStyle = 'rgba(84,84,88,.6)'; c.fillRect(X + 48, y, Wd - 48, 2); };
+  const sw = (x, y, on) => { c.fillStyle = on ? '#30D158' : '#39393D'; rrect(c, x, y, 153, 93, 46.5); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(on ? x + 106 : x + 47, y + 46.5, 40, 0, Math.PI * 2); c.fill(); };
+  // battery level row
+  group(490, 290);
+  c.fillStyle = '#fff'; c.font = '600 54px Inter'; c.fillText('Battery Percentage', X + 48, 600); sw(X + Wd - 190, 548, true);
+  sep(682); c.font = '400 54px Inter'; c.fillText('Low Power Mode', X + 48, 752 - 6); sw(X + Wd - 190, 690, false);
+  // Battery Receipt section
+  c.fillStyle = 'rgba(235,235,245,.6)'; c.font = '500 45px Inter'; c.fillText('BATTERY RECEIPT', X + 48, 880);
+  group(910, 1050);
+  c.fillStyle = 'rgba(235,235,245,.6)'; c.font = '500 48px Inter'; c.fillText('Worst offender today', X + 48, 1000);
+  c.fillStyle = '#fff'; c.font = '700 96px Inter'; c.fillText('Instagram', X + 48, 1112);
+  c.fillStyle = '#FF453A'; c.textAlign = 'right'; c.fillText('41%', X + Wd - 48, 1112); c.textAlign = 'left';
+  c.fillStyle = 'rgba(235,235,245,.78)'; c.font = '500 54px Inter'; c.fillText('Mostly while your screen was off', X + 48, 1196);
+  // usage bar
+  const segs = [[.41, '#FF453A'], [.18, '#8E8E93'], [.12, '#636366'], [.09, '#48484A'], [.20, '#2C2C2E']];
+  let bx = X + 48; const bw = Wd - 96;
+  segs.forEach(([f, col], i) => { c.fillStyle = col; rrect(c, bx, 1240, bw * f - 6, 30, 10); c.fill(); bx += bw * f; });
+  sep(1320);
+  // the action row (destructive red, like iOS)
+  if (press > 0) { c.fillStyle = `rgba(255,255,255,${0.14 * Math.sin(Math.PI * clamp(press))})`; c.fillRect(X, 1322, Wd, 300); }
+  if (done < 1) {
+    c.save(); c.globalAlpha = 1 - done;
+    c.fillStyle = '#FF453A'; c.font = '700 66px Inter'; c.fillText('Stop background refresh', X + 48, 1440);
+    c.fillStyle = 'rgba(235,235,245,.78)'; c.font = '500 54px Inter'; c.fillText('Instagram · saves ~2 h', X + 48, 1530);
+    c.restore();
+  }
+  if (done > 0) {
+    c.save(); c.globalAlpha = done;
+    c.fillStyle = '#fff'; c.font = '600 60px Inter'; c.fillText('Background refresh', X + 48, 1432);
+    c.fillStyle = 'rgba(235,235,245,.78)'; c.font = '500 54px Inter'; c.fillText('Instagram · off', X + 48, 1520);
+    sw(X + Wd - 190, 1395, false);
+    c.restore();
+  }
+  sep(1622);
+  // tomorrow estimate
+  c.fillStyle = 'rgba(235,235,245,.6)'; c.font = '500 48px Inter'; c.fillText('Tomorrow', X + 48, 1712);
+  c.fillStyle = done > 0 ? '#fff' : 'rgba(255,255,255,.35)'; c.font = '700 132px Inter';
+  c.fillText(done > 0 ? '+2 h' : '—', X + 48, 1880);
+  if (done > 0) { c.fillStyle = 'rgba(235,235,245,.78)'; c.font = '500 54px Inter'; c.fillText('of battery, every day', X + 360, 1866); }
+  c.fillStyle = 'rgba(235,235,245,.6)'; c.font = '400 45px Inter';
+  c.fillText('Receipts print when your battery drops', X + 48, 2060); c.fillText('below 10%.', X + 48, 2120);
+  c.fillStyle = 'rgba(255,255,255,.9)'; rrect(c, SW / 2 - 210, SH - 40, 420, 15, 8); c.fill();
+  island(c);
+  // touch indicator
+  if (press > 0 && press < 1.6) {
+    const a = clamp(1 - Math.abs(press - 0.35) / 1.0);
+    c.fillStyle = `rgba(255,255,255,${0.32 * a})`; c.beginPath(); c.arc(X + 420, 1470, 70 + 50 * clamp(press), 0, Math.PI * 2); c.fill();
+  }
+}
+// screen pixel -> local phone coordinates (phone lying flat, top edge toward -z)
+const SCR_W = 6.62, SCR_H = 14.32;
+const scrLocal = (px, py) => new THREE.Vector3(-SCR_W / 2 + px / SW * SCR_W, 0.43, -SCR_H / 2 + py / SH * SCR_H);
+
+// ---------------------------------------------------------------- phone model
+function rrShape(w, h, r) {
+  const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0); s.lineTo(x + w, y + h - r);
+  s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2); s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI);
+  s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5); return s;
+}
+function flatShape(w, h, r, uv) {   // flat rounded rect in the XZ plane (top = -z), normalised UVs
+  const g = new THREE.ShapeGeometry(rrShape(w, h, r), 48);
+  const p = g.attributes.position, a = g.attributes.uv;
+  for (let i = 0; i < p.count; i++) a.setXY(i, (p.getX(i) + w / 2) / w, (p.getY(i) + h / 2) / h);
+  g.rotateX(-Math.PI / 2); return g;
+}
+const PW = 7.15, PH = 14.7, PT = 0.80;
+const chrome = new THREE.MeshPhysicalMaterial({ color: 0xc9cdd2, metalness: 1.0, roughness: 0.16, envMapIntensity: 1.35 });
+const chromeDark = new THREE.MeshPhysicalMaterial({ color: 0x8d9198, metalness: 1.0, roughness: 0.3, envMapIntensity: 1.1 });
+const phone = new THREE.Group(); scene.add(phone);        // origin = phone centre
+const body = new THREE.Group(); phone.add(body);
+// mid-frame (chrome band)
+{
+  const sh = rrShape(PW - 0.16, PH - 0.16, 1.02); sh.holes.push(rrShape(PW - 0.62, PH - 0.62, 0.8));
+  const g = new THREE.ExtrudeGeometry(sh, { depth: PT - 0.16, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 5, curveSegments: 40 });
+  g.rotateX(-Math.PI / 2); g.translate(0, -(PT - 0.16) / 2, 0);
+  const m = new THREE.Mesh(g, chrome); m.castShadow = true; m.receiveShadow = true; body.add(m);
+  // mid-plate (logic board side) inside the band
+  const mp = new THREE.ExtrudeGeometry(rrShape(PW - 0.6, PH - 0.6, 0.8), { depth: 0.06, bevelEnabled: false, curveSegments: 32 });
+  mp.rotateX(-Math.PI / 2); mp.translate(0, -0.3, 0);
+  const plate = new THREE.Mesh(mp, new THREE.MeshPhysicalMaterial({ color: 0x232326, roughness: 0.5, metalness: 0.6, envMapIntensity: 0.8 }));
+  plate.castShadow = true; plate.receiveShadow = true; body.add(plate);
+  // a few board details so the open phone reads as hardware
+  const det = new THREE.MeshPhysicalMaterial({ color: 0x3a3b40, roughness: 0.35, metalness: 0.8 });
+  [[-1.6, -5.2, 2.2, 1.6], [1.2, -5.6, 1.4, 1.0], [0, 5.6, 3.6, 1.2], [-2.0, 3.6, 1.0, 1.0]].forEach(([x, z, w, d]) => {
+    const b = new THREE.Mesh(new RoundedBoxGeometry(w, 0.12, d, 2, 0.03), det); b.position.set(x, -0.2, z); b.castShadow = true; body.add(b); });
+  // side buttons
+  const btn = (x, z, len) => { const b = new THREE.Mesh(new RoundedBoxGeometry(0.12, 0.26, len, 3, 0.05), chrome); b.position.set(x, 0, z); b.castShadow = true; body.add(b); };
+  btn(PW / 2 + 0.03, -3.2, 1.9); btn(-PW / 2 - 0.03, -4.3, 0.7); btn(-PW / 2 - 0.03, -2.9, 1.15); btn(-PW / 2 - 0.03, -1.4, 1.15);
+}
+// front: black glass, screen, cover reflection
+const front = new THREE.Group(); phone.add(front);
+{
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0x030303, roughness: 0.06, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.0 });
+  const g = new THREE.ExtrudeGeometry(rrShape(PW - 0.2, PH - 0.2, 0.98), { depth: 0.04, bevelEnabled: false, curveSegments: 40 });
+  g.rotateX(-Math.PI / 2); g.translate(0, PT / 2 - 0.02, 0);
+  const m = new THREE.Mesh(g, glass); m.castShadow = true; front.add(m);
+  const scr = new THREE.Mesh(flatShape(SCR_W, SCR_H, 0.86), new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false }));
+  scr.position.y = PT / 2 + 0.025; front.add(scr);
+  const refl = new THREE.Mesh(flatShape(PW - 0.2, PH - 0.2, 0.98), new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: 0.04, metalness: 0,
+    clearcoat: 1, clearcoatRoughness: 0.02, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: 0.28 }));
+  refl.position.y = PT / 2 + 0.03; front.add(refl);
+}
+// back: frosted glass + camera bump
+const back = new THREE.Group(); phone.add(back);
+{
+  const g = new THREE.ExtrudeGeometry(rrShape(PW - 0.2, PH - 0.2, 0.98), { depth: 0.04, bevelEnabled: false, curveSegments: 40 });
+  g.rotateX(-Math.PI / 2); g.translate(0, -PT / 2 - 0.02, 0);
+  const m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ color: 0x1a1a1c, roughness: 0.42, metalness: 0.1, clearcoat: 0.3, envMapIntensity: 0.8 }));
+  m.castShadow = true; back.add(m);
+  const bump = new THREE.Mesh(new RoundedBoxGeometry(3.1, 0.16, 3.1, 4, 0.07), new THREE.MeshPhysicalMaterial({ color: 0x1d1d20, roughness: 0.2, metalness: 0.2, clearcoat: 1 }));
+  bump.position.set(PW / 2 - 2.0, -PT / 2 - 0.1, -PH / 2 + 2.0); back.add(bump);
+  const lensGlass = new THREE.MeshPhysicalMaterial({ color: 0x050608, roughness: 0.02, metalness: 0.3, clearcoat: 1, envMapIntensity: 1.6 });
+  [[-.65, -.65], [.65, -.65], [-.65, .65]].forEach(([dx, dz]) => {
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.2, 40), chrome); ring.position.set(bump.position.x + dx, -PT / 2 - 0.22, bump.position.z + dz); back.add(ring);
+    const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.04, 40), lensGlass); lens.position.set(ring.position.x, -PT / 2 - 0.33, ring.position.z); back.add(lens);
+  });
+}
+// battery: 5 cells sized by share (inside the phone; pulled out in the exploded view)
+const SHARES = [['Instagram', 41, true], ['Maps', 18], ['Puzzle Kingdom', 12], ['Messages', 9], ['Screen, system', 20]];
+const BATL = 9.6, CELLW = 5.4, CELLT = 0.5;
+const cellMatRed = new THREE.MeshPhysicalMaterial({ color: 0xff3b2f, roughness: 0.22, metalness: 0.25, clearcoat: 1, clearcoatRoughness: 0.08, emissive: 0xff2a1f, emissiveIntensity: 0.0, envMapIntensity: 1.0 });
+const cellMat = new THREE.MeshPhysicalMaterial({ color: 0xb9bec5, roughness: 0.34, metalness: 1.0, envMapIntensity: 1.1 });
+const cells = [];
+{
+  let z = -BATL / 2;
+  SHARES.forEach(([name, pct, red], i) => {
+    const len = BATL * pct / 100 - 0.08;
+    const m = new THREE.Mesh(new RoundedBoxGeometry(CELLW, CELLT, len, 4, 0.08), red ? cellMatRed : cellMat);
+    m.castShadow = true; m.receiveShadow = true;
+    const z0 = z + len / 2 + 0.04; m.position.set(0, 0, z0); phone.add(m);
+    cells.push({ m, z0, len, name, pct, red }); z += BATL * pct / 100;
+  });
+}
+// cell labels (canvas 2x, billboarded)
+function labelTex(name, pct, red) {
+  const cv = document.createElement('canvas'); cv.width = 1400; cv.height = 220; const c = cv.getContext('2d');
+  c.textBaseline = 'middle'; c.font = '700 150px "Familjen Grotesk"'; c.fillStyle = red ? '#FF3B2F' : '#E9EBEE';
+  c.fillText(pct + '%', 0, 116); const w = c.measureText(pct + '% ').width;
+  c.font = '600 120px "Familjen Grotesk"'; c.fillStyle = red ? '#FFFFFF' : '#C9CDD2'; c.fillText(name, w + 10, 118);
+  return tex(cv);
+}
+const overlay = new THREE.Scene();
+const labels = cells.map(cl => {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(11.2, 1.76), new THREE.MeshBasicMaterial({ map: labelTex(cl.name, cl.pct, cl.red), transparent: true, toneMapped: false, depthWrite: false, depthTest: false, opacity: 0 }));
+  m.renderOrder = 10; overlay.add(m); return m;
+});
+
+// ---------------------------------------------------------------- receipt paper (deforming strip)
+const COLS = 12, ROWS = 300, PAPW = 5.8;
+const paperGeo = new THREE.BufferGeometry();
+{
+  const n = (COLS + 1) * (ROWS + 1);
+  paperGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  paperGeo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
+  const idx = [];
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const a = r * (COLS + 1) + c, b = a + 1, d = a + COLS + 1, e = d + 1; idx.push(a, b, d, b, e, d); }
+  paperGeo.setIndex(idx);
+}
+const paperF = new THREE.Mesh(paperGeo, new THREE.MeshStandardMaterial({ map: receiptTex, roughness: 0.78, metalness: 0, side: THREE.FrontSide, envMapIntensity: 0.35 }));
+const paperB = new THREE.Mesh(paperGeo, new THREE.MeshStandardMaterial({ color: 0xe9e5dc, roughness: 0.85, side: THREE.BackSide, envMapIntensity: 0.3 }));
+paperF.castShadow = paperB.castShadow = true; paperF.receiveShadow = true;
+scene.add(paperF, paperB);
+const SLOT_Z = -PH / 2 - 0.02;
+// paper centre-line: arc length s from the slot (0) to the tip (L). Returns [z, y, angle] samples.
+function paperCurve(L, y0, flutter) {
+  const pts = []; let z = SLOT_Z, y = y0; const ds = L / ROWS;
+  const DROP = 2.0, CURL = 3.6;
+  for (let r = 0; r <= ROWS; r++) {
+    const s = r * ds;
+    let ph = 0;
+    if (s < DROP) ph -= (y0 > 0.05 ? 0.33 * (y0 / 0.4) : 0) * Math.sin(Math.PI * s / DROP);
+    const fromTip = L - s;
+    if (fromTip < CURL) ph += (2.15 + flutter) * Math.pow((CURL - fromTip) / CURL, 2.3) * clamp(L / 6);
+    pts.push([z, Math.max(0.012, y), ph]);
+    z -= Math.cos(ph) * ds; y += Math.sin(ph) * ds;
+  }
+  return pts;
+}
+let paperPts = null, paperL = 0;
+function setPaper(L, y0, flutter) {
+  paperL = L; paperF.visible = paperB.visible = L > 0.02;
+  if (!paperF.visible) return;
+  const pts = paperCurve(L, y0, flutter); paperPts = pts;
+  const pos = paperGeo.attributes.position.array, uv = paperGeo.attributes.uv.array;
+  for (let r = 0; r <= ROWS; r++) {
+    const [z, y, ph] = pts[r]; const s = r * L / ROWS;
+    const v = 1 - (L - s) / R.len;              // the tip shows the top of the receipt
+    for (let c = 0; c <= COLS; c++) {
+      const u = c / COLS, x = (u - 0.5) * PAPW;
+      const cup = 0.05 * (2 * u - 1) ** 2 * Math.cos(ph);      // slight cupping across the width
+      const i = r * (COLS + 1) + c;
+      pos[i * 3] = x; pos[i * 3 + 1] = y + cup; pos[i * 3 + 2] = z;
+      uv[i * 2] = u; uv[i * 2 + 1] = v;
+    }
+  }
+  paperGeo.attributes.position.needsUpdate = true; paperGeo.attributes.uv.needsUpdate = true;
+  paperGeo.computeVertexNormals(); paperGeo.computeBoundingSphere();
+}
+// world point of the printed receipt at `mm` from its top (final, fully printed state)
+function receiptPoint(mm) {
+  const L = R.len, pts = paperCurve(L, 0.4, 0);
+  const s = L - mm / 10, r = clamp(Math.round(s / L * ROWS), 0, ROWS);
+  return new THREE.Vector3(0, pts[r][1], pts[r][0]);
+}
+const blockPt = k => receiptPoint((R.blocks[k][0] + R.blocks[k][1]) / 2);
+
+// ---------------------------------------------------------------- state per time
+const PHONE_REST = new THREE.Vector3(0, PT / 2 + 0.005, 0);
+const LIFT_POS = new THREE.Vector3(0.0, 10.5, 7.0);
+function phoneState(t) {
+  // lift + upright in S4; back on the table from the whip's midpoint on
+  const whipMid = TL.whip + TL.WH * 0.5;
+  const ul = t < whipMid ? E.io(P(t, TL.lift, TL.lift + 0.75)) : 0;
+  const ue = t < whipMid ? outCubicBezier(P(t, TL.explode, TL.explode + TL.EXD)) : 0;
+  return { ul, ue };
+}
+function applyScene(t) {
+  const { ul, ue } = phoneState(t);
+  // buzz at the hook (object vibration, not camera shake)
+  const bz = t < 0.7 ? 0.035 * Math.sin(2 * Math.PI * 31 * t) * Math.sin(Math.PI * P(t, 0, 0.7)) : 0;
+  phone.position.copy(PHONE_REST).lerp(LIFT_POS, ul); phone.position.x += bz;
+  phone.rotation.set(0, 0, 0); phone.rotateY(-0.75 * ul); phone.rotateX(ul * Math.PI * 0.5);
+  front.position.y = ue * 4.6; back.position.y = -ue * 2.8;
+  const spread = 0.75 * ue;
+  let zc = 0; const totalSpread = spread * (cells.length - 1);
+  cells.forEach((cl, i) => {
+    cl.m.position.set(0, ue * 2.2 + (cl.red ? ue * 0.7 : 0), cl.z0 + (i - (cells.length - 1) / 2) * spread);
+    cl.m.material === cellMatRed && (cellMatRed.emissiveIntensity = 0.05 + 0.45 * ue * (0.85 + 0.15 * Math.sin(t * 5.2)));
+  });
+  // labels: to the right of each cell, facing the camera
+  const la = E.out(P(t, TL.labels, TL.labels + 0.3)) * (t < TL.whip + 0.02 ? 1 : 0);
+  labelA = la;
+  // paper
+  const pu = P(t, TL.printStart, TL.printEnd);
+  const L = R.len * (pu < 1 ? (pu * pu * (3 - 2 * pu)) * 0.12 + pu * 0.88 : 1);
+  const y0 = 0.4 * (1 - E.io(P(t, TL.lift, TL.lift + 0.5)) * (t < TL.whip + TL.WH * .5 ? 1 : 0));
+  const flutter = 0.06 * Math.sin(t * 1.3) + 0.04 * Math.sin(t * 2.9 + 1);     // ambient breathing of the curled tip only
+  setPaper(t < TL.printStart ? 0 : L, y0, flutter);
+  // screen
+  let k, draw;
+  if (t < TL.printStart - 0.15) { const a = 1; k = 'lock' + a; draw = () => drawLock(a); }
+  else if (t < TL.whip + TL.WH * 0.5) { const u = Math.round(P(t, TL.printStart, TL.printEnd) * 60) / 60; k = 'print' + u; draw = () => drawPrint(u); }
+  else {
+    const press = Math.round(clamp((t - TL.tap + 0.1) / 0.35, 0, 1.6) * 30) / 30, done = Math.round(E.out(P(t, TL.tap + 0.2, TL.tap + 0.45)) * 20) / 20;
+    k = 'set' + press + '_' + done; draw = () => drawSettings(press, done);
+  }
+  if (k !== screenKey) { draw(); screenTex.needsUpdate = true; screenKey = k; }
+  // ambient light pool drifting across the floor
+  sweep.target.position.set(-14 + 10 * Math.sin(t * 0.21), 0, -10 + 6 * Math.cos(t * 0.17));
+  sweep.position.set(sweep.target.position.x + 6, 60, sweep.target.position.z + 4);
+}
+
+// ---------------------------------------------------------------- camera (spherical rig, log-space distance)
+// state: target, dist, az (0 = camera on +z side), el (rad above the horizon), fov, ap (DOF aperture)
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const phoneLocal = p => p.clone().add(PHONE_REST);
+const A_ALERT = phoneLocal(scrLocal(SW / 2, 1420));
+const A_WIDGET = phoneLocal(scrLocal(SW / 2, 1820));
+const A_CARD = phoneLocal(scrLocal(SW / 2, 1300));
+const A_PLUS = phoneLocal(scrLocal(SW / 2 - 80, 1640));
+const B_INSTA = blockPt('insta'), B_MAPS = blockPt('maps'), B_GAME = blockPt('game');
+const MID_RECEIPT = receiptPoint(R.H / PXMM * 0.5);
+const KEYS = [];
+const K = (t, o, ease = 'lin') => KEYS.push({ t, ease, ...o });
+const Sx = (tg, dist, az, el, fov = 30, ap = 0) => ({ tg: tg.clone(), dist, az, el, fov, ap });
+// S1: macro on the lock screen (slow push), crash out
+K(0, Sx(A_WIDGET, 13.5, 0.0, 1.22, 30, 0.35));
+K(TL.crashOut, Sx(A_WIDGET, 12.6, 0.03, 1.24, 30, 0.35));
+K(TL.crashOut + TL.CR, Sx(V(0, 0.4, -3.5), 33, -0.42, 0.88, 30, 1.0), 'crash');
+// S2: speed ramp toward the slot as the paper feeds (fast in, slow-mo out)
+K(TL.printStart, Sx(V(0, 0.4, -4.5), 31.5, -0.45, 0.86, 30, 1.0));
+K(TL.printStart + 0.45, Sx(V(1.5, 0.6, -13.5), 25, -0.78, 0.50, 30, 1.0), 'out');
+K(TL.crashIn, Sx(V(1.8, 0.6, -15.5), 23.2, -0.86, 0.47, 30, 1.0));
+// S3: crash in to the receipt, macro push along it with speed-ramped slides
+K(TL.crashIn + TL.CI, Sx(B_INSTA, 13.6, -0.07, 1.02, 30, 0.3), 'crash');
+K(TL.ramp1, Sx(B_INSTA.clone().add(V(0, 0, -0.2)), 12.9, -0.04, 1.03, 30, 0.3));
+K(TL.ramp1 + TL.RAMP, Sx(B_MAPS, 13.2, -0.06, 1.02, 30, 0.3), 'ramp');
+K(TL.ramp2, Sx(B_MAPS.clone().add(V(0, 0, -0.2)), 12.6, -0.03, 1.03, 30, 0.3));
+K(TL.ramp2 + TL.RAMP, Sx(B_GAME, 13.0, -0.07, 1.02, 30, 0.3), 'ramp');
+K(TL.crashOut2, Sx(B_GAME.clone().add(V(0, 0, -0.2)), 12.4, -0.04, 1.03, 30, 0.3));
+// S4: crash out as the phone lifts, orbit around the exploded battery (fast -> slow)
+K(TL.crashOut2 + TL.CO2, Sx(V(1.0, 7.5, 5.0), 60, -1.0, 0.36, 30, 0.6), 'crash');
+K(TL.orbit0 + TL.ORD, Sx(V(3.0, 10.3, 6.6), 50, 0.32, 0.10, 30, 0.6), 'outExpo');
+K(TL.whip, Sx(V(3.0, 10.3, 6.6), 48.5, 0.38, 0.10, 30, 0.6));
+// S5: whip pan back to the phone on the table (state swaps at the blurred midpoint)
+K(TL.whip + TL.WH, Sx(A_CARD, 15.5, -0.05, 1.15, 30, 0.4), 'quint');
+K(TL.crashIn2, Sx(A_CARD, 14.6, -0.02, 1.16, 30, 0.4));
+K(TL.crashIn2 + TL.CI2, Sx(A_PLUS, 9.6, 0.0, 1.18, 30, 0.4), 'crash');
+K(TL.rise, Sx(A_PLUS, 9.1, 0.02, 1.18, 30, 0.4));
+// S6: speed-ramped rise and twist to the top-down hero, then slow drift
+K(TL.rise + TL.RISE, Sx(V(-8.9, 0.5, -15.2), 46, -0.38, 0.46, 30, 0.8), 'outExpo');
+K(TL.total + 0.5, Sx(V(-8.9, 0.5, -15.5), 43.5, -0.42, 0.45, 30, 0.8));
+
+const camera = new THREE.PerspectiveCamera(30, 1920 / 1080, 0.5, 400);
+function camState(t) {
+  let i = 0; while (i < KEYS.length - 2 && t >= KEYS[i + 1].t) i++;
+  const a = KEYS[i], b = KEYS[i + 1];
+  const u = clamp((t - a.t) / Math.max(1e-6, b.t - a.t));
+  const e = E[b.ease](u);
+  return {
+    tg: a.tg.clone().lerp(b.tg, e),
+    dist: Math.exp(lerp(Math.log(a.dist), Math.log(b.dist), e)),
+    az: lerp(a.az, b.az, e), el: lerp(a.el, b.el, e), fov: lerp(a.fov, b.fov, e), ap: lerp(a.ap, b.ap, clamp(e)),
+  };
+}
+function setCam(cam, s) {
+  const { tg, dist, az, el } = s;
+  cam.position.set(tg.x + dist * Math.sin(az) * Math.cos(el), tg.y + dist * Math.sin(el), tg.z + dist * Math.cos(az) * Math.cos(el));
+  cam.fov = s.fov; cam.updateProjectionMatrix();
+  // up vector follows the azimuth so top-down shots keep the screen's "up" stable
+  cam.up.set(-Math.sin(az), 0, -Math.cos(az)).multiplyScalar(Math.max(0, Math.sin(el) - 0.6)).add(V(0, 1, 0)).normalize();
+  cam.lookAt(tg); cam.updateMatrixWorld();
+}
+
+// ---------------------------------------------------------------- post: depth of field
+const composer = new EffectComposer(renderer);
+composer.setPixelRatio(window.devicePixelRatio); composer.setSize(1920, 1080);
+composer.addPass(new RenderPass(scene, camera));
+const bokeh = new BokehPass(scene, camera, { focus: 20, aperture: 0.0008, maxblur: 0.008 });
+composer.addPass(bokeh);
+const ovPass = new RenderPass(overlay, camera); ovPass.clear = false; composer.addPass(ovPass);
+composer.addPass(new OutputPass());
+
+// ---------------------------------------------------------------- DOM overlay
+const cap = $('cap');
+let capId = '';
+function updateDOM(t) {
+  // title (S2): per-line mask rise, designed exit
+  const ti = TL.titleIn, to = TL.crashIn - 0.02;
+  const r1 = outCubicBezier(P(t, ti, ti + 0.42)), r2 = outCubicBezier(P(t, ti + 0.07, ti + 0.49));
+  const x1 = E.io(P(t, to - 0.22, to)), vis = t >= ti && t < to;
+  $('title').style.display = vis ? 'block' : 'none';
+  $('t1').style.transform = `translateY(${(1 - r1) * 105 - x1 * 105}%) skewY(${(1 - r1) * 4}deg)`;
+  $('t2').style.transform = `translateY(${(1 - r2) * 105 - x1 * 105}%) skewY(${(1 - r2) * 4}deg)`;
+  // captions (karaoke)
+  const c = TL.caps.find(c => t >= c.s && t < c.e);
+  if (!c) { cap.style.opacity = 0; capId = ''; }
+  else {
+    if (capId !== c.id) { cap.innerHTML = c.w.map(([w], i) => `<span class="cw${c.key.includes(i) ? ' k' : ''}">${w}</span>`).join(' '); capId = c.id; }
+    const inU = outCubicBezier(P(t, c.s, c.s + 0.2)), outU = P(t, c.e - 0.14, c.e);
+    cap.style.opacity = inU * (1 - outU);
+    cap.style.transform = `translateY(${(1 - inU) * 22 + outU * 10}px)`;
+    [...cap.children].forEach((s, i) => { s.classList.toggle('on', t >= c.w[i][1] - 0.04); });
+  }
+  // end card
+  const en = $('end'); en.style.opacity = t >= TL.endIn ? 1 : 0;
+  const m = (id, a) => { const u = outCubicBezier(P(t, a, a + 0.45)); $(id).style.transform = `translateY(${(1 - u) * 110}%)`; };
+  m('e1', TL.endIn); m('e2', TL.ctaIn); m('e3', TL.ctaIn + 0.25);
+}
+
+// ---------------------------------------------------------------- frame API
+let labelA = 0;
+function placeLabels(cam) {
+  const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0);
+  phone.updateMatrixWorld(true);
+  cells.forEach((cl, i) => {
+    const lb = labels[i], a = clamp(labelA * 1.3 - i * 0.07); lb.material.opacity = a; lb.visible = a > 0.001;
+    if (!lb.visible) return;
+    const p = cl.m.getWorldPosition(new THREE.Vector3()), c0 = phone.getWorldPosition(new THREE.Vector3());
+    lb.position.copy(p).addScaledVector(right, c0.clone().sub(p).dot(right) + 11.5 + (1 - a) * 1.5);
+    lb.quaternion.copy(cam.quaternion);
+  });
+}
+function renderAt(t) {
+  applyScene(t);
+  const s = camState(t); setCam(camera, s); placeLabels(camera);
+  bokeh.uniforms.focus.value = s.dist;
+  bokeh.uniforms.aperture.value = 0.0009 * s.ap;
+  bokeh.uniforms.maxblur.value = 0.008;
+  composer.render();
+}
+const acc = $('acc'), actx = acc.getContext('2d');
+acc.width = canvas.width; acc.height = canvas.height;
+window.renderFrame = t => { renderAt(t); acc.style.display = 'none'; updateDOM(t); };
+window.renderFrameBlur = (t, n, shutter) => {
+  for (let k = 0; k < n; k++) {
+    renderAt(t - shutter / 2 + shutter * (k + 0.5) / n);
+    actx.globalAlpha = 1 / (k + 1); actx.drawImage(canvas, 0, 0);
+  }
+  actx.globalAlpha = 1; acc.style.display = 'block'; applyScene(t); updateDOM(t);
+};
+// screen-space speed (px per frame) of the camera and of moving subjects
+const probeCam = new THREE.PerspectiveCamera(30, 1920 / 1080, 0.5, 400);
+function project(t, pts) { const s = camState(t); setCam(probeCam, s); return pts.map(p => p.clone().project(probeCam)); }
+window.motionAt = (t, fps = 30) => {
+  const dt = 1 / fps / 2;
+  const s = camState(t), d = s.dist;
+  const pts = [s.tg, s.tg.clone().add(V(d * .25, 0, 0)), s.tg.clone().add(V(-d * .25, 0, 0)), s.tg.clone().add(V(0, 0, d * .25)), s.tg.clone().add(V(0, 0, -d * .25))];
+  const a = project(t - dt, pts), b = project(t + dt, pts);
+  let m = 0; a.forEach((p, i) => { m = Math.max(m, Math.hypot((b[i].x - p.x) * 960, (b[i].y - p.y) * 540)); });
+  // subjects: exploded layers and the lift move fast for a moment
+  const st0 = phoneState(t - dt), st1 = phoneState(t + dt);
+  m = Math.max(m, Math.abs(st1.ul - st0.ul) * 900, Math.abs(st1.ue - st0.ue) * 500);
+  return m;
+};
+window.getTotal = () => TL.total;
+window.__debug = { TL, R, KEYS, camState };
+renderFrame(0);
+window.__ready = true;
+</script>
+</body>
+</html>

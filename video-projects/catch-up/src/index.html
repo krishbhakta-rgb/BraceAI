@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Catch Up</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<script src="vo_data.js"></script>
+<script src="timeline.js"></script>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<style>
+:root{ --plum:#1A0F2E; --plum2:#2A1747; --lime:#C8F55A; --lilac:#B7A4FF; --cream:#F6F1E7;
+  --disp:'Unbounded',sans-serif; --cap:'Familjen Grotesk',sans-serif; --emo:'Noto Color Emoji'; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--plum);font-synthesis:none;-webkit-font-smoothing:antialiased}
+#gl{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#ov{position:absolute;inset:0;pointer-events:none}
+.disp{font-family:var(--disp);font-weight:650;letter-spacing:-0.01em;line-height:1.02;color:var(--cream)}
+.lime{color:var(--lime)} .lilac{color:var(--lilac)}
+.emo{font-family:var(--emo);font-weight:400}
+.w{display:inline-block;will-change:transform}
+#chip{position:absolute;top:34px;right:40px;font:600 40px/1 var(--cap);color:var(--cream);padding:12px 26px 14px;border-radius:999px;
+  background:rgba(26,15,46,.62);border:1.5px solid rgba(183,164,255,.38);box-shadow:0 10px 30px -12px rgba(0,0,0,.6);backdrop-filter:blur(10px)}
+#chip i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--lime);margin-right:14px;vertical-align:4px;box-shadow:0 0 14px rgba(200,245,90,.7)}
+#hook{position:absolute;left:112px;top:300px}
+#hook .h1{font-size:150px;font-variant-numeric:tabular-nums}
+#hook .h2{font:600 60px/1.1 var(--cap);color:var(--lilac);margin-top:26px}
+#hook,.pill,#kayak,#end>div{text-shadow:0 8px 40px rgba(10,4,24,.65)}
+#cap{position:absolute;left:0;right:0;bottom:64px;text-align:center}
+.pill{display:none;font:600 60px/1 var(--cap);color:var(--cream);letter-spacing:-0.005em;padding:18px 40px 22px;border-radius:999px;white-space:nowrap;
+  background:rgba(22,12,40,.80);border:1.5px solid rgba(183,164,255,.30);box-shadow:0 14px 40px -14px rgba(0,0,0,.7);backdrop-filter:blur(14px)}
+.pill .cw{opacity:.42} .pill .cw.on{opacity:1} .pill .cw.k.on{color:var(--lime)}
+#kayak{position:absolute;left:1010px;top:330px;width:880px;display:none;line-height:1.08}
+#end{position:absolute;left:112px;top:262px;display:none}
+#endW{font-size:168px;line-height:1}
+#endS{font:600 52px/1.15 var(--cap);color:var(--lilac);margin-top:34px}
+#endC{font:700 80px/1 var(--cap);color:var(--lime);margin-top:64px;letter-spacing:-0.01em}
+</style>
+</head>
+<body>
+<canvas id="gl" width="1920" height="1080"></canvas>
+<div id="ov">
+  <div id="hook"><div class="disp h1"><span class="lime">247</span> unread.</div><div class="h2">in Lake House <span class="emo">🏡</span></div></div>
+  <div id="kayak" class="disp"><span class="w">Turns</span> <span class="w">out,</span><br><span class="w">you’re</span> <span class="w">bringing</span><br><span class="w">the</span> <span class="w lime">kayaks.</span></div>
+  <div id="end"><div id="endW" class="disp">Catch <span class="lime">up</span></div><div id="endS">247 messages, three lines.</div><div id="endC">Would you use it?</div></div>
+  <div id="cap"></div>
+  <div id="chip"><i></i>Concept</div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

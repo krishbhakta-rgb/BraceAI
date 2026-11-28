@@ -1,0 +1,5 @@
+node_modules/
+renders/frames/
+renders/finals/
+assets/audio/vo/
+assets/audio/mix*.wav

@@ -1,0 +1,462 @@
+{
+ "total": 28.5,
+ "lines": [
+  {
+   "id": "L1",
+   "start": 0.2,
+   "duration": 2.455,
+   "text": "You muted the group chat for one afternoon.",
+   "src": "est",
+   "words": [
+    {
+     "w": "You",
+     "start": 0.06,
+     "end": 0.265
+    },
+    {
+     "w": "muted",
+     "start": 0.265,
+     "end": 0.675
+    },
+    {
+     "w": "the",
+     "start": 0.675,
+     "end": 0.88
+    },
+    {
+     "w": "group",
+     "start": 0.88,
+     "end": 1.085
+    },
+    {
+     "w": "chat",
+     "start": 1.085,
+     "end": 1.29
+    },
+    {
+     "w": "for",
+     "start": 1.29,
+     "end": 1.495
+    },
+    {
+     "w": "one",
+     "start": 1.495,
+     "end": 1.7
+    },
+    {
+     "w": "afternoon.",
+     "start": 1.7,
+     "end": 2.315
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "start": 3.075,
+   "duration": 2.25,
+   "text": "Two hundred forty-seven messages.",
+   "src": "est",
+   "words": [
+    {
+     "w": "Two",
+     "start": 0.06,
+     "end": 0.265
+    },
+    {
+     "w": "hundred",
+     "start": 0.265,
+     "end": 0.675
+    },
+    {
+     "w": "forty-seven",
+     "start": 0.675,
+     "end": 1.495
+    },
+    {
+     "w": "messages.",
+     "start": 1.495,
+     "end": 2.11
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "start": 5.775,
+   "duration": 2.06,
+   "text": "Somewhere in there, a plan was made.",
+   "src": "est",
+   "words": [
+    {
+     "w": "Somewhere",
+     "start": 0.06,
+     "end": 0.47
+    },
+    {
+     "w": "in",
+     "start": 0.47,
+     "end": 0.675
+    },
+    {
+     "w": "there,",
+     "start": 0.675,
+     "end": 0.88
+    },
+    {
+     "w": "a",
+     "start": 1.1,
+     "end": 1.305
+    },
+    {
+     "w": "plan",
+     "start": 1.305,
+     "end": 1.51
+    },
+    {
+     "w": "was",
+     "start": 1.51,
+     "end": 1.715
+    },
+    {
+     "w": "made.",
+     "start": 1.715,
+     "end": 1.92
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "start": 8.235,
+   "duration": 2.47,
+   "text": "And possibly, you agreed to something.",
+   "src": "est",
+   "words": [
+    {
+     "w": "And",
+     "start": 0.06,
+     "end": 0.265
+    },
+    {
+     "w": "possibly,",
+     "start": 0.265,
+     "end": 0.88
+    },
+    {
+     "w": "you",
+     "start": 1.1,
+     "end": 1.305
+    },
+    {
+     "w": "agreed",
+     "start": 1.305,
+     "end": 1.715
+    },
+    {
+     "w": "to",
+     "start": 1.715,
+     "end": 1.92
+    },
+    {
+     "w": "something.",
+     "start": 1.92,
+     "end": 2.33
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "start": 11.425,
+   "duration": 0.815,
+   "text": "Tap Catch up.",
+   "src": "est",
+   "words": [
+    {
+     "w": "Tap",
+     "start": 0.06,
+     "end": 0.265
+    },
+    {
+     "w": "Catch",
+     "start": 0.265,
+     "end": 0.47
+    },
+    {
+     "w": "up.",
+     "start": 0.47,
+     "end": 0.675
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "start": 13.19,
+   "duration": 1.225,
+   "text": "What got decided.",
+   "src": "est",
+   "words": [
+    {
+     "w": "What",
+     "start": 0.06,
+     "end": 0.265
+    },
+    {
+     "w": "got",
+     "start": 0.265,
+     "end": 0.47
+    },
+    {
+     "w": "decided.",
+     "start": 0.47,
+     "end": 1.085
+    }
+   ]
+  },
+  {
+   "id": "L7",
+   "start": 14.965,
+   "duration": 1.02,
+   "text": "What's still open.",
+   "src": "est",
+   "words": [
+    {
+     "w": "What's",
+     "start": 0.06,
+     "end": 0.265
+    },
+    {
+     "w": "still",
+     "start": 0.265,
+     "end": 0.47
+    },
+    {
+     "w": "open.",
+     "start": 0.47,
+     "end": 0.88
+    }
+   ]
+  },
+  {
+   "id": "L8",
+   "start": 16.485,
+   "duration": 2.045,
+   "text": "And the two times someone said your name.",
+   "src": "est",
+   "words": [
+    {
+     "w": "And",
+     "start": 0.06,
+     "end": 0.265
+    },
+    {
+     "w": "the",
+     "start": 0.265,
+     "end": 0.47
+    },
+    {
+     "w": "two",
+     "start": 0.47,
+     "end": 0.675
+    },
+    {
+     "w": "times",
+     "start": 0.675,
+     "end": 0.88
+    },
+    {
+     "w": "someone",
+     "start": 0.88,
+     "end": 1.29
+    },
+    {
+     "w": "said",
+     "start": 1.29,
+     "end": 1.495
+    },
+    {
+     "w": "your",
+     "start": 1.495,
+     "end": 1.7
+    },
+    {
+     "w": "name.",
+     "start": 1.7,
+     "end": 1.905
+    }
+   ]
+  },
+  {
+   "id": "L9",
+   "start": 19.38,
+   "duration": 1.65,
+   "text": "Tap one, and you're right there.",
+   "src": "est",
+   "words": [
+    {
+     "w": "Tap",
+     "start": 0.06,
+     "end": 0.265
+    },
+    {
+     "w": "one,",
+     "start": 0.265,
+     "end": 0.47
+    },
+    {
+     "w": "and",
+     "start": 0.69,
+     "end": 0.895
+    },
+    {
+     "w": "you're",
+     "start": 0.895,
+     "end": 1.1
+    },
+    {
+     "w": "right",
+     "start": 1.1,
+     "end": 1.305
+    },
+    {
+     "w": "there.",
+     "start": 1.305,
+     "end": 1.51
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "start": 21.68,
+   "duration": 1.84,
+   "text": "Turns out you're bringing the kayaks.",
+   "src": "est",
+   "words": [
+    {
+     "w": "Turns",
+     "start": 0.06,
+     "end": 0.265
+    },
+    {
+     "w": "out",
+     "start": 0.265,
+     "end": 0.47
+    },
+    {
+     "w": "you're",
+     "start": 0.47,
+     "end": 0.675
+    },
+    {
+     "w": "bringing",
+     "start": 0.675,
+     "end": 1.085
+    },
+    {
+     "w": "the",
+     "start": 1.085,
+     "end": 1.29
+    },
+    {
+     "w": "kayaks.",
+     "start": 1.29,
+     "end": 1.7
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "start": 24.47,
+   "duration": 1.73,
+   "text": "Catch up. Would you use it?",
+   "src": "est",
+   "words": [
+    {
+     "w": "Catch",
+     "start": 0.06,
+     "end": 0.265
+    },
+    {
+     "w": "up.",
+     "start": 0.265,
+     "end": 0.47
+    },
+    {
+     "w": "Would",
+     "start": 0.77,
+     "end": 0.975
+    },
+    {
+     "w": "you",
+     "start": 0.975,
+     "end": 1.18
+    },
+    {
+     "w": "use",
+     "start": 1.18,
+     "end": 1.385
+    },
+    {
+     "w": "it?",
+     "start": 1.385,
+     "end": 1.59
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  [
+   2.572,
+   "whoosh_a"
+  ],
+  [
+   10.847,
+   "whoosh_b"
+  ],
+  [
+   19.656,
+   "whoosh_a"
+  ],
+  [
+   24.17,
+   "whoosh_b"
+  ],
+  [
+   8.688,
+   "tick_a"
+  ],
+  [
+   8.959,
+   "tick_b"
+  ],
+  [
+   9.502,
+   "tick_a"
+  ],
+  [
+   11.674,
+   "tap"
+  ],
+  [
+   11.834,
+   "drain"
+  ],
+  [
+   12.714,
+   "chime"
+  ],
+  [
+   13.15,
+   "slide"
+  ],
+  [
+   16.445,
+   "slide"
+  ],
+  [
+   19.619,
+   "tap"
+  ],
+  [
+   22.97,
+   "knock"
+  ]
+ ]
+}
