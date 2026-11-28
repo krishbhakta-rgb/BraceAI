@@ -1,71 +1,363 @@
 {
- "total": 33.4,
+ "total": 32.489,
  "lines": [
   {
-   "start": 0,
-   "duration": 0.9,
-   "text": "Mom: Good luck at the big interview sweetie!! ❤️ Wear the nice shirt",
-   "words": []
+   "id": "L1",
+   "start": 0.25,
+   "duration": 2.485,
+   "text": "You're sharing your screen and Mom just texted.",
+   "words": [
+    {
+     "w": "You're",
+     "start": 0.06,
+     "end": 0.18
+    },
+    {
+     "w": "sharing",
+     "start": 0.18,
+     "end": 0.44
+    },
+    {
+     "w": "your",
+     "start": 0.44,
+     "end": 0.62
+    },
+    {
+     "w": "screen",
+     "start": 0.62,
+     "end": 0.9
+    },
+    {
+     "w": "and",
+     "start": 0.9,
+     "end": 1.28
+    },
+    {
+     "w": "Mom",
+     "start": 1.28,
+     "end": 1.56
+    },
+    {
+     "w": "just",
+     "start": 1.56,
+     "end": 1.9
+    },
+    {
+     "w": "texted.",
+     "start": 1.9,
+     "end": 2.4
+    }
+   ]
   },
   {
-   "start": 0.9,
-   "duration": 2.2,
+   "id": "L2",
+   "start": 3.035,
+   "duration": 1.241,
    "text": "Everyone saw that.",
-   "words": []
+   "words": [
+    {
+     "w": "Everyone",
+     "start": 0.06,
+     "end": 0.46
+    },
+    {
+     "w": "saw",
+     "start": 0.46,
+     "end": 0.88
+    },
+    {
+     "w": "that.",
+     "start": 0.88,
+     "end": 1.12
+    }
+   ]
   },
   {
-   "start": 5.3,
-   "duration": 3.08,
-   "text": "Every. Single. Call.",
-   "words": []
+   "id": "L3",
+   "start": 4.726,
+   "duration": 4.341,
+   "text": "Messy desktop. Forty-seven tabs. Every. Single. Call.",
+   "words": [
+    {
+     "w": "Messy",
+     "start": 0.06,
+     "end": 0.44
+    },
+    {
+     "w": "desktop.",
+     "start": 0.44,
+     "end": 0.78
+    },
+    {
+     "w": "Forty-seven",
+     "start": 1.22,
+     "end": 1.82
+    },
+    {
+     "w": "tabs.",
+     "start": 1.82,
+     "end": 2.3
+    },
+    {
+     "w": "Every.",
+     "start": 2.74,
+     "end": 3.14
+    },
+    {
+     "w": "Single.",
+     "start": 3.28,
+     "end": 3.7
+    },
+    {
+     "w": "Call.",
+     "start": 4.02,
+     "end": 4.14
+    }
+   ]
   },
   {
-   "start": 8.45,
-   "duration": 2.95,
-   "text": "INTRODUCING · Share Shield · A DESKTOP CONCEPT",
-   "words": []
+   "id": "L4",
+   "start": 10.117,
+   "duration": 1.718,
+   "text": "Introducing Share Shield.",
+   "words": [
+    {
+     "w": "Introducing",
+     "start": 0.06,
+     "end": 0.74
+    },
+    {
+     "w": "Share",
+     "start": 0.74,
+     "end": 1.16
+    },
+    {
+     "w": "Shield.",
+     "start": 1.16,
+     "end": 1.48
+    }
+   ]
   },
   {
-   "start": 13,
-   "duration": 2.6,
-   "text": "One click. · Share Shield is on",
-   "words": []
+   "id": "L5",
+   "start": 13.035,
+   "duration": 1.468,
+   "text": "One click when you share.",
+   "words": [
+    {
+     "w": "One",
+     "start": 0.06,
+     "end": 0.32
+    },
+    {
+     "w": "click",
+     "start": 0.32,
+     "end": 0.6
+    },
+    {
+     "w": "when",
+     "start": 0.6,
+     "end": 0.9
+    },
+    {
+     "w": "you",
+     "start": 0.9,
+     "end": 1.02
+    },
+    {
+     "w": "share.",
+     "start": 1.02,
+     "end": 1.26
+    }
+   ]
   },
   {
-   "start": 16.55,
-   "duration": 2.2,
-   "text": "Notifications: held.",
-   "words": []
+   "id": "L6",
+   "start": 15.703,
+   "duration": 1.656,
+   "text": "Notifications? Held.",
+   "words": [
+    {
+     "w": "Notifications?",
+     "start": 0.06,
+     "end": 0.68
+    },
+    {
+     "w": "Held.",
+     "start": 1.1,
+     "end": 1.46
+    }
+   ]
   },
   {
-   "start": 18.75,
-   "duration": 2.2,
-   "text": "Desktop: tidied.",
-   "words": []
+   "id": "L7",
+   "start": 17.809,
+   "duration": 1.798,
+   "text": "Your desktop? Tidied.",
+   "words": [
+    {
+     "w": "Your",
+     "start": 0.06,
+     "end": 0.2
+    },
+    {
+     "w": "desktop?",
+     "start": 0.2,
+     "end": 0.7
+    },
+    {
+     "w": "Tidied.",
+     "start": 1.16,
+     "end": 1.68
+    }
+   ]
   },
   {
-   "start": 20.95,
-   "duration": 2.2,
-   "text": "Private tabs: blurred.",
-   "words": []
+   "id": "L8",
+   "start": 20.057,
+   "duration": 1.69,
+   "text": "Private tabs? Blurred.",
+   "words": [
+    {
+     "w": "Private",
+     "start": 0.06,
+     "end": 0.32
+    },
+    {
+     "w": "tabs?",
+     "start": 0.32,
+     "end": 0.84
+    },
+    {
+     "w": "Blurred.",
+     "start": 1.14,
+     "end": 1.62
+    }
+   ]
   },
   {
-   "start": 23.75,
-   "duration": 3.37,
-   "text": "Call over. It all comes back.",
-   "words": []
+   "id": "L9",
+   "start": 22.947,
+   "duration": 2.174,
+   "text": "Call over, and it all comes back.",
+   "words": [
+    {
+     "w": "Call",
+     "start": 0.06,
+     "end": 0.28
+    },
+    {
+     "w": "over,",
+     "start": 0.28,
+     "end": 0.62
+    },
+    {
+     "w": "and",
+     "start": 0.82,
+     "end": 0.9
+    },
+    {
+     "w": "it",
+     "start": 0.9,
+     "end": 1.04
+    },
+    {
+     "w": "all",
+     "start": 1.04,
+     "end": 1.32
+    },
+    {
+     "w": "comes",
+     "start": 1.32,
+     "end": 1.6
+    },
+    {
+     "w": "back.",
+     "start": 1.6,
+     "end": 1.96
+    }
+   ]
   },
   {
-   "start": 27.2,
-   "duration": 3.25,
+   "id": "L10",
+   "start": 26.221,
+   "duration": 2.084,
    "text": "Share your work. Not your life.",
-   "words": []
+   "words": [
+    {
+     "w": "Share",
+     "start": 0.06,
+     "end": 0.3
+    },
+    {
+     "w": "your",
+     "start": 0.3,
+     "end": 0.5
+    },
+    {
+     "w": "work.",
+     "start": 0.5,
+     "end": 0.88
+    },
+    {
+     "w": "Not",
+     "start": 1.12,
+     "end": 1.36
+    },
+    {
+     "w": "your",
+     "start": 1.36,
+     "end": 1.62
+    },
+    {
+     "w": "life.",
+     "start": 1.62,
+     "end": 1.88
+    }
+   ]
   },
   {
-   "start": 30.45,
-   "duration": 2.95,
-   "text": "Share Shield · Would you turn it on?",
-   "words": []
+   "id": "L11",
+   "start": 28.805,
+   "duration": 1.684,
+   "text": "Share Shield. Would you turn it on?",
+   "words": [
+    {
+     "w": "Share",
+     "start": 0.06,
+     "end": 0.26
+    },
+    {
+     "w": "Shield.",
+     "start": 0.26,
+     "end": 0.48
+    },
+    {
+     "w": "Would",
+     "start": 0.78,
+     "end": 0.96
+    },
+    {
+     "w": "you",
+     "start": 0.96,
+     "end": 1.1
+    },
+    {
+     "w": "turn",
+     "start": 1.1,
+     "end": 1.28
+    },
+    {
+     "w": "it",
+     "start": 1.28,
+     "end": 1.38
+    },
+    {
+     "w": "on?",
+     "start": 1.38,
+     "end": 1.52
+    }
+   ]
   }
  ]
 }

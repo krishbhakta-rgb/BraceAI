@@ -1,4 +1,4 @@
-"""Share Shield: music bed + SFX mix. Cue times are read from src/timeline.js (single source of truth).
+"""Share Shield: voiceover (assets/audio/vo/L*.wav) + music bed + SFX mix. Cue times are read from src/timeline.js (single source of truth).
 Writes assets/audio/mix_raw.wav and assets/audio/timing_final.json (for qa_watch.sh).
 Loudness to -14 LUFS / -1.5 dBTP is done by build.sh (ffmpeg loudnorm, 2 pass)."""
 import json, subprocess, os, numpy as np, soundfile as sf
@@ -23,6 +23,12 @@ def onset(x, lo_hz=120):
     return k * w / SR
 
 out = np.zeros((N, 2)); tt = np.arange(N) / SR
+# ---- voiceover: placements come from src/timeline.js; guard that word data matches vo/timing.json ----
+VT = {L['id']: L for L in json.load(open(A('vo', 'timing.json')))['lines']}
+for L in TL['vo']:
+    v = VT[L['id']]
+    assert abs(v['duration'] - L['duration']) < .01 and all(abs(a['start'] - b['start']) < .01 for a, b in zip(v['words'], L['words'])), L['id']
+
 # ---- music bed: shift so its first kick lands on the first flight (TL.pf1) ----
 bed = load(A('music.wav'))
 k0 = onset(bed[:int(8 * SR)]); off = TL['pf1'] - k0
@@ -64,7 +70,7 @@ for t in TL['tog']: cue('toggle', t, -3)
 # magic
 for k, t in enumerate(TL['fly']): cue('whoosh', t + TL['FLYD'] * .5, -14, peak=True, dk=False)
 cue('pop', TL['fly'][2] + TL['FLYD'], -3)                 # "3 held"
-cue('stack', TL['sweep'] + .55, -2, peak=True)
+cue('stack', TL['tidied'], -2, peak=True)
 for k in range(3): cue('tick', TL['blur'] + .12 * k + .15, -10, dk=False)
 # after
 cue('pop', TL['pop'], -9)
@@ -74,10 +80,18 @@ cue('stack', TL['scatter'] + .4, -8, peak=True, dk=False)
 cue('riser', TL['endcard'] - 1.6, -13, dk=False)
 cue('swell', TL['endcard'] + .1, -4)
 
+voc = np.zeros(N)
+for L in TL['vo']:
+    i, j = int((L['start'] - .12) * SR), int((L['start'] + L['duration'] + .25) * SR); voc[max(0, i):min(N, j)] = 1
+kk = int(.15 * SR); voc = np.convolve(voc, np.ones(kk) / kk, 'same')
+env *= 1 - (1 - 10 ** (-9 / 20)) * voc              # music -9 dB under the voice (smoothed)
 out += bed * (env * duck)[:, None] * 10 ** (3 / 20)
+for L in TL['vo']:                                   # voice on top, +4 dB
+    x = load(A('vo', L['id'] + '.wav')) * 10 ** (4 / 20)
+    i = int(L['start'] * SR); j = min(N, i + len(x)); out[i:j] += x[: j - i]
 ceil = 10 ** (-2 / 20)
 out = np.tanh(out / ceil) * ceil
 sf.write(A('mix_raw.wav'), out.astype(np.float32), SR, subtype='FLOAT')
-json.dump({'total': TOT, 'lines': [{'start': L['start'], 'duration': round(L['end'] - L['start'], 3), 'text': L['text'], 'words': []} for L in TL['lines']]},
+json.dump({'total': TOT, 'lines': [{'id': L['id'], 'start': L['start'], 'duration': L['duration'], 'text': L['text'], 'words': L['words']} for L in TL['vo']]},
           open(A('timing_final.json'), 'w'), indent=1, ensure_ascii=False)
 print('mix_raw.wav', TOT, 's')

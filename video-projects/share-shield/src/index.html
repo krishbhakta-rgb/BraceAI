@@ -330,8 +330,8 @@ function build(){
   $('eShield').innerHTML=shield(150).replace('vertical-align:middle','vertical-align:middle;margin-right:26px;margin-top:-18px');
   setWords($('hk'),[['Everyone saw that.']]);
   setWords($('ev'),[['Every.'],['Single.'],['Call.','y']]);
-  setWords($('af1'),[['Call over.']]);
-  setWords($('af2'),[['It all'],['comes back.','y']]);
+  setWords($('af1'),[['Call over,']]);
+  setWords($('af2'),[['and it all'],['comes back.','y']]);
   setWords($('oc1'),[['One']]); setWords($('oc2'),[['click.','y']]);
   setWords($('e1'),[['Share your work.']]); setWords($('e2'),[['Not your life.']]);
 }
@@ -460,7 +460,7 @@ function s2(t){
 /* ================= S3 Huddle: one click ================= */
 const SHARE_PX={x:690+352*2, y:170+327*2};
 function s3(t){
-  revealAt($('oc1'),t,[TL.oneClick]); revealAt($('oc2'),t,[TL.oneClick+.28]);
+  revealAt($('oc1'),t,[TL.ocW[0]]); revealAt($('oc2'),t,[TL.ocW[1]]);
   const press=Math.exp(-Math.pow((t-TL.click)/.06,2));
   const sh=$('hshare'); sh.style.transform=`scale(${(1-.06*press).toFixed(3)})`; sh.style.background=t>=TL.click?'#FFD60A':'#F5F5F0';
   const cq=E.inOut(P(t,TL.curMove,TL.click-.05)), cx=lerp(1620,SHARE_PX.x-6,cq), cy=lerp(1010,SHARE_PX.y-8,cq);
@@ -478,35 +478,35 @@ function s3(t){
 }
 /* ================= S5 end ================= */
 function s5(t){
-  revealAt($('e1'),t,[TL.share,TL.share+.2,TL.share+.4]); revealAt($('e2'),t,[TL.notLife,TL.notLife+.2,TL.notLife+.4]);
+  revealAt($('e1'),t,TL.e1W); revealAt($('e2'),t,TL.e2W);
   const out=E.inOut(P(t,TL.endcard-.4,TL.endcard+.02)); fadeEl($('lines'),1-out,{y:-60*out});
   const e=E.outCubic(P(t,TL.endcard+.05,TL.endcard+.6)); fadeEl($('endG'),e,{z:lerp(-220,0,e)}); $('endG').style.filter=`blur(${((1-e)*8).toFixed(2)}px)`;
   const c=E.outCubic(P(t,TL.cta,TL.cta+.4)); fadeEl($('cta'),c,{y:(1-c)*18});
 }
 /* ================= screen-space big type over the desktop ================= */
 function overlay(t){
-  revealAt($('hk'),t,[TL.hookText,TL.hookText+.2,TL.hookText+.36]);
-  const hkO=1-P(t,3.15,3.4); $('hk').style.opacity=hkO.toFixed(3);
-  $('scrim1').style.opacity=(E.outCubic(P(t,TL.hookText-.25,TL.hookText+.25))*(1-P(t,3.2,3.45))).toFixed(3);
+  revealAt($('hk'),t,TL.hookW);
+  const hkO=1-P(t,TL.pf1-.05,TL.pf1+.2); $('hk').style.opacity=hkO.toFixed(3);
+  $('scrim1').style.opacity=(E.outCubic(P(t,TL.hookText-.25,TL.hookText+.25))*(1-P(t,TL.pf1,TL.pf1+.25))).toFixed(3);
   revealAt($('ev'),t,TL.every);
   const evO=1-P(t,TL.everyOut,TL.everyOut+.18); $('ev').style.opacity=evO.toFixed(3);
   $('scrim2').style.opacity=(E.outCubic(P(t,TL.every[0]-.3,TL.every[0]+.1))*(1-P(t,TL.everyOut,TL.everyOut+.2))).toFixed(3);
-  revealAt($('af1'),t,[TL.after[0],TL.after[0]+.25]); revealAt($('af2'),t,[TL.after[1],TL.after[1]+.2,TL.after[1]+.42,TL.after[1]+.62]);
+  revealAt($('af1'),t,TL.af1W); revealAt($('af2'),t,TL.af2W);
   const afO=1-P(t,TL.afterOut,TL.afterOut+.15); $('af1').style.opacity=$('af2').style.opacity=afO.toFixed(3);
   $('scrim3').style.opacity=(E.outCubic(P(t,TL.after[0]-.3,TL.after[0]+.1))*(1-P(t,TL.afterOut,TL.afterOut+.2))).toFixed(3);
 }
 /* karaoke caption per magic beat */
-const CAPS=[{s:TL.beatA,e:TL.beatB,w:[['Notifications:',TL.beatA+.05],['held.',TL.fly[2]+TL.FLYD,1]]},
-            {s:TL.beatB,e:TL.beatC,w:[['Desktop:',TL.beatB+.05],['tidied.',TL.sweep+.75,1]]},
-            {s:TL.beatC,e:TL.magicEnd,w:[['Private',TL.beatC+.05],['tabs:',TL.beatC+.25],['blurred.',TL.blur+.45,1]]}];
+/* karaoke caption pill: lines without big type + the three magic beats (word-lit from the VO) */
 function captions(t){
   const box=$('caption'), pill=$('capPill'); let cur=null, k=-1;
-  CAPS.forEach((c,i)=>{ if(t>=c.s-.12 && t<c.e-.05){cur=c;k=i;} });
+  TL.caps.forEach((c,i)=>{ if(t>=c.s && t<c.e){cur=c;k=i;} });
   if(!cur){ box.style.opacity=0; return; }
   if(pill.dataset.k!=k){ pill.innerHTML=cur.w.map(([w,,key])=>`<span class="cw${key?' k':''}">${w}</span>`).join(' '); pill.dataset.k=k; }
-  const f=E.outCubic(P(t,cur.s-.12,cur.s+.08))*(1-P(t,cur.e-.2,cur.e-.05)*(k===2?1:0));
+  const next=TL.caps[k+1], chained=next && Math.abs(next.s-cur.e)<.01;
+  const prev=TL.caps[k-1], pch=prev && Math.abs(prev.e-cur.s)<.01;
+  const f=(pch?1:E.outCubic(P(t,cur.s,cur.s+.18)))*(chained?1:1-P(t,cur.e-.18,cur.e));
   box.style.opacity=f.toFixed(3);
-  pill.querySelectorAll('.cw').forEach((sp,i)=>sp.classList.toggle('on',t>=cur.w[i][1]));
+  pill.querySelectorAll('.cw').forEach((sp,i)=>sp.classList.toggle('on',t>=cur.w[i][1]-.04));
 }
 
 /* ===================== 3D CAMERA (same engine as "Unfollow Alerts") ===================== */
