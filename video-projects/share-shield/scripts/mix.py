@@ -87,7 +87,7 @@ kk = int(.15 * SR); voc = np.convolve(voc, np.ones(kk) / kk, 'same')
 env *= 1 - (1 - 10 ** (-9 / 20)) * voc              # music -9 dB under the voice (smoothed)
 out += bed * (env * duck)[:, None] * 10 ** (3 / 20)
 for L in TL['vo']:                                   # voice on top, +4 dB
-    x = load(A('vo', L['id'] + '.wav')) * 10 ** (4 / 20)
+    x = load(A('vo', L['id'] + '.wav')) * 10 ** (1 / 20)
     i = int(L['start'] * SR); j = min(N, i + len(x)); out[i:j] += x[: j - i]
 ceil = 10 ** (-2 / 20)
 out = np.tanh(out / ceil) * ceil

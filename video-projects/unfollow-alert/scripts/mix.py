@@ -93,7 +93,7 @@ cue('swell', LS['L10'] - 0.1, -6)
 # ---- voice on top ----
 for L in lines:
     if L['id'] in vo and not NO_VO:
-        x = vo[L['id']] * 10 ** (4 / 20); i = int(L['start'] * SR); j = min(N, i + len(x)); out[i:j] += x[: j - i]
+        x = vo[L['id']] * 10 ** (1 / 20); i = int(L['start'] * SR); j = min(N, i + len(x)); out[i:j] += x[: j - i]
 
 ceil = 10 ** (-2 / 20)
 out = np.tanh(out / ceil) * ceil

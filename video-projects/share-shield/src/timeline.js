@@ -18,7 +18,7 @@ const VO = {
   L11:{d:1.684, text:'Share Shield. Would you turn it on?', w:[['Share',.06,.26],['Shield.',.26,.48],['Would',.78,.96],['you',.96,1.1],['turn',1.1,1.28],['it',1.28,1.38],['on?',1.38,1.52]]},
 };
 // silence before each line (s): 0.3-0.6 inside a scene, >= 1.0 before a scene change, never > 1.2
-const GAP = {L1:.25, L2:.30, L3:.45, L4:1.05, L5:1.20, L6:1.20, L7:.45, L8:.45, L9:1.20, L10:1.10, L11:.50};
+const GAP = {L1:.25, L2:.30, L3:.45, L4:.75, L5:.85, L6:.90, L7:.45, L8:.45, L9:.90, L10:.80, L11:.50};
 const ORDER = Object.keys(VO);
 const LS = {}; let t = 0;
 for (const k of ORDER) { t += GAP[k]; LS[k] = +t.toFixed(3); t += VO[k].d; }
@@ -27,7 +27,7 @@ const W = (k, i) => +(LS[k] + VO[k].w[Math.min(i, VO[k].w.length - 1)][1]).toFix
 
 const TL = { TR: 0.8, PFD: 1.25, FLYD: 0.5, SWD: 0.6 };
 TL.total = +(LE('L11') + 2.0).toFixed(3);              // 1.5 s still hold + 0.5 s fade after the last word
-TL.FL = [null, LS.L4 - .8, LE('L4') + .15, LS.L6 - 1.0, LS.L10 - .8];
+TL.FL = [null, LS.L4 - .5, LE("L4") + .15, LS.L6 - 1.0, LS.L10 - .55];
 // ---- S1 hook + pain ----
 TL.barIn = 0.0; TL.pull0 = 1.0; TL.pull1 = 2.6;
 TL.hookText = W('L2', 0);
