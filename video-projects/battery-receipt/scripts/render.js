@@ -6,7 +6,8 @@
 // Usage:
 //   node scripts/render.js frames [fps=30] [workers=2]     -> renders/frames/%05d.png
 //   node scripts/render.js stills t1 t2 ...                -> renders/previews/still_<t>.png
-// Env: SUBFRAMES (default 6 = minimum per blurred frame, scaled up to 3x with speed; 0/1 = off), BLUR_PX (default 10), T_START/T_END (partial range), DSF (device scale).
+// Env: OUT (frames dir, default renders/frames), RESUME=1 (keep the dir and skip frames already on disk),
+//      SUBFRAMES (default 6 = minimum per blurred frame, scaled up to 3x with speed; 0/1 = off), BLUR_PX (default 10), T_START/T_END (partial range), DSF (device scale).
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -69,8 +70,8 @@ async function draw(page, t, fps) {
       const total = await probe.evaluate(() => window.getTotal()); await probe.close();
       const N = Math.ceil(total * fps);
       const I0 = Math.floor((+process.env.T_START || 0) * fps), I1 = process.env.T_END ? Math.min(N, Math.ceil(+process.env.T_END * fps)) : N;
-      const out = path.join(ROOT, 'renders/frames');
-      if (!process.env.T_START && !process.env.T_END) fs.rmSync(out, { recursive: true, force: true });
+      const out = path.resolve(ROOT, process.env.OUT || 'renders/frames'), RESUME = process.env.RESUME === '1';
+      if (!RESUME && !process.env.T_START && !process.env.T_END) fs.rmSync(out, { recursive: true, force: true });
       fs.mkdirSync(out, { recursive: true });
       console.log(`total ${total.toFixed(2)}s -> ${N} frames [${I0}, ${I1}), ${workers} workers, subframes ${SUB} above ${BLUR_PX} px/f`);
       let next = I0, done = 0, blurred = 0; const t0 = Date.now();
@@ -78,8 +79,10 @@ async function draw(page, t, fps) {
         const page = await openPage(browser, url);
         while (true) {
           const i = next++; if (i >= I1) break;
+          const fp = path.join(out, String(i).padStart(5, '0') + '.png');
+          if (RESUME && fs.existsSync(fp) && fs.statSync(fp).size > 0) { done++; continue; }
           const m = await draw(page, i / fps, fps); if (SUB > 1 && m > BLUR_PX) blurred++;
-          await page.screenshot({ path: path.join(out, String(i).padStart(5, '0') + '.png') });
+          await page.screenshot({ path: fp + '.tmp.png' }); fs.renameSync(fp + '.tmp.png', fp);   // atomic: a killed run never leaves a half frame
           if (++done % 60 === 0) console.log(`${done}/${I1 - I0} (${((Date.now() - t0) / 1000).toFixed(0)}s, ${blurred} blurred)`);
         }
         await page.close();

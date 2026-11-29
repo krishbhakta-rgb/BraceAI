@@ -9,7 +9,7 @@ const g8 = t => Math.ceil(t / E8 - 1e-6);                // 8th index at or afte
 const at8 = i => +(i * E8).toFixed(4);
 const snap = t => at8(g8(t));
 const read = s => s.replace(/[^A-Za-z0-9%~]/g, '').length / 15 + 1.5;   // playbook read floor
-const LS = {}, LE = k => +(LS[k] + VO[k].d).toFixed(3);
+const LS = {}, LE = k => +(LS[k] + (VO[k].e ?? VO[k].d) + 0.05).toFixed(3);   // end of speech (ignores room-tone tail)
 const W = (k, i) => +(LS[k] + VO[k].w[Math.min(i, VO[k].w.length - 1)][1]).toFixed(3);   // word start
 const WE = (k, i) => +(LS[k] + VO[k].w[Math.min(i, VO[k].w.length - 1)][2]).toFixed(3);  // word end
 const TL = { BPM, E8, cuts: {} };
@@ -21,7 +21,7 @@ LS.L1 = 0.30;
 TL.crashOut = cut('crashOut', Math.max(1.5, WE('L1', 2) + 0.12));      // after "again."
 TL.CR = 0.30;                                                          // crash length (9 frames @30)
 // ---------- S2 print ----------
-TL.printStart = cut('print', WE('L1', 4) - 0.1);                     // the printer answers "Who ate it?"
+TL.printStart = cut('print', W('L1', 3));                             // the printer answers "Who ate it?"
 TL.printDur = 2.1;
 TL.printEnd = TL.printStart + TL.printDur;
 TL.titleIn = TL.printStart + 0.3;
@@ -30,7 +30,7 @@ LS.L2 = +Math.max(LE('L1') + 0.35, read(TL.capL1) + 0.1).toFixed(3);
 TL.crashIn = cut('crashIn', Math.max(LE('L2') + 0.15, TL.printEnd + 0.25, TL.titleIn + read('Battery Receipt') + 0.1));
 TL.CI = 0.27;
 LS.L3 = +(TL.crashIn + 0.3).toFixed(3);
-LS.L4 = +(LE('L3') + 0.2).toFixed(3);
+LS.L4 = +(LE('L3') + 0.15).toFixed(3);
 TL.RAMP = 0.36;
 TL.ramp1 = cut('ramp1', Math.max(LE('L4') + 0.1, TL.crashIn + TL.CI + read('Instagram 41% mostly while your screen was off')));
 LS.L5 = +(TL.ramp1 + TL.RAMP + 0.05).toFixed(3);
