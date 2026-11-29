@@ -29,8 +29,8 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased}
 #title .m{display:block;overflow:hidden;padding-bottom:10px}
 #title .m span{display:inline-block}
 #title .r{color:var(--red)}
-#cap{left:0;width:1920px;bottom:70px;text-align:center;white-space:nowrap;font:600 60px/1.1 var(--cap);color:#fff;letter-spacing:-0.005em;
-  text-shadow:0 2px 18px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.6)}
+#cap{left:50%;bottom:62px;text-align:center;white-space:nowrap;font:600 60px/1.1 var(--cap);color:#fff;letter-spacing:-0.005em;
+  padding:12px 34px 16px;border-radius:22px;background:rgba(11,11,12,.78);box-shadow:0 12px 40px -12px rgba(0,0,0,.7)}
 #cap .cw{display:inline-block;margin:0 .12em}
 #cap .k.on{color:var(--red)}
 #end{left:120px;top:0;height:1080px;display:flex;flex-direction:column;justify-content:center;opacity:0}
@@ -131,7 +131,7 @@ haze.position.set(0, 70, -150); haze.target.position.set(0, 0, -95); scene.add(h
 const rim2 = new THREE.SpotLight(0xdfe6f0, 2200, 0, 0.3, 0.9, 2);
 rim2.position.set(-30, 9, -26); rim2.target.position.set(0, 1, -2); scene.add(rim2, rim2.target); scene.add(rim, rim.target);
 const fill = new THREE.HemisphereLight(0x9aa3b0, 0x0b0b0c, 0.25); scene.add(fill);
-const sweep = new THREE.SpotLight(0xffffff, 900, 0, 0.18, 1.0, 2);     // ambient: a soft pool that drifts over the floor
+const sweep = new THREE.SpotLight(0xfff0e0, 2600, 0, 0.07, 1.0, 2);     // ambient: a soft pool that drifts over the floor
 sweep.position.set(0, 60, 0); scene.add(sweep, sweep.target);
 
 // floor
@@ -542,9 +542,13 @@ function applyScene(t) {
     k = 'set' + press + '_' + done; draw = () => drawSettings(press, done);
   }
   if (k !== screenKey) { draw(); screenTex.needsUpdate = true; screenKey = k; }
+  // end card: the red light breathes like a low-battery pulse (ambient motion while the text holds still)
+  const br = t > TL.rise ? 0.5 + 0.5 * Math.cos(2 * Math.PI * (t - TL.rise) / 1.4) : 1;
+  haze.intensity = (t > TL.rise ? 14000 : 9000) * (0.2 + 0.8 * br); rim.intensity = 1500 * (0.3 + 0.7 * br);
   // ambient light pool drifting across the floor
-  sweep.target.position.set(-14 + 10 * Math.sin(t * 0.21), 0, -10 + 6 * Math.cos(t * 0.17));
-  sweep.position.set(sweep.target.position.x + 6, 60, sweep.target.position.z + 4);
+  const cs = camState(t), sp = cs.dist * 0.22;
+  sweep.target.position.set(cs.tg.x + sp * Math.sin(t * 0.9), cs.tg.y, cs.tg.z + sp * 0.6 * Math.cos(t * 0.7));
+  sweep.position.set(sweep.target.position.x - 10, 70, sweep.target.position.z + 8);
 }
 
 // ---------------------------------------------------------------- camera (spherical rig, log-space distance)
@@ -569,24 +573,24 @@ K(TL.printStart, Sx(V(0, 0.4, -4.5), 31.5, -0.45, 0.86, 30, 1.0));
 K(TL.printStart + 0.45, Sx(V(-0.6, 0.6, -15.8), 26, -0.80, 0.50, 30, 1.0), 'out');
 K(TL.crashIn, Sx(V(-0.9, 0.6, -18.2), 24.5, -0.86, 0.47, 30, 1.0));
 // S3: crash in to the receipt, macro push along it with speed-ramped slides
-K(TL.crashIn + TL.CI, Sx(B_INSTA, 13.6, -0.07, 1.02, 30, 0.3), 'crash');
-K(TL.ramp1, Sx(B_INSTA.clone().add(V(0, 0, -0.2)), 12.9, -0.04, 1.03, 30, 0.3));
-K(TL.ramp1 + TL.RAMP, Sx(B_MAPS, 13.2, -0.06, 1.02, 30, 0.3), 'ramp');
-K(TL.ramp2, Sx(B_MAPS.clone().add(V(0, 0, -0.2)), 12.6, -0.03, 1.03, 30, 0.3));
-K(TL.ramp2 + TL.RAMP, Sx(B_GAME, 13.0, -0.07, 1.02, 30, 0.3), 'ramp');
-K(TL.crashOut2, Sx(B_GAME.clone().add(V(0, 0, -0.2)), 12.4, -0.04, 1.03, 30, 0.3));
+K(TL.crashIn + TL.CI, Sx(B_INSTA.clone().add(V(0.4, 0, 0)), 14.4, -0.09, 1.0, 30, 0.3), 'crash');
+K(TL.ramp1, Sx(B_INSTA.clone().add(V(-0.4, 0, -0.45)), 11.3, -0.03, 1.04, 30, 0.3));
+K(TL.ramp1 + TL.RAMP, Sx(B_MAPS.clone().add(V(0.4, 0, 0)), 14.0, -0.08, 1.0, 30, 0.3), 'ramp');
+K(TL.ramp2, Sx(B_MAPS.clone().add(V(-0.4, 0, -0.45)), 11.1, -0.02, 1.04, 30, 0.3));
+K(TL.ramp2 + TL.RAMP, Sx(B_GAME.clone().add(V(0.4, 0, 0)), 13.9, -0.09, 1.0, 30, 0.3), 'ramp');
+K(TL.crashOut2, Sx(B_GAME.clone().add(V(-0.4, 0, -0.45)), 10.8, -0.02, 1.04, 30, 0.3));
 // S4: crash out as the phone lifts, orbit around the exploded battery (fast -> slow)
 K(TL.crashOut2 + TL.CO2, Sx(V(1.0, 7.5, 5.0), 60, -1.0, 0.36, 30, 0.6), 'crash');
 K(TL.orbit0 + TL.ORD, Sx(V(3.0, 10.3, 6.6), 50, 0.32, 0.10, 30, 0.6), 'outExpo');
-K(TL.whip, Sx(V(3.0, 10.3, 6.6), 48.5, 0.38, 0.10, 30, 0.6));
+K(TL.whip, Sx(V(3.0, 10.3, 6.6), 46.5, 0.44, 0.10, 30, 0.6));
 // S5: whip pan back to the phone on the table (state swaps at the blurred midpoint)
 K(TL.whip + TL.WH, Sx(A_CARD, 15.5, -0.05, 1.15, 30, 0.4), 'quint');
-K(TL.crashIn2, Sx(A_CARD, 14.6, -0.02, 1.16, 30, 0.4));
+K(TL.crashIn2, Sx(A_CARD.clone().add(V(-0.3, 0, -0.2)), 13.4, 0.03, 1.18, 30, 0.4));
 K(TL.crashIn2 + TL.CI2, Sx(A_PLUS, 9.6, 0.0, 1.18, 30, 0.4), 'crash');
-K(TL.rise, Sx(A_PLUS, 9.1, 0.02, 1.18, 30, 0.4));
+K(TL.rise, Sx(A_PLUS.clone().add(V(-0.3, 0, 0)), 8.4, 0.05, 1.2, 30, 0.4));
 // S6: speed-ramped rise and twist to the top-down hero, then slow drift
 K(TL.rise + TL.RISE, Sx(V(-8.9, 0.5, -15.2), 46, -0.38, 0.46, 30, 0.8), 'outExpo');
-K(TL.total + 0.5, Sx(V(-8.9, 0.5, -15.5), 43.5, -0.42, 0.45, 30, 0.8));
+K(TL.total + 0.5, Sx(V(-9.6, 0.5, -14.6), 36.0, -0.12, 0.42, 30, 0.8));
 
 const camera = new THREE.PerspectiveCamera(30, 1920 / 1080, 0.5, 400);
 function camState(t) {
@@ -636,7 +640,7 @@ function updateDOM(t) {
     if (capId !== c.id) { cap.innerHTML = c.w.map(([w], i) => `<span class="cw${c.key.includes(i) ? ' k' : ''}">${w}</span>`).join(' '); capId = c.id; }
     const inU = outCubicBezier(P(t, c.s, c.s + 0.2)), outU = P(t, c.e - 0.14, c.e);
     cap.style.opacity = inU * (1 - outU);
-    cap.style.transform = `translateY(${(1 - inU) * 22 + outU * 10}px)`;
+    cap.style.transform = `translateX(-50%) translateY(${(1 - inU) * 22 + outU * 10}px)`;
     [...cap.children].forEach((s, i) => { s.classList.toggle('on', t >= c.w[i][1] - 0.04); });
   }
   // end card

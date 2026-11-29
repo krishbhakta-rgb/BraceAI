@@ -4,11 +4,12 @@
 // Then a BPM in 96-112 is chosen so the camera cuts sit on the 8th-note grid, and cuts are snapped to it.
 (function (root) {
 const VO = root.VO_DATA || (typeof require !== 'undefined' ? require('./vo_data.js') : null);
-const GAP = {L1: .20, L2: .42, L3: .45, L4: .40, L5: .72, L6: .95, L7: .55, L8: .50, L9: .85, L10: .65, L11: .95};
+const GAP = {L1: .15, L2: .30, L3: .32, L4: .30, L5: .55, L6: .85, L7: .40, L8: .40, L9: .62, L10: .50, L11: .70};
 const ORDER = Object.keys(GAP);
 const LS = {}; let t = 0;
-for (const k of ORDER) { t += GAP[k]; LS[k] = +t.toFixed(3); t += VO[k].d; }
-const LE = k => +(LS[k] + VO[k].d).toFixed(3);
+const LEN = k => VO[k].e || VO[k].d;                     // spoken length (trailing silence excluded)
+for (const k of ORDER) { t += GAP[k]; LS[k] = +t.toFixed(3); t += LEN(k); }
+const LE = k => +(LS[k] + LEN(k)).toFixed(3);
 const W = (k, i) => +(LS[k] + VO[k].w[Math.min(i, VO[k].w.length - 1)][1]).toFixed(3);
 const WE = (k, i) => +(LS[k] + VO[k].w[Math.min(i, VO[k].w.length - 1)][2]).toFixed(3);
 
