@@ -65,7 +65,7 @@ async function shot({ cdp }, file) {
       const N = Math.ceil(total * fps);
       const I0 = Math.floor((+process.env.T_START || 0) * fps), I1 = process.env.T_END ? Math.min(N, Math.ceil(+process.env.T_END * fps)) : N;
       const out = process.env.OUT ? path.resolve(process.env.OUT) : path.join(ROOT, 'renders/frames');
-      if (!process.env.T_START && !process.env.T_END) fs.rmSync(out, { recursive: true, force: true });
+      if (!process.env.T_START && !process.env.T_END && !process.env.SKIP_EXISTING) fs.rmSync(out, { recursive: true, force: true });
       fs.mkdirSync(out, { recursive: true });
       console.log(`total ${total}s -> ${N} frames [${I0}, ${I1}) @${fps}, DSF ${DSF}, ${workers} workers`);
       let next = I0, done = 0, blurred = 0; const t0 = Date.now();
