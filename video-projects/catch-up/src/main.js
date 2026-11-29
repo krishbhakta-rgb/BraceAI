@@ -352,7 +352,7 @@ function buildPoses() {
     return stopPose(b, Math.max(14, snipW[b.si] * (i === 3 ? 1.45 : 1.75) / fw), fov, i === 3 ? 1.35 : 1.15); });
   const s0 = cyl(K.S[0].p);
   K.A0 = pose(V3(20, 6, 38), V3(-24, 22, -5), 48, .7);
-  K.A1 = orbit(dolly(K.A0, .92), .1);
+  K.A1 = orbit(dolly(K.A0, .84), .22); K.A1.p.y -= 4.5; K.A1.q.y -= 4.5;
   // clear the line of sight to each burst bubble
   for (const [i, Sp] of K.S.entries()) { const b = stopBubbles[i], seg = new THREE.Line3(Sp.p, b.pos), cp = V3();
     for (const o of bubbles) { if (stopBubbles.includes(o)) continue; seg.closestPointToPoint(o.pos, true, cp);
@@ -375,10 +375,10 @@ function buildPoses() {
   const Wf = (PH.w / 2 - xL) / .53, d = Wf / (2 * Math.tan(15 * Math.PI / 180) * W / H);
   const qC = phoneLocal(V3(xL + Wf / 2, SCR.h / 2 - (pb.y + pb.h / 2 - 6) * K_PT, SCR.z));
   K.C0 = pose(qC.clone().add(scrN.clone().multiplyScalar(d)), qC, 30, .45);
-  K.C1 = orbit(dolly(K.C0, .94), -.05);
+  K.C1 = orbit(dolly(K.C0, .82), -.13);
   // end: phone on the right third, type on the left
   K.E0 = pose(V3(-6, 19, 66), V3(-15.5, 12.5, 0), 30, .4);
-  K.E1 = orbit(K.E0, .14, 0, V3(0, 11, 0));
+  K.E1 = orbit(dolly(K.E0, .88), .24, 0, V3(0, 11, 0));
 }
 
 function camAt(t) {
@@ -406,8 +406,8 @@ function camAt(t) {
   if (t < T.crashIn) return orbit(K.X0, .42 * E.inOut(P(t, x0, T.crashIn + .4)), -.08 * E.inOut(P(t, x0, T.crashIn + .4)));   // slow orbit
   if (t < ci1) { const u = P(t, T.crashIn, ci1); const src = orbit(K.X0, .42 * E.inOut(P(T.crashIn, x0, T.crashIn + .4)), -.08 * E.inOut(P(T.crashIn, x0, T.crashIn + .4)));
     return mixLog(src, K.C0, E.in2(u) * .3 + .7 * E.whip(u), E.back(u, .8)); }             // crash in through the chip
-  if (t < T.endCrash) return mixLog(K.C0, K.C1, E.out3(P(t, ci1, T.endCrash + .6)));       // slow-mo push
-  if (t < ec1) { const u = P(t, T.endCrash, ec1); const src = mixLog(K.C0, K.C1, E.out3(P(T.endCrash, ci1, T.endCrash + .6))); return mixLog(src, K.E0, E.whip(u), E.back(u, 1.1)); }
+  if (t < T.endCrash) return mixLog(K.C0, K.C1, E.inertia(P(t, ci1, T.endCrash + .6)));       // slow-mo push
+  if (t < ec1) { const u = P(t, T.endCrash, ec1); const src = mixLog(K.C0, K.C1, E.inertia(P(T.endCrash, ci1, T.endCrash + .6))); return mixLog(src, K.E0, E.whip(u), E.back(u, 1.1)); }
   return mixLog(K.E0, K.E1, E.inertia(P(t, ec1, TL.total)));
 }
 
@@ -450,7 +450,10 @@ function updateWorld(t) {
     for (let i = 0; i < bubbles.length; i++) {
       const b = bubbles[i], m = b.mesh;
       const bob = .25 * Math.sin(t * 1.1 + i * .7);
-      if (t < c0) { m.position.set(b.pos.x, b.pos.y + bob, b.pos.z); m.rotation.copy(b.rot); m.scale.setScalar(b.s); m.visible = true; continue; }
+      if (t < c0) {
+        const sp = b.helix ? .11 * (Math.min(t, T.whipUp) - T.whipUp) : 0;           // tower spins, unwinding to rest at the whip
+        if (sp) { const a = b.a + sp; m.position.set(AX.x + b.rad * Math.cos(a), b.pos.y + bob, AX.z + b.rad * Math.sin(a)); m.rotation.set(b.rot.x, b.rot.y - sp, b.rot.z, 'YXZ'); m.scale.setScalar(b.s); m.visible = true; continue; }
+        m.position.set(b.pos.x, b.pos.y + bob, b.pos.z); m.rotation.copy(b.rot); m.scale.setScalar(b.s); m.visible = true; continue; }
       const order = clamp((b.pos.y - 22) / 90) * .7 + (b.helix ? 0 : .12);
       const u = P(t, c0 + order * .55, c0 + order * .55 + .38);
       if (u >= 1) { m.visible = false; continue; } m.visible = true;
@@ -468,6 +471,14 @@ function updateWorld(t) {
     const S = slabs[k], m = S.mesh;
     const lift = E.back(P(t, ex + .07 * k, ex + .07 * k + .55), .7);
     const out = P(t, T.crashIn + .02, T.crashIn + D.crashIn * .8);
+    const endT = T.endCrash + D.endCrash * .6;
+    if (t >= endT) {                                           // end card: the 3 lines float in a slowly turning stack
+      const u = E.out3(P(t, endT, endT + .9)), sp = (t - endT) * .16;
+      m.visible = true; S.face.opacity = S.side.opacity = 1; S.face.emissiveIntensity = .5; S.side.emissiveIntensity = .5;
+      const ang = -.55 + sp + k * .0;
+      m.position.set(lerp(0, -6.8, u) + Math.sin(ang) * (k - 1) * 1.6, 1.6 + (1 - k) * 2.6 * u + .1 * Math.sin(t * 1.4 + k), lerp(SCR.z, 4 + k * 1.8, u));
+      m.scale.setScalar(lerp(.6, 1.15, u)); m.rotation.set(0, .5 - .25 * Math.sin(sp + k * .5), 0); continue;
+    }
     m.visible = t >= ex && out < 1;
     if (!m.visible) continue;
     const hlOn = [T.hl[0], T.hl[1], T.hl[2]].map((h, j) => P(t, h - .05, h + .25) * (j === 2 ? 1 : 1 - P(t, T.hl[j + 1] - .05, T.hl[j + 1] + .25)));
