@@ -6,12 +6,12 @@
 // Usage:
 //   node scripts/render.js frames [fps=60] [workers=2]   -> renders/frames/%05d.png (+ meta.json)
 //   node scripts/render.js stills t1 t2 ...              -> renders/previews/still_<t>.png
-// Env: DSF (device scale, 2 = 3840x2160), SUBFRAMES (min sub-frames, default 6), BLUR_PX (default 10),
+// Env: DSF (device scale, 2 = 3840x2160), SUBFRAMES (min sub-frames, default 5), BLUR_PX (default 10),
 //      T_START / T_END (partial range, keeps existing frames), OUT (frames dir)
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const DSF = +(process.env.DSF || 1), SUB = +(process.env.SUBFRAMES ?? 6), BLUR_PX = +(process.env.BLUR_PX || 10);
+const DSF = +(process.env.DSF || 1), SUB = +(process.env.SUBFRAMES ?? 5), BLUR_PX = +(process.env.BLUR_PX || 10);
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png', '.json': 'application/json' };
 
 const serve = () => new Promise(res => {
@@ -36,8 +36,8 @@ async function openPage(browser, url) {
 async function draw({ page }, t, fps) {
   return page.evaluate(([t, fps, SUB, BLUR_PX]) => new Promise(r => {
     const m = window.motionAt(t, fps);
-    const n = Math.min(SUB * 3, Math.max(SUB, Math.ceil(m * 0.5 / 5)));   // each sub-step moves <= ~5 px
-    if (SUB > 1 && m > BLUR_PX) window.renderFrameBlur(t, n, 0.5 / fps); else window.renderFrame(t);
+    const n = Math.min(12, Math.max(SUB, Math.ceil(m * 0.5 / 6)));   // each sub-step moves <= ~6 px (capped at 12)
+    if (SUB > 1 && m > BLUR_PX) window.renderFrameBlur(t, n, 0.5 / fps, m); else window.renderFrame(t);
     requestAnimationFrame(() => requestAnimationFrame(() => r(m)));
   }), [t, fps, SUB, BLUR_PX]);
 }
