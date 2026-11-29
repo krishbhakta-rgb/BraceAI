@@ -68,6 +68,7 @@ const frame = (page, t, sub) => page.evaluate(([t, sub]) => new Promise(r => { w
       const page = await openPage(browser, url);
       while (true) {
         const i = next++; if (i >= I1) break;
+        if (process.env.ONLY_BLURRED && subs[i] <= 1) continue;
         await frame(page, i / fps, subs[i]);
         await page.screenshot({path: path.join(out, String(i).padStart(5, '0') + '.png')});
         if (++done % 30 === 0) console.log(`${done}/${I1 - I0} (${((Date.now() - t0) / 1000).toFixed(0)}s)`);

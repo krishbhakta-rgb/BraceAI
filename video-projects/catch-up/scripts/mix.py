@@ -38,6 +38,7 @@ cue('drain', TL['collapse'], -5, dk=4)
 cue('chime', TL['cardIn'] + .1, -9)
 for k in (0, 2): cue('slide', TL['hl'][k], -12 - 2 * k)
 cue('tap', TL['chipTap'], -8)
+cue('slide', TL['cta'] + 2.0, -15)          # slabs dock back into the phone
 # the one impact: hollow kayak knock on "kayaks"
 cue('knock', TL['kayakW'][5], -3, dk=6)
 

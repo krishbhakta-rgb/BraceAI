@@ -408,7 +408,7 @@ function camAt(t) {
     return mixLog(src, K.C0, E.in2(u) * .3 + .7 * E.whip(u), E.back(u, .8)); }             // crash in through the chip
   if (t < T.endCrash) return mixLog(K.C0, K.C1, E.inertia(P(t, ci1, T.endCrash + .6)));       // slow-mo push
   if (t < ec1) { const u = P(t, T.endCrash, ec1); const src = mixLog(K.C0, K.C1, E.inertia(P(T.endCrash, ci1, T.endCrash + .6))); return mixLog(src, K.E0, E.whip(u), E.back(u, 1.1)); }
-  return mixLog(K.E0, K.E1, P(t, ec1, TL.total));
+  { const Pz = mixLog(K.E0, K.E1, P(t, ec1, TL.total)); return dolly(Pz, 1 - .16 * E.inOut(P(t, T.cta - .1, T.cta + .75)) - .06 * E.inOut(P(t, T.cta + 1.9, T.cta + 2.6))); }
 }
 
 // ---------------------------------------------------------------- world state at t
@@ -478,7 +478,10 @@ function updateWorld(t) {
       m.visible = true; S.face.opacity = S.side.opacity = 1; S.face.emissiveIntensity = .5; S.side.emissiveIntensity = .5;
       const ang = -.55 + sp + k * .0;
       m.position.set(lerp(0, -6.8, u) + Math.sin(ang) * (k - 1) * 1.6, 1.6 + (1 - k) * 2.6 * u + .45 * Math.sin(t * 2.6 + k * 1.3) * u, lerp(SCR.z, 4 + k * 1.8, u));
-      m.scale.setScalar(lerp(.6, 1.15, u)); m.rotation.set(.12 * Math.sin(t * 1.9 + k), .45 - .38 * Math.sin(t * 1.5 + k * .9), .05 * Math.sin(t * 2.2 + k)); continue;
+      m.scale.setScalar(lerp(.6, 1.15, u)); m.rotation.set(.12 * Math.sin(t * 1.9 + k), .45 - .38 * Math.sin(t * 1.5 + k * .9), .05 * Math.sin(t * 2.2 + k));
+      const dk = E.inOut(P(t, T.cta + 1.9 + .08 * k, T.cta + 2.5 + .08 * k));            // the 3 lines dock back into the phone
+      if (dk > 0) { m.position.lerp(S.home, dk); m.scale.setScalar(lerp(m.scale.x, 1, dk)); m.rotation.set(m.rotation.x * (1 - dk), m.rotation.y * (1 - dk), m.rotation.z * (1 - dk)); m.visible = dk < .999; }
+      continue;
     }
     m.visible = t >= ex && out < 1;
     if (!m.visible) continue;
@@ -570,7 +573,8 @@ function renderFrame(t, opt = {}) {
     renderer.setRenderTarget(rtAcc); renderer.setClearColor(0x000000, 1); renderer.clear();
     for (let k = 0; k < n; k++) {
       renderGL(t + ((k + .5) / n - .5) * sh / FPS);
-      matAcc.uniforms.tSrc.value = rtDof.texture; matAcc.uniforms.uW.value = 1 / n; pass(matAcc, rtAcc);
+      matAcc.uniforms.tSrc.value = rtDof.texture; matAcc.uniforms.uW.value = 1 / n;
+      renderer.autoClear = false; pass(matAcc, rtAcc); renderer.autoClear = true;   // accumulate (no clear between sub-frames)
     }
     updateWorld(t); matOut.uniforms.tSrc.value = rtAcc.texture;
   }
