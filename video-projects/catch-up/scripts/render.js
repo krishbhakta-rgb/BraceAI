@@ -1,6 +1,7 @@
 // Deterministic frame renderer for the Three.js page. Serves the project over a local HTTP server (ES modules
 // do not load from file://), calls window.renderFrame(t, {sub}) per frame, captures PNG frames.
 //   node scripts/render.js frames [fps=30] [workers=2]   -> renders/frames/%05d.png (+ meta.json)
+//   RESUME=1 skips frames that already exist as complete PNGs (and never wipes renders/frames)
 //   node scripts/render.js stills t1 t2 ...             -> renders/previews/still_<t>.png
 // Motion blur: frames whose camera moves faster than BLUR_PX (px/frame, from window.motionAt) are rendered as
 // SUBFRAMES sub-times across a 180-degree shutter and averaged in-page (float accumulation). Still frames render once.
@@ -59,7 +60,7 @@ const frame = (page, t, sub, fps = 30) => page.evaluate(([t, sub, fps]) => new P
     const subs = mv.map(m => SUB > 1 && m > BLUR_PX ? SUB : 1);
     const I0 = Math.floor((+process.env.T_START || 0) * fps), I1 = process.env.T_END ? Math.ceil(+process.env.T_END * fps) : N;
     const out = path.join(ROOT, 'renders/frames');
-    if (!process.env.T_START && !process.env.T_END) fs.rmSync(out, {recursive: true, force: true});
+    if (!process.env.T_START && !process.env.T_END && !process.env.RESUME) fs.rmSync(out, {recursive: true, force: true});
     fs.mkdirSync(out, {recursive: true});
     console.log(`total ${total.toFixed(2)}s -> ${N} frames, ${workers} workers, ${subs.filter(s => s > 1).length} motion-blurred (x${SUB})`);
     // hand out frames in order of cost so workers finish together
@@ -69,6 +70,10 @@ const frame = (page, t, sub, fps = 30) => page.evaluate(([t, sub, fps]) => new P
       while (true) {
         const i = next++; if (i >= I1) break;
         if (process.env.ONLY_BLURRED && subs[i] <= 1) continue;
+        if (process.env.RESUME) {                      // resumable: skip frames already on disk as complete PNGs
+          const f = path.join(out, String(i).padStart(5, '0') + '.png');
+          if (fs.existsSync(f)) { const b = fs.readFileSync(f); if (b.length > 1000 && b.slice(-8, -4).toString() === 'IEND') { done++; continue; } }
+        }
         await frame(page, i / fps, subs[i], fps);
         await page.screenshot({path: path.join(out, String(i).padStart(5, '0') + '.png')});
         if (++done % 30 === 0) console.log(`${done}/${I1 - I0} (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
