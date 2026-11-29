@@ -378,7 +378,7 @@ function buildPoses() {
   K.C1 = orbit(dolly(K.C0, .82), -.13);
   // end: phone on the right third, type on the left
   K.E0 = pose(V3(-6, 19, 66), V3(-15.5, 12.5, 0), 30, .4);
-  K.E1 = orbit(dolly(K.E0, .88), .24, 0, V3(0, 11, 0));
+  K.E1 = orbit(dolly(K.E0, .8), .3, -.06, V3(0, 11, 0));
 }
 
 function camAt(t) {
@@ -408,7 +408,7 @@ function camAt(t) {
     return mixLog(src, K.C0, E.in2(u) * .3 + .7 * E.whip(u), E.back(u, .8)); }             // crash in through the chip
   if (t < T.endCrash) return mixLog(K.C0, K.C1, E.inertia(P(t, ci1, T.endCrash + .6)));       // slow-mo push
   if (t < ec1) { const u = P(t, T.endCrash, ec1); const src = mixLog(K.C0, K.C1, E.inertia(P(T.endCrash, ci1, T.endCrash + .6))); return mixLog(src, K.E0, E.whip(u), E.back(u, 1.1)); }
-  return mixLog(K.E0, K.E1, E.inertia(P(t, ec1, TL.total)));
+  return mixLog(K.E0, K.E1, P(t, ec1, TL.total));
 }
 
 // ---------------------------------------------------------------- world state at t
@@ -439,6 +439,7 @@ function updateWorld(t) {
   // phone float (ambient motion that keeps holds alive)
   phoneRoot.position.y = 11.2 + .12 * Math.sin(t * 1.3);
   phoneRoot.rotation.z = .006 * Math.sin(t * .9 + 1);
+  { const e0 = T.endCrash + D.endCrash; phoneRoot.rotation.y = t > e0 ? -.5 * Math.sin(Math.PI * .5 * Math.min(1, (t - e0) / 2.6)) + .9 * Math.max(0, (t - e0 - 1.4)) / 3.4 * 0 - .5 * Math.sin(Math.PI * Math.max(0, t - e0) / 4.6) : 0; }
   phoneRoot.updateMatrixWorld(true);
   for (const f of farB) { const a = f.ang + f.sp * t; f.m.position.set(AX.x + f.rad * Math.cos(a), f.yy + 2 * Math.sin(t * .5 + f.ph), AX.z + f.rad * Math.sin(a)); }
   // tower: gentle bob; collapse streams every bubble into the screen
@@ -476,8 +477,8 @@ function updateWorld(t) {
       const u = E.out3(P(t, endT, endT + .9)), sp = (t - endT) * .16;
       m.visible = true; S.face.opacity = S.side.opacity = 1; S.face.emissiveIntensity = .5; S.side.emissiveIntensity = .5;
       const ang = -.55 + sp + k * .0;
-      m.position.set(lerp(0, -6.8, u) + Math.sin(ang) * (k - 1) * 1.6, 1.6 + (1 - k) * 2.6 * u + .1 * Math.sin(t * 1.4 + k), lerp(SCR.z, 4 + k * 1.8, u));
-      m.scale.setScalar(lerp(.6, 1.15, u)); m.rotation.set(0, .5 - .25 * Math.sin(sp + k * .5), 0); continue;
+      m.position.set(lerp(0, -6.8, u) + Math.sin(ang) * (k - 1) * 1.6, 1.6 + (1 - k) * 2.6 * u + .45 * Math.sin(t * 2.6 + k * 1.3) * u, lerp(SCR.z, 4 + k * 1.8, u));
+      m.scale.setScalar(lerp(.6, 1.15, u)); m.rotation.set(.12 * Math.sin(t * 1.9 + k), .45 - .38 * Math.sin(t * 1.5 + k * .9), .05 * Math.sin(t * 2.2 + k)); continue;
     }
     m.visible = t >= ex && out < 1;
     if (!m.visible) continue;
