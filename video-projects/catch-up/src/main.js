@@ -100,7 +100,7 @@ phoneRoot.position.set(0, 11.2, 0); phone.rotation.x = -.105;
 const SCR = {w: 6.62, h: 6.62 * PT_H / PT_W, z: PH.depth / 2 + PH.bev + .004};
 const K_PT = SCR.w / PT_W;
 const ptToLocal = (px, py, z = SCR.z) => V3(-SCR.w / 2 + px * K_PT, SCR.h / 2 - py * K_PT, z);
-const UI_S = 4;                                                    // 4 px per pt -> 1572 x 3408
+const UI_S = 6;                                                    // 6 px per pt -> 2358 x 5112 (sharp at 4K)
 const uiCanvas = document.createElement('canvas'); uiCanvas.width = PT_W * UI_S; uiCanvas.height = PT_H * UI_S;
 const uiCtx = uiCanvas.getContext('2d');
 const uiTex = new THREE.CanvasTexture(uiCanvas); uiTex.colorSpace = THREE.SRGBColorSpace; uiTex.anisotropy = ANISO;
@@ -241,7 +241,7 @@ function buildTower() {
 }
 
 // ---------------------------------------------------------------- summary slabs (3D glass rows)
-const SLAB_S = 5;                                                 // px per pt for slab faces
+const SLAB_S = 7;                                                 // px per pt for slab faces
 const slabs = [];
 function slabTex(k, opts) {
   const c = document.createElement('canvas'); c.width = ROW_W * SLAB_S; c.height = ROW_H * SLAB_S;
@@ -278,10 +278,10 @@ const cocCommon = `
   float viewZ(vec2 uv){ float d = texture2D(tDepth, uv).x; return (uNear*uFar)/((uFar-uNear)*d - uFar); }
   float coc(vec2 uv){ float z = -viewZ(uv); return clamp(uAper * (1. - uFocus/z) * 22., -uMaxR, uMaxR); }   // px (full res), signed (near < 0)
 `;
-const matCoc = new THREE.ShaderMaterial({uniforms: {tColor: {value: null}, tDepth: {value: null}, uNear: {value: .5}, uFar: {value: 4000}, uFocus: {value: 30}, uAper: {value: 1}, uMaxR: {value: 26}},
+const matCoc = new THREE.ShaderMaterial({uniforms: {tColor: {value: null}, tDepth: {value: null}, uNear: {value: .5}, uFar: {value: 4000}, uFocus: {value: 30}, uAper: {value: 1}, uMaxR: {value: 26 * PR}},
   vertexShader: VS, fragmentShader: `varying vec2 vUv; uniform sampler2D tColor; ${cocCommon}
   void main(){ gl_FragColor = vec4(texture2D(tColor, vUv).rgb, coc(vUv)); }`, depthTest: false, depthWrite: false});
-const matBlur = new THREE.ShaderMaterial({uniforms: {tCoc: {value: null}, uTexel: {value: new THREE.Vector2(2 / RW, 2 / RH)}, uMaxR: {value: 26}},
+const matBlur = new THREE.ShaderMaterial({uniforms: {tCoc: {value: null}, uTexel: {value: new THREE.Vector2(2 / RW, 2 / RH)}, uMaxR: {value: 26 * PR}},
   vertexShader: VS, fragmentShader: `varying vec2 vUv; uniform sampler2D tCoc; uniform vec2 uTexel; uniform float uMaxR;
   void main(){ vec4 c0 = texture2D(tCoc, vUv); float r0 = abs(c0.a)*.5; vec3 acc = c0.rgb; float tot = 1.;
     if (uMaxR > .5) {
@@ -292,7 +292,7 @@ const matBlur = new THREE.ShaderMaterial({uniforms: {tCoc: {value: null}, uTexel
       acc += s.rgb*m; tot += m; } }
     // carry max near coc for the composite
     gl_FragColor = vec4(acc/tot, c0.a); }`, depthTest: false, depthWrite: false});
-const matComp = new THREE.ShaderMaterial({uniforms: {tColor: {value: null}, tBlur: {value: null}, tDepth: {value: null}, uNear: {value: .5}, uFar: {value: 4000}, uFocus: {value: 30}, uAper: {value: 1}, uMaxR: {value: 26}, uTexel: {value: new THREE.Vector2(2 / RW, 2 / RH)}},
+const matComp = new THREE.ShaderMaterial({uniforms: {tColor: {value: null}, tBlur: {value: null}, tDepth: {value: null}, uNear: {value: .5}, uFar: {value: 4000}, uFocus: {value: 30}, uAper: {value: 1}, uMaxR: {value: 26 * PR}, uTexel: {value: new THREE.Vector2(2 / RW, 2 / RH)}},
   vertexShader: VS, fragmentShader: `varying vec2 vUv; uniform sampler2D tColor, tBlur; uniform vec2 uTexel; ${cocCommon}
   void main(){ vec3 sharp = texture2D(tColor, vUv).rgb; vec4 bl = texture2D(tBlur, vUv); float c = abs(coc(vUv));
     float nearC = 0.; for (int i = 0; i < 6; i++){ float a = float(i)*1.0472; nearC = max(nearC, -texture2D(tBlur, vUv + vec2(cos(a),sin(a))*uTexel*2.).a); }
@@ -366,10 +366,12 @@ function buildPoses() {
   const scrC2 = phoneLocal(V3(0, -1.15, SCR.z));
   K.P0 = pose(scrC2.clone().add(scrN.clone().multiplyScalar(45)), scrC2.clone(), 26, .5);
   K.P1 = dolly(K.P0, .955);
+  const pillW = phoneLocal(ptToLocal(PILL.cx, PILL.cy - 40));
+  K.PT = pose(pillW.clone().add(scrN.clone().multiplyScalar(14.5)), pillW, 26, .45);
   // exploded view: stack centre in front of the screen
-  const stackC = phoneLocal(V3(0, .25, 5.0));
-  K.X0 = pose(stackC.clone().add(scrN.clone().multiplyScalar(19.5)).add(V3(0, .6, 0)), stackC, 30, .35);
-  K.X1 = orbit(K.X0, .42, -.08);
+  const stackC = phoneLocal(V3(0, .05, 4.6));
+  K.X0 = pose(stackC.clone().add(scrN.clone().multiplyScalar(16.6)).add(V3(0, .5, 0)), stackC, 30, .3);
+  K.X1 = orbit(K.X0, .36, 0);
   // climax: Priya's bubble (jump state) framed left, type column on the right
   const pb = UIPOS.priya; const xL = -SCR.w / 2 + 12 * K_PT - .25;
   const Wf = (PH.w / 2 - xL) / .53, d = Wf / (2 * Math.tan(15 * Math.PI / 180) * W / H);
@@ -400,11 +402,15 @@ function camAt(t) {
   }
   if (t < T.crashOut) return dolly(K.S[3], 1 - .12 * E.out3(P(t, T.mention, T.crashOut)));         // slow-mo on the mention
   if (t < co1) { const u = P(t, T.crashOut, co1); return mixLog(dolly(K.S[3], .88), K.P0, E.whip(u), E.back(u, .9)); }   // crash out
-  if (t < T.explode) return mixLog(K.P0, K.P1, E.inertia(P(t, co1, T.explode)));
+  const pt0 = T.tap - .3, pb0 = T.collapse + .06, pb1 = T.collapse + .5;
+  if (t < pt0) return mixLog(K.P0, K.PT, E.whip(P(t, co1 + .05, pt0)));                  // speed-ramped push onto the button
+  if (t < pb0) return dolly(K.PT, 1 - .03 * P(t, pt0, pb0));                               // hold on the tap
+  if (t < pb1) return mixLog(dolly(K.PT, .97), K.P0, E.inOut(P(t, pb0, pb1)));           // pull back as the tower drains in
+  if (t < T.explode) return mixLog(K.P0, K.P1, E.inertia(P(t, pb1, T.explode)));
   const x0 = T.explode + .55;
   if (t < x0) return mixLog(K.P1, K.X0, E.inOut(P(t, T.explode, x0)));                         // lift into the exploded view
-  if (t < T.crashIn) return orbit(K.X0, .42 * E.inOut(P(t, x0, T.crashIn + .4)), -.08 * E.inOut(P(t, x0, T.crashIn + .4)));   // slow orbit
-  if (t < ci1) { const u = P(t, T.crashIn, ci1); const src = orbit(K.X0, .42 * E.inOut(P(T.crashIn, x0, T.crashIn + .4)), -.08 * E.inOut(P(T.crashIn, x0, T.crashIn + .4)));
+  if (t < T.crashIn) return orbit(K.X0, .36 * E.inOut(P(t, x0, T.crashIn + .4)), 0);   // slow orbit
+  if (t < ci1) { const u = P(t, T.crashIn, ci1); const src = orbit(K.X0, .36 * E.inOut(P(T.crashIn, x0, T.crashIn + .4)), 0);
     return mixLog(src, K.C0, E.in2(u) * .3 + .7 * E.whip(u), E.back(u, .8)); }             // crash in through the chip
   if (t < T.endCrash) return mixLog(K.C0, K.C1, E.inertia(P(t, ci1, T.endCrash + .6)));       // slow-mo push
   if (t < ec1) { const u = P(t, T.endCrash, ec1); const src = mixLog(K.C0, K.C1, E.inertia(P(T.endCrash, ci1, T.endCrash + .6))); return mixLog(src, K.E0, E.whip(u), E.back(u, 1.1)); }
@@ -488,7 +494,7 @@ function updateWorld(t) {
     const hlOn = [T.hl[0], T.hl[1], T.hl[2]].map((h, j) => P(t, h - .05, h + .25) * (j === 2 ? 1 : 1 - P(t, T.hl[j + 1] - .05, T.hl[j + 1] + .25)));
     const hl = hlOn[k];
     const sc = lerp(1, 1.45, lift);
-    const tgt = V3(0, .25 + (1 - k) * 2.42, 2.0 + 2.9 * k + .55 * hl);
+    const tgt = V3(0, .45 + (1 - k) * 2.2, 2.0 + 2.6 * k + .5 * hl);
     const p = S.home.clone().lerp(tgt, lift);
     p.y += .05 * Math.sin(t * 1.7 + k * 2) * lift;                               // float
     p.x += (k - 1) * 18 * E.in2(out); p.z += 10 * E.in2(out); p.y += (1 - k) * 6 * E.in2(out);   // fly past camera on the crash-in
@@ -560,19 +566,19 @@ function renderGL(t) {
   camera.fov = c.fov; camera.updateProjectionMatrix();
   const focus = c.fd || c.p.distanceTo(c.q);
   renderer.setRenderTarget(rtScene); renderer.render(scene, camera);
-  for (const m of [matCoc, matComp]) { const u = m.uniforms; u.tDepth.value = rtScene.depthTexture; u.uFocus.value = focus; u.uAper.value = c.aper; u.uNear.value = camera.near; u.uFar.value = camera.far; }
+  for (const m of [matCoc, matComp]) { const u = m.uniforms; u.tDepth.value = rtScene.depthTexture; u.uFocus.value = focus; u.uAper.value = c.aper * PR; u.uNear.value = camera.near; u.uFar.value = camera.far; }
   matCoc.uniforms.tColor.value = rtScene.texture; pass(matCoc, rtCoc);
   matBlur.uniforms.tCoc.value = rtCoc.texture; pass(matBlur, rtBlur);
   matComp.uniforms.tColor.value = rtScene.texture; matComp.uniforms.tBlur.value = rtBlur.texture; pass(matComp, rtDof);
 }
 function renderFrame(t, opt = {}) {
   t = Math.round(t * FPS * 1000) / (FPS * 1000);
-  const n = Math.max(1, opt.sub | 0), sh = opt.shutter ?? .5;
+  const n = Math.max(1, opt.sub | 0), sh = opt.shutter ?? .5, fps = opt.fps || FPS;
   if (n === 1) { renderGL(t); matOut.uniforms.tSrc.value = rtDof.texture; }
   else {
     renderer.setRenderTarget(rtAcc); renderer.setClearColor(0x000000, 1); renderer.clear();
     for (let k = 0; k < n; k++) {
-      renderGL(t + ((k + .5) / n - .5) * sh / FPS);
+      renderGL(t + ((k + .5) / n - .5) * sh / fps);
       matAcc.uniforms.tSrc.value = rtDof.texture; matAcc.uniforms.uW.value = 1 / n;
       renderer.autoClear = false; pass(matAcc, rtAcc); renderer.autoClear = true;   // accumulate (no clear between sub-frames)
     }

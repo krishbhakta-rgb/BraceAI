@@ -31,7 +31,7 @@ async function openPage(browser, url) {
   await page.waitForFunction(() => window.__ready === true, null, {timeout: 180000});
   return page;
 }
-const frame = (page, t, sub) => page.evaluate(([t, sub]) => new Promise(r => { window.renderFrame(t, {sub}); requestAnimationFrame(() => requestAnimationFrame(r)); }), [t, sub]);
+const frame = (page, t, sub, fps = 30) => page.evaluate(([t, sub, fps]) => new Promise(r => { window.renderFrame(t, {sub, fps}); requestAnimationFrame(() => requestAnimationFrame(r)); }), [t, sub, fps]);
 
 (async () => {
   execSync(`python3 ${path.join(ROOT, 'scripts/sync_vo.py')}`, {stdio: 'inherit'});     // re-time from VO files
@@ -69,7 +69,7 @@ const frame = (page, t, sub) => page.evaluate(([t, sub]) => new Promise(r => { w
       while (true) {
         const i = next++; if (i >= I1) break;
         if (process.env.ONLY_BLURRED && subs[i] <= 1) continue;
-        await frame(page, i / fps, subs[i]);
+        await frame(page, i / fps, subs[i], fps);
         await page.screenshot({path: path.join(out, String(i).padStart(5, '0') + '.png')});
         if (++done % 30 === 0) console.log(`${done}/${I1 - I0} (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
       }
