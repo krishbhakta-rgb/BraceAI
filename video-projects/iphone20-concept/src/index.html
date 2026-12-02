@@ -424,7 +424,7 @@ function explodeAt(t) {
   const o = E.out4(P(t, TL.c3, TL.c3 + 0.7)), c = P(t, TL.close, TL.close + 0.16);
   return o * (1 - c * c);
 }
-function phoneRotY(t) { return t >= TL.pullOut ? -0.32 * E.io(P(t, TL.pullOut + 0.6, TL.total + 1.5)) : 0; }
+function phoneRotY(t) { return t >= TL.pullOut ? -0.5 * E.io(P(t, TL.pullOut + 0.6, TL.total + 1.0)) : 0; }
 function applyScene(t) {
   const ex = explodeAt(t);
   for (const ph of [hero, refl]) {
@@ -481,13 +481,13 @@ shot(0, [
   [0.0, S(W_(3.50, 5.8, 0.10), 4.2, 1.30, 0.16, { ap: 2.0, fov: 34, roll: -0.10, ox: 0.8 })],
   [TL.crashOut, S(W_(3.50, 4.2, 0.10), 3.8, 1.24, 0.12, { ap: 2.0, fov: 34, roll: -0.08, ox: 0.8 })],
   [TL.crashOut + TL.CR, S(CTR, 48, 0.32, 0.10, { ox: -7.6, ap: 0.7 }), 'crash'],
-  [TL.crashIn, S(CTR, 44, 0.18, 0.12, { ox: -7.0, ap: 0.7 })],
+  [TL.crashIn, S(CTR, 38, 0.02, 0.15, { ox: -6.2, ap: 0.7 })],
   [TL.crashIn + TL.CI, S(W_(2.75, 6.5, 0.3), 13.5, 0.62, 0.30, { ox: 1.8, oy: -0.6, ap: 1.0 }), 'crash'],
   [TL.ramp, S(W_(2.95, 6.1, 0.3), 11.8, 0.72, 0.28, { ox: 1.6, oy: -0.6, ap: 1.0 })],
   [TL.ramp + TL.RAMP, S(W_(3.5, -4.6, 0.2), 8.6, 1.08, 0.05, { ox: 1.1, ap: 1.3, roll: 0.02 }), 'fsf'],
   [TL.punchTop, S(W_(3.5, -5.2, 0.2), 8.0, 1.12, 0.04, { ox: 1.1, ap: 1.3, roll: 0.02 })],
   [TL.punchTop + TL.PT, S(W_(0, 4.6, 0.4), 16.5, 0.0, 0.05, { ox: -3.6, ap: 0.9 }), 'crash'],
-  [TL.orbit, S(W_(0, 4.9, 0.4), 13.2, -0.06, 0.06, { ox: -3.0, ap: 0.9 })],
+  [TL.orbit, S(W_(0, 5.0, 0.4), 11.5, -0.20, 0.10, { ox: -2.8, ap: 0.9 })],
   [TL.orbit + TL.ORB, S(W_(3.6, 1.4, 0), 12.5, 1.30, 0.20, { ox: -2.4, ap: 1.0 }), 'outExpo'],
   [TL.whip1, S(W_(3.6, 1.6, 0), 11.5, 1.22, 0.18, { ox: -2.4, ap: 1.0 })],
   [TL.whip1 + TL.WH, S(W_(1.95, 4.6, -0.4), 9.5, Math.PI + 0.42, 0.12, { ox: -1.6, ap: 1.4, roll: 0.03 }), 'quint'],
@@ -507,7 +507,7 @@ shot(TL.c3, [   // exploded view, then whip to the front and punch through the s
 shot(TL.pullOut, [   // macro on the battery UI -> pull out to the hero, then the end-card drift
   [TL.pullOut, S(W_(0, -1.4, 0.4), 1.6, 0.0, 0.0, { ap: 0.6 })],
   [TL.pullOut + TL.PO, S(CTR, 50, -0.30, 0.10, { ox: -8.5, ap: 0.6 }), 'outExpo'],
-  [TL.total + 0.5, S(CTR, 46, -0.16, 0.12, { ox: -8.0, ap: 0.6 })],
+  [TL.total + 0.5, S(CTR, 38, 0.06, 0.15, { ox: -7.0, ap: 0.6 })],
 ]);
 const CUTS = SHOTS.map(s => s.t0).slice(1);
 const shotIdx = t => { let i = 0; while (i < SHOTS.length - 1 && t >= SHOTS[i + 1].t0) i++; return i; };
@@ -604,7 +604,8 @@ function updateDOM(t) {
     ui.style.display = vis ? 'block' : 'none';
     if (vis) {
       const zin = E.outExpo(P(t, inA, inA + 0.55)), zout = E.inExpo(P(t, outA, outA + 0.14));
-      const sc = lerp(1.35, 1.0, zin) * (1 + 0.025 * P(t, inA, outA)) * lerp(1, 0.22, zout);
+      const sc = lerp(1.35, 1.0, zin) * (1 + 0.07 * P(t, inA, outA)) * lerp(1, 0.22, zout);
+      $('uibg').style.transform = `translateX(${-90 * P(t, inA, outA)}px) scale(1.1)`;
       ui.style.transform = `scale(${sc})`; ui.style.opacity = 1 - zout;
       const f = E.out4(P(t, TL.inside + 0.1, TL.inside + 1.3)) * 0.92;
       $('ring').setAttribute('stroke-dasharray', `${(2 * Math.PI * 330 * f).toFixed(1)} 9999`);

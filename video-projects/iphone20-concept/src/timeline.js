@@ -76,11 +76,11 @@ TL.PO = 1.5;
 LS.L8 = +(TL.pullOut + 0.1).toFixed(3);
 // ---------- S8 end card ----------
 TL.endIn = cut('endIn', Math.max(LE('L8') - 0.6, TL.pullOut + TL.PO + 0.3));
-LS.L9 = +(Math.max(LE('L8') + 0.25, TL.endIn + 0.3)).toFixed(3);
+LS.L9 = +(Math.max(LE('L8') + 0.15, TL.endIn + 0.3)).toFixed(3);
 TL.ctaIn = +(LS.L9 - 0.05).toFixed(3);
 TL.loop = TL.endIn + 0.2;                        // light runs the full edge loop (sonic logo)
 TL.discIn = TL.pullOut + TL.PO - 0.1;             // disclaimer lands with the hero and carries into the end card
-TL.total = +Math.max(LE('L9') + 1.3, TL.discIn + rd('e3'), TL.ctaIn + rd('e2'), TL.endIn + rd('e1')).toFixed(2);
+TL.total = +Math.max(LE('L9') + 1.15, TL.discIn + rd('e3'), TL.ctaIn + rd('e2'), TL.endIn + rd('e1')).toFixed(2);
 
 // ---------- voice + captions ----------
 const ORDER = Object.keys(VO);
