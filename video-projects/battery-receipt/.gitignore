@@ -5,3 +5,5 @@ assets/audio/vo/
 assets/audio/mix*.wav
 __pycache__/
 work/
+renders/
+assets/audio/audition*.wav
