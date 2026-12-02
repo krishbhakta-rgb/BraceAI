@@ -74,7 +74,7 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;font-variant-numeric
     <div class="hdr">Battery</div><div class="hdr2">Rumoured capacity</div>
     <svg viewBox="-380 -380 760 760"><circle r="330" fill="none" stroke="rgba(237,232,224,.12)" stroke-width="22"/>
       <circle id="ring" r="330" fill="none" stroke="#D9B98A" stroke-width="22" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="0 9999"/></svg>
-    <div class="num"><div class="n">6,000</div><div class="u">mAh</div></div>
+    <div class="num"><div class="n">6,000</div><div class="u" id="mah">mAh</div></div>
     <div class="sup" id="sup">supposedly</div>
   </div>
   <div class="ov" id="streak"></div>
@@ -83,7 +83,7 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;font-variant-numeric
   <div class="ov lab" id="lab1"><span class="m"><span class="t">Four curved edges</span></span></div>
   <div class="ov" id="mm"><span class="m"><span class="t">1 mm</span></span><span class="m"><span class="s">about that much border</span></span></div>
   <div class="ov" id="mmline"></div>
-  <div class="ov lab" id="lab2"><span class="m"><span class="t">Camera under</span></span><span class="m"><span class="t">the screen</span></span></div>
+  <div class="ov lab" id="lab2"><span class="m"><span class="t">Camera under</span></span><span class="m"><span class="t">the screen</span></span><span class="m"><span class="s" id="fid">Face ID too</span></span></div>
   <div class="ov lab" id="lab3"><span class="m"><span class="t">Solid-state</span></span><span class="m"><span class="t">buttons</span></span></div>
   <div class="ov lab" id="lab4"><span class="m"><span class="t">All glass,</span></span><span class="m"><span class="t">one thin band</span></span></div>
   <div class="ov" id="end">
@@ -417,6 +417,20 @@ moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
 const moteTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const c = cv.getContext('2d'); const g = c.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,240,215,1)'); g.addColorStop(1, 'rgba(255,240,215,0)'); c.fillStyle = g; c.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(cv); })();
 const motes = new THREE.Points(moteGeo, new THREE.PointsMaterial({ size: 0.22, map: moteTex, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
 scene.add(motes);
+// foreground bokeh orbs: camera-space layer drifting across the whole frame (soft, out of focus, champagne)
+const ORBS = 32, orbGeo = new THREE.BufferGeometry(), orbPos = new Float32Array(ORBS * 3), orbSeed = [];
+{ const r = rng(77); for (let i = 0; i < ORBS; i++) orbSeed.push([r(), r(), 2 + r() * 7, 0.3 + r() * 0.7, r() * 6.28]); }
+orbGeo.setAttribute('position', new THREE.BufferAttribute(orbPos, 3));
+const orbs = new THREE.Points(orbGeo, new THREE.PointsMaterial({ size: 0.42, map: moteTex, transparent: true, opacity: 0.085, depthWrite: false, depthTest: false,
+  blending: THREE.AdditiveBlending, sizeAttenuation: true, fog: false, color: 0xffe0b0 }));
+orbs.renderOrder = 20; orbs.frustumCulled = false;
+function updateOrbs(t, cam) {
+  for (let i = 0; i < ORBS; i++) { const [u, v, z, sp, ph] = orbSeed[i];
+    const hw = z * Math.tan(cam.fov * Math.PI / 360) * 1.25, hh = hw / 1.78 * 1.25 / 1.25;
+    const x = ((u + t * 0.035 * sp) % 1) * 2 - 1, y = ((v + t * 0.05 * sp) % 1) * 2 - 1;
+    orbPos[i * 3] = x * hw * 1.78 + 0.15 * Math.sin(t * 0.8 + ph); orbPos[i * 3 + 1] = y * hw; orbPos[i * 3 + 2] = -z; }
+  orbGeo.attributes.position.needsUpdate = true;
+}
 function updateMotes(t) {
   for (let i = 0; i < MOTES; i++) { const [x, y, z, ph, sp] = moteSeed[i];
     motePos[i * 3] = x + Math.sin(t * 0.21 * sp + ph) * 1.6; motePos[i * 3 + 1] = (y + t * 0.35 * sp) % 50; motePos[i * 3 + 2] = z + Math.cos(t * 0.17 * sp + ph) * 1.6; }
@@ -489,14 +503,14 @@ const CTR = W_(0, 0, 0);
 shot(0, [
   [0.0, S(W_(3.50, 5.8, 0.10), 4.2, 1.30, 0.16, { ap: 2.0, fov: 34, roll: -0.10, ox: 0.8 })],
   [TL.crashOut, S(W_(3.50, 4.2, 0.10), 3.8, 1.24, 0.12, { ap: 2.0, fov: 34, roll: -0.08, ox: 0.8 })],
-  [TL.crashOut + TL.CR, S(CTR, 48, 0.42, 0.10, { ox: -7.6, ap: 0.7 }), 'crash'],
-  [TL.crashIn, S(CTR, 34, -0.10, 0.17, { ox: -5.8, ap: 0.7 })],
+  [TL.crashOut + TL.CR, S(CTR, 46, 0.55, 0.08, { ox: -7.4, ap: 0.7 }), 'crash'],
+  [TL.crashIn, S(CTR, 30, -0.20, 0.20, { ox: -5.4, ap: 0.7 })],
   [TL.crashIn + TL.CI, S(W_(2.75, 6.5, 0.3), 13.5, 0.62, 0.30, { ox: 1.8, oy: -0.6, ap: 1.0 }), 'crash'],
   [TL.ramp, S(W_(2.95, 6.1, 0.3), 11.8, 0.72, 0.28, { ox: 1.6, oy: -0.6, ap: 1.0 })],
   [TL.ramp + TL.RAMP, S(W_(3.5, -4.6, 0.2), 8.6, 1.08, 0.05, { ox: 1.1, ap: 1.3, roll: 0.02 }), 'fsf'],
   [TL.punchTop, S(W_(3.5, -5.2, 0.2), 8.0, 1.12, 0.04, { ox: 1.1, ap: 1.3, roll: 0.02 })],
-  [TL.punchTop + TL.PT, S(W_(0, 4.6, 0.4), 16.5, 0.08, 0.05, { ox: -3.6, ap: 0.9 }), 'crash'],
-  [TL.orbit, S(W_(0, 5.0, 0.4), 10.5, -0.32, 0.11, { ox: -2.8, ap: 0.9 })],
+  [TL.punchTop + TL.PT, S(W_(0, 4.6, 0.4), 17.0, 0.22, 0.04, { ox: -3.6, ap: 0.9 }), 'crash'],
+  [TL.orbit, S(W_(0, 5.0, 0.4), 9.5, -0.42, 0.13, { ox: -2.6, ap: 0.9 })],
   [TL.orbit + TL.ORB, S(W_(3.6, 1.4, 0), 12.5, 1.30, 0.20, { ox: -2.4, ap: 1.0 }), 'outExpo'],
   [TL.whip1, S(W_(3.6, 1.6, 0), 11.5, 1.22, 0.18, { ox: -2.4, ap: 1.0 })],
   [TL.whip1 + TL.WH, S(W_(1.95, 4.6, -0.4), 9.5, Math.PI + 0.42, 0.12, { ox: -1.6, ap: 1.4, roll: 0.03 }), 'quint'],
@@ -515,8 +529,8 @@ shot(TL.c3, [   // exploded view, then whip to the front and punch through the s
 ]);
 shot(TL.pullOut, [   // macro on the battery UI -> pull out to the hero, then the end-card drift
   [TL.pullOut, S(W_(0, -1.4, 0.4), 1.6, 0.0, 0.0, { ap: 0.6 })],
-  [TL.pullOut + TL.PO, S(CTR, 50, -0.36, 0.10, { ox: -8.5, ap: 0.6 }), 'outExpo'],
-  [TL.total + 0.5, S(CTR, 34, 0.22, 0.16, { ox: -6.6, ap: 0.6 })],
+  [TL.pullOut + TL.PO, S(CTR, 48, -0.50, 0.09, { ox: -8.3, ap: 0.6 }), 'outExpo'],
+  [TL.total + 0.5, S(CTR, 30, 0.30, 0.18, { ox: -6.2, ap: 0.6 })],
 ]);
 const CUTS = SHOTS.map(s => s.t0).slice(1);
 const shotIdx = t => { let i = 0; while (i < SHOTS.length - 1 && t >= SHOTS[i + 1].t0) i++; return i; };
@@ -532,6 +546,7 @@ function camState(t) {
     roll: lerp(A.roll, B.roll, e), ap: lerp(A.ap, B.ap, clamp(e)) };
 }
 const camera = new THREE.PerspectiveCamera(30, 1920 / 1080, 0.05, 2000);
+camera.add(orbs); scene.add(camera);
 function setCam(cam, s, t) {
   const { tg, dist, az, el } = s;
   // ambient micro-drift so holds never freeze (slow, not handheld)
@@ -586,17 +601,17 @@ const rise = (el, t, a, b, exitA, exitB, d = 0.5) => {   // per-line mask rise, 
   const u = E.out4(P(t, a, a + d)), x = E.io(P(t, exitA, exitB));
   el.style.transform = `translateY(${(1 - u) * 108 - x * 108}%)`;
 };
-function block(id, t, a, b) {   // show block between a and b with per-line rises
+function block(id, t, a, b, at = {}) {   // show block between a and b with per-line rises (at[i] = a line's own entrance time)
   const el = $(id), vis = t >= a && t < b; el.style.display = vis ? 'block' : 'none'; if (!vis) return;
-  [...el.querySelectorAll('.m>span')].forEach((s, i) => rise(s, t, a + i * 0.06, b, b - 0.3 + i * 0.03, b, 0.5));
+  [...el.querySelectorAll('.m>span')].forEach((s, i) => rise(s, t, at[i] ?? a + i * 0.06, b, b - 0.3 + i * 0.03, b, 0.5));
 }
 const projV = new THREE.Vector3();
 function toScreen(p) { projV.copy(p).project(camera); return [(projV.x + 1) / 2 * 1920, (1 - projV.y) / 2 * 1080]; }
 function updateDOM(t) {
   const X = TL.text;
-  block('title', t, TL.titleIn, TL.crashIn + 0.05);
+  block('title', t, TL.titleIn, TL.crashIn + 0.05, { 1: TL.subIn });
   block('lab1', t, TL.l1In, TL.punchTop + 0.05);
-  block('lab2', t, TL.l2In, TL.orbit + 0.1);
+  block('lab2', t, TL.l2In, TL.orbit + 0.1, { 2: TL.fidIn });
   block('lab3', t, TL.l3In, TL.whip1 + 0.05);
   block('lab4', t, TL.l4In, TL.whip2 + 0.05);
   // 1 mm callout: a leader line to the edge (anchored to the projected edge point)
@@ -613,12 +628,13 @@ function updateDOM(t) {
     ui.style.display = vis ? 'block' : 'none';
     if (vis) {
       const zin = E.outExpo(P(t, inA, inA + 0.55)), zout = E.inExpo(P(t, outA, outA + 0.14));
-      const sc = lerp(1.35, 1.0, zin) * (1 + 0.10 * P(t, inA, outA)) * lerp(1, 0.22, zout);
-      $('uibg').style.transform = `translateX(${-260 * P(t, inA, outA)}px) scale(1.2)`;
+      const sc = lerp(1.35, 1.0, zin) * (1 + 0.16 * P(t, inA, outA)) * lerp(1, 0.22, zout);
+      $('uibg').style.transform = `translateX(${-520 * P(t, inA, outA)}px) scale(1.35)`;
       ui.style.transform = `scale(${sc})`; ui.style.opacity = 1 - zout;
-      const f = E.out4(P(t, TL.inside + 0.1, TL.inside + 1.3)) * 0.92;
+      const f = E.io(P(t, TL.inside - 0.05, TL.supIn + 0.2)) * 0.92;
       $('ring').setAttribute('stroke-dasharray', `${(2 * Math.PI * 330 * f).toFixed(1)} 9999`);
-      const su = E.out4(P(t, TL.inside + 0.9, TL.inside + 1.4)); $('sup').style.transform = `translateY(${(1 - su) * 40}px)`; $('sup').style.opacity = su;
+      const mu = E.out4(P(t, TL.mahIn, TL.mahIn + 0.45)); $('mah').style.transform = `translateY(${(1 - mu) * 30}px)`; $('mah').style.opacity = mu;
+      const su = E.out4(P(t, TL.supIn, TL.supIn + 0.5)); $('sup').style.transform = `translateY(${(1 - su) * 40}px)`; $('sup').style.opacity = su;
     } }
   // flash at the glass (masks the swap both ways)
   { const f1 = Math.exp(-(((t - (TL.punch + TL.PU - 0.1)) / 0.07) ** 2)), f2 = Math.exp(-(((t - (TL.pullOut + 0.08)) / 0.06) ** 2));
@@ -648,7 +664,7 @@ function updateDOM(t) {
 // ---------------------------------------------------------------- frame API
 function renderAt(t) {
   applyScene(t);
-  const s = camState(t); setCam(camera, s, t);
+  const s = camState(t); setCam(camera, s, t); updateOrbs(t, camera);
   const U = bokeh.uniforms; U.focus.value = s.dist; U.K.value = 0.0105 * s.ap; U.maxC.value = 0.026;
   U.near.value = camera.near; U.far.value = camera.far; U.tDepth.value = composer.readBuffer.depthTexture;
   bokeh.enabled = s.ap > 0.05;

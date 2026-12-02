@@ -19,7 +19,7 @@ const GAP = 0.12;
 TL.text = {
   title: 'iPhone 20', titleSub: 'the rumoured one',
   l1: 'Four curved edges', l1s: 'about 1 mm of border',
-  l2: 'Camera under the screen',
+  l2: 'Camera under the screen', l2s: 'Face ID too',
   l3: 'Solid-state buttons',
   l4: 'All glass, one thin band',
   l5: '6,000 mAh', l5s: 'supposedly',
@@ -33,7 +33,8 @@ TL.crashOut = cut('crashOut', 0.95);
 TL.CR = 0.55;
 TL.titleIn = TL.crashOut + 0.32;
 // ---------- S2 curved display ----------
-TL.crashIn = cut('crashIn', Math.max(LE('L1') + 0.05, TL.titleIn + rd('title', 'titleSub')));
+TL.subIn = +(W('L1', 5) - 0.05).toFixed(3);       // 'the rumoured one' rises on "Well,"
+TL.crashIn = cut('crashIn', Math.max(LE('L1') + 0.05, TL.titleIn + rd('title'), TL.subIn + rd('titleSub')));
 TL.CI = 0.42;
 TL.l1In = TL.crashIn + TL.CI - 0.06;
 LS.L2 = +(TL.crashIn + 0.16).toFixed(3);
@@ -47,8 +48,9 @@ TL.PT = 0.5;
 TL.l2In = TL.punchTop + TL.PT - 0.04;
 LS.L4 = +(TL.punchTop + 0.22).toFixed(3);
 TL.ring = +(W('L4', 5) - 0.05).toFixed(3);       // ring reveal on "camera"
+TL.fidIn = +(W('L4', 4) - 0.1).toFixed(3);         // 'Face ID too' lands on "The camera...", the ring follows on "camera"
 // ---------- S4 buttonless edge: orbit ----------
-TL.orbit = cut('orbit', Math.max(LE('L4') - 0.05, TL.l2In + rd('l2')));
+TL.orbit = cut('orbit', Math.max(LE('L4') - 0.05, TL.l2In + rd('l2'), TL.fidIn + read(X.l2s)));
 TL.ORB = 1.25;
 TL.l3In = TL.orbit + TL.ORB - 0.3;
 LS.L5 = +(TL.orbit + 0.3).toFixed(3);
@@ -71,7 +73,9 @@ TL.inside = TL.punch + TL.PU;
 LS.L7 = +(TL.whip2 + 0.35).toFixed(3);
 TL.l5In = TL.inside - 0.05;
 // ---------- S7 pull-out from macro to the hero ----------
-TL.pullOut = cut('pullOut', Math.max(LE('L7') + 0.02, TL.l5In + rd('l5', 'l5s')));
+TL.mahIn = +(W('L7', 3) - 0.05).toFixed(3);       // 'mAh' rises on "milliamp"
+TL.supIn = +(W('L7', 4) - 0.05).toFixed(3);       // 'supposedly' rises on "hours," (ahead of the word)
+TL.pullOut = cut('pullOut', Math.max(LE('L7') + 0.02, TL.l5In + rd('l5'), TL.supIn + read(X.l5s)));
 TL.PO = 1.5;
 LS.L8 = +(TL.pullOut + 0.1).toFixed(3);
 // ---------- S8 end card ----------
