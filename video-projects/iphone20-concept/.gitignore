@@ -6,3 +6,4 @@ assets/audio/mix*.wav
 work/
 __pycache__/
 renders/previews/
+renders/frames4k/
