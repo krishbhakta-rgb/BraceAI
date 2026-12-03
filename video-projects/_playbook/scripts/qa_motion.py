@@ -29,7 +29,7 @@ def main(path):
     sec = int(len(d) // fps)
     per_s = np.array([d[int(i * fps):int((i + 1) * fps)].mean() for i in range(sec)])
     cv = float(per_s.std() / (per_s.mean() + 1e-9))
-    still = d < STILL
+    still = d < STILL * 30 / fps   # threshold is per 1/30 s, so slow drifts at 60 fps aren't miscounted as still
     dead, run, start = [], 0, 0
     for i, s in enumerate(np.append(still, False)):
         if s:
