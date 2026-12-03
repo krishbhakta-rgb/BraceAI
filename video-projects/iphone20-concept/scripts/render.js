@@ -42,8 +42,10 @@ async function draw({ page }, t, fps) {
   }), [t, fps, SUB, BLUR_PX]);
 }
 async function shot({ cdp }, file) {
-  const { data } = await cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true, captureBeyondViewport: false });
-  const buf = Buffer.from(data, 'base64'); if (file) fs.writeFileSync(file, buf); return buf;
+  const { data } = await cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true, captureBeyondViewport: false, clip: { x: 0, y: 0, width: 1920, height: 1080, scale: DSF } });
+  const buf = Buffer.from(data, 'base64');
+  if (buf.readUInt32BE(16) !== 1920 * DSF) throw new Error(`capture is ${buf.readUInt32BE(16)} px wide, expected ${1920 * DSF}`);
+  if (file) fs.writeFileSync(file, buf); return buf;
 }
 
 (async () => {
