@@ -42,7 +42,7 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;font-variant-numeric
 #mmline{position:absolute;height:2px;background:var(--champ);transform-origin:0 50%}
 #cap{left:50%;bottom:58px;text-align:center;white-space:nowrap;font:600 58px/1.15 var(--cap);color:var(--pearl);letter-spacing:-0.005em;
   text-shadow:0 3px 14px rgba(0,0,0,.75),0 1px 3px rgba(0,0,0,.6);z-index:15}
-#cap .cw{display:inline-block;margin:0 .11em;opacity:.42}
+#cap .cw{display:inline-block;margin:0 .11em;opacity:.34}
 #cap .cw.on{opacity:1}
 #disc{left:50%;bottom:150px;transform:translateX(-50%);font:500 40px/1.2 var(--cap);color:#B9B4AC;white-space:nowrap;z-index:14;
   text-shadow:0 2px 10px rgba(0,0,0,.7)}
@@ -52,13 +52,13 @@ body{font-synthesis:none;-webkit-font-smoothing:antialiased;font-variant-numeric
 #end .q{font:600 84px/1.1 var(--cap);color:var(--champ);margin-top:40px;white-space:nowrap}
 #ui{left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--obs);display:none;transform-origin:50% 50%}
 #ui canvas{position:absolute;left:0;top:0;width:1920px;height:1080px}
-#ui .hdr{position:absolute;left:150px;top:150px;font:600 56px/1 var(--cap);color:var(--pearl)}
-#ui .hdr2{position:absolute;left:150px;top:222px;font:500 44px/1 var(--cap);color:var(--smoke)}
+#ui .hdr{position:absolute;left:250px;top:186px;font:600 56px/1 var(--cap);color:var(--pearl)}
+#ui .hdr2{position:absolute;left:250px;top:258px;font:500 44px/1 var(--cap);color:var(--smoke)}
 #ui svg{position:absolute;left:960px;top:540px;width:760px;height:760px;margin:-380px 0 0 -380px;overflow:visible}
 #ui .num{position:absolute;left:960px;top:540px;transform:translate(-50%,-58%);text-align:center;white-space:nowrap}
 #ui .num .n{font:700 196px/1 var(--disp);color:var(--pearl);letter-spacing:-0.01em}
 #ui .num .u{font:600 64px/1 var(--cap);color:var(--champ);margin-top:6px}
-#ui .sup{position:absolute;left:1380px;top:700px;font:500 60px/1.1 var(--cap);color:var(--pearl);opacity:.9;white-space:nowrap}
+#ui .sup{position:absolute;left:1330px;top:690px;font:500 60px/1.1 var(--cap);color:var(--pearl);opacity:.9;white-space:nowrap}
 #flash{left:0;top:0;width:1920px;height:1080px;background:radial-gradient(60% 60% at 50% 50%,rgba(240,226,200,1) 0%,rgba(217,185,138,.75) 45%,rgba(7,7,10,0) 100%);opacity:0;z-index:12}
 #streak{left:0;top:0;width:1920px;height:1080px;opacity:0;z-index:11;mix-blend-mode:screen;
   background:linear-gradient(100deg,rgba(0,0,0,0) 30%,rgba(217,185,138,.22) 44%,rgba(240,230,210,.42) 50%,rgba(217,185,138,.22) 56%,rgba(0,0,0,0) 70%)}
@@ -628,7 +628,8 @@ function updateDOM(t) {
     ui.style.display = vis ? 'block' : 'none';
     if (vis) {
       const zin = E.outExpo(P(t, inA, inA + 0.55)), zout = E.inExpo(P(t, outA, outA + 0.14));
-      const sc = lerp(1.35, 1.0, zin) * (1 + 0.16 * P(t, inA, outA)) * lerp(1, 0.22, zout);
+      const push = 1 + 0.08 * E.io(P(t, TL.supIn - 0.15, TL.supIn + 0.3));   // speed-ramped push-in on the number as 'supposedly' lands
+      const sc = lerp(1.35, 1.0, zin) * (1 + 0.10 * P(t, inA, outA)) * push * lerp(1, 0.22, zout);
       $('uibg').style.transform = `translateX(${-520 * P(t, inA, outA)}px) scale(1.35)`;
       ui.style.transform = `scale(${sc})`; ui.style.opacity = 1 - zout;
       const f = E.io(P(t, TL.inside - 0.05, TL.supIn + 0.2)) * 0.92;
@@ -651,11 +652,12 @@ function updateDOM(t) {
     const inU = E.out4(P(t, c.s, c.s + 0.22)), outU = P(t, c.e - 0.15, c.e);
     cap.style.opacity = inU * (1 - outU);
     cap.style.transform = `translateX(-50%) translateY(${(1 - inU) * 24 + outU * 10}px)`;
-    [...cap.children].forEach((s, i) => s.classList.toggle('on', t >= c.w[i][1] - 0.05));
+    [...cap.children].forEach((s, i) => { const on = t >= c.w[i][1] - 0.05; s.classList.toggle('on', on);   // per-word rise as it is spoken
+      s.style.transform = `translateY(${on ? 10 * (1 - E.out(P(t, c.w[i][1] - 0.05, c.w[i][1] + 0.12))) : 10}px)`; });
   }
   // disclaimer + end card
   { const d = $('disc'), u = E.out4(P(t, TL.discIn, TL.discIn + 0.5)); d.style.opacity = t >= TL.discIn ? u : 0; d.style.transform = `translateX(-50%) translateY(${(1 - u) * 30}px)`;
-    d.style.bottom = (t >= TL.endIn ? 70 : 150) + 'px'; }
+  }
   { const en = $('end'); en.style.display = t >= TL.endIn ? 'flex' : 'none';
     const m = (id, a) => { const u = E.out4(P(t, a, a + 0.55)); $(id).style.transform = `translateY(${(1 - u) * 110}%)`; };
     m('e1', TL.endIn); m('e1b', TL.endIn + 0.07); m('e2', TL.ctaIn); }

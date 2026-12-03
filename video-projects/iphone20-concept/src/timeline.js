@@ -79,7 +79,7 @@ TL.pullOut = cut('pullOut', Math.max(LE('L7') + 0.02, TL.l5In + rd('l5'), TL.sup
 TL.PO = 1.5;
 LS.L8 = +(TL.pullOut + 0.1).toFixed(3);
 // ---------- S8 end card ----------
-TL.endIn = cut('endIn', Math.max(LE('L8') - 0.6, TL.pullOut + TL.PO + 0.3));
+TL.endIn = cut('endIn', Math.max(LE('L8') - 1.35, TL.pullOut + TL.PO + 0.6));
 LS.L9 = +(Math.max(LE('L8') + 0.15, TL.endIn + 0.3)).toFixed(3);
 TL.ctaIn = +(LS.L9 - 0.05).toFixed(3);
 TL.loop = TL.endIn + 0.2;                        // light runs the full edge loop (sonic logo)
